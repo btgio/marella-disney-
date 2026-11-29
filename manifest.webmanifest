@@ -1,0 +1,22 @@
+{
+  "name": "Marella's Magical Disney Trip",
+  "short_name": "Marella Disney",
+  "description": "A private Christmas gift — Marella's family's first trip to Walt Disney World in a warm storybook style.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#f4e4c1",
+  "theme_color": "#e8a87c",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
