@@ -1141,7 +1141,7 @@ const yip = (vol = .4) => { if (Math.hypot(P.x - pup.x, P.z - pup.z) < 7) playBu
 pup.root.userData.tap = () => { audioInit(); yip(.45); pup.hopT = .5; emit(texHeart, pup.x, .5, pup.z, 5, { s0: .1, s1: .2, v: .35, up: .8, g: .1 }); };
 function resetPup() { const q = pup; q.state = 'in'; q.t = 0; q.x = PUP_BOX.x; q.z = PUP_BOX.z; q.ry = PI; q.lid = 0; q.poke = false; q.gone = 0; q.told = false; q.root.visible = false; presentLid.rotation.x = 0; q.pal = false; q.joinT = 0; q.stuck = 0; q.y = 0; freeMe(); if (anya.state === 'netted' || anya.state === 'scared') { anya.state = 'chase'; anya.t = 0; anya.path = null; } }
 const outAt = (x, z) => x > .08 || (x > -1.75 && z < -6.3 && z > -7.8);
-function pupNear() { for (const rr of [.6, .8, .45, 1.0]) for (let k = 0; k < 8; k++) { const a = P.yaw + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .7, x = P.x + Math.sin(a) * rr, z = P.z + Math.cos(a) * rr; if (!blocked(x, z)) return [x, z]; } return [P.x, P.z]; }   // a free spot just behind her
+function pupNear() { for (const rr of [.6, .8, .45, 1.0]) for (let k = 0; k < 8; k++) { const a = P.yaw + PI / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .7, x = P.x + Math.sin(a) * rr, z = P.z + Math.cos(a) * rr; if (!blocked(x, z)) return [x, z]; } return [P.x, P.z]; }   // a free spot just behind her
 function pupHop(toMe) { const q = pup; emit(texPuff, q.x, q.y + .2, q.z, 5, { s0: .15, s1: .35, v: .3, up: .3, g: 0, life: .5, grow: .5 }); if (toMe) { const w = pupNear(); q.x = w[0]; q.z = w[1]; q.y = outAt(q.x, q.z) ? groundAt(q.x, q.z) : 0; q.stuck = 0; emit(texPuff, q.x, q.y + .2, q.z, 5, { s0: .15, s1: .35, v: .3, up: .3, g: 0, life: .5, grow: .5 }); } }
 function pupJoin() { const q = pup; if (q.pal) return; q.pal = true; q.state = 'buddy'; q.t = 0; q.root.visible = true; pupHop(true); q.ry = Math.atan2(P.x - q.x, P.z - q.z); q.hopT = .5; yip(.5);
   if (!q.everTold) { q.everTold = true; showBanner('Puppy Angus!', 'He goes everywhere with you'); } }
@@ -1162,13 +1162,15 @@ function updatePup(dt) {
       q.yipT = (q.yipT || 0) - dt; if (q.yipT <= 0) { q.yipT = .32; playBuf('bark', .6, 1.7 + rand(-.06, .06)); q.hopT = .3; }
       if (a.state !== 'netted') { q.state = 'buddy'; q.t = 0; } else if (q.t > 1.9 && (d < .75 || q.t > 3.6)) anyaScared(); }
     else if (here && inRoom(q.x, q.z) && q.z > MROOM.z0 + .3 && !ballHit(q.x, q.z, .13)) { q.state = 'play'; q.t = 0; q.wait = .3; q.gone = 0; }                                                   // in Mark's room together: the balls!
-    else { const dx = P.x - q.x, dz = P.z - q.z, d = Math.hypot(dx, dz) || 1;
+    else { const d = Math.hypot(P.x - q.x, P.z - q.z) || 1, rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw); let tx = P.x + rx * .55, tz = P.z + rz * .55;          // his spot: at her right side, or her left if there is no room
+      if (blocked(tx, tz)) { tx = P.x - rx * .55; tz = P.z - rz * .55; if (blocked(tx, tz)) { tx = P.x; tz = P.z; } }
+      const dx = tx - q.x, dz = tz - q.z, dT = Math.hypot(dx, dz) || 1, own = tx === P.x && tz === P.z, stop = own ? .6 : .12;
       if (d > 4.2 && (P.base < .3 || outAt(P.x, P.z))) pupHop(true);                                                                              // she got far ahead: he pops up beside her
-      else if (d > .75) { const st = Math.min(d - .6, clamp(1.3 + d * 2.3, 0, 6.5) * dt), nx = q.x + dx / d * st, nz = q.z + dz / d * st; run = true;
+      else if (dT > stop + .12) { const st = Math.min(dT - stop, clamp(1.3 + dT * 2.6, 0, 6.5) * dt), nx = q.x + dx / dT * st, nz = q.z + dz / dT * st; run = true;
         if (!blocked(nx, nz)) { q.x = nx; q.z = nz; q.stuck = 0; } else if (!blocked(nx, q.z) && Math.abs(dx) > .05) { q.x = nx; q.stuck += dt * .3; } else if (!blocked(q.x, nz) && Math.abs(dz) > .05) { q.z = nz; q.stuck += dt * .3; } else { q.stuck += dt; run = false; }
         if (q.stuck > .8 && d > 1.3 && (P.base < .3 || outAt(P.x, P.z))) pupHop(true);
         q.ry += wrapPi(Math.atan2(dx, dz) - q.ry) * Math.min(1, dt * 10); }
-      else q.ry += wrapPi(Math.atan2(dx, dz) - q.ry) * Math.min(1, dt * 4); }
+      else q.ry += wrapPi(P.yaw + PI - q.ry) * Math.min(1, dt * 5); }                                                                               // standing still: he looks the way she looks
     const gy = outAt(q.x, q.z) ? groundAt(q.x, q.z) : 0; q.y += (gy - q.y) * Math.min(1, dt * 12); y = q.y; }
   if (q.state === 'in') {
     if (here) { q.hint -= dt; if (q.hint <= 0) { q.hint = rand(3, 5); q.rattle = .5; yip(.14); } }                                  // a muffled yip, and the lid rattles
@@ -2383,7 +2385,8 @@ function catCamera(dt, snap) {
 function catAvatar(dt) {
   const c = catMode.c, r = c.root, pulling = door.pullT > 0 && !door.open && isBoots(), moving = !pulling && (P.mv > 0 || P.y > 0);
   r.visible = true; r.position.set(P.x, P.y + P.base, P.z); r.scale.setScalar(c.spec.scale);
-  if (PIXAR) { P.landT = Math.max(0, (P.landT || 0) - dt); const st = P.y > 0 ? clamp(P.vy * .06, -.16, .3) : -Math.sin(Math.min(1, P.landT / .22) * PI) * .22, sc = c.spec.scale; r.scale.set(sc * (1 - st * .5), sc * (1 + st), sc * (1 - st * .5)); }      // stretch on the way up, squash on landing r.rotation.y += wrapPi(P.yaw + PI - r.rotation.y) * Math.min(1, dt * 14);
+  if (PIXAR) { P.landT = Math.max(0, (P.landT || 0) - dt); const st = P.y > 0 ? clamp(P.vy * .06, -.16, .3) : -Math.sin(Math.min(1, P.landT / .22) * PI) * .22, sc = c.spec.scale; r.scale.set(sc * (1 - st * .5), sc * (1 + st), sc * (1 - st * .5)); }      // stretch on the way up, squash on landing
+  r.rotation.y += wrapPi(P.yaw + PI - r.rotation.y) * Math.min(1, dt * 14);
   catMode.still = moving ? 0 : catMode.still + dt;
   const tube = Math.abs(P.x - TUN.x) < .5 && P.z > TUN.z0 - .2 && P.z < TUN.z1 + .2;
   const pose = pulling || (c === ab && ab.limp > 0) ? 'loaf' : (moving || tube || catMode.still < .18) ? 'run' : 'sit'; if (c.pose !== pose) setPose(c, pose);
