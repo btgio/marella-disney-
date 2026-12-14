@@ -204,8 +204,9 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
 body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.racing #hint,body.racing #abbar,body.racing #uncat,body.racing #tip,body.racing #cats,body.racing #corner{display:none !important}
 #abbar #feedbtn{display:none;background:var(--gold);border-color:#fff;animation:feedpulse 1s ease-in-out infinite}
 #abbar #feedbtn.on{display:block}
-#kitbar #playbtn{background:var(--gold);border-color:#fff;display:none}
-#kitbar #playbtn.on{display:block}
+#kitbar #playbtn,#kitbar #lockbtn2{background:var(--gold);border-color:#fff;display:none}
+#kitbar #playbtn.on,#kitbar #lockbtn2.on{display:block}
+#ver{position:absolute;left:50%;bottom:calc(2px + var(--sab));transform:translateX(-50%);font:600 10px system-ui,sans-serif;color:#fff;opacity:.6;text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;z-index:9;white-space:nowrap}
 @keyframes feedpulse{50%{transform:scale(1.1)}}
 @media (max-aspect-ratio:3/4){#abbar,#kitbar{bottom:calc(214px + var(--sab))}}
 #becat.on,#uncat.on{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
@@ -254,7 +255,7 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
   <button id="hint" aria-label="Ask Brunie for a hint"><i></i><b>Hint</b></button>
   <button id="jump" aria-label="Jump"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 11l7-7 7 7"/></svg><b>Jump</b></button>
   <div id="abbar"><button id="hellobtn">Hello!</button><button id="toybtn">Toy!</button><button id="feedbtn">Feed</button><button id="ridebtn">Ride Angus</button><button id="garfbtn">Be Garfield!</button><button id="racebtn">Race!</button><button id="lockbtn">Pick the lock!</button></div>
-  <div id="kitbar"><button id="meowbtn">Meow!</button><button id="playbtn">Play!</button></div>
+  <div id="kitbar"><button id="meowbtn">Meow!</button><button id="playbtn">Play!</button><button id="lockbtn2">Pick the lock!</button></div>
   <button id="becat"></button>
   <button id="uncat">Be me again</button>
   <button id="pawbtn"><svg viewBox="0 0 24 24" fill="#2c211b"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="5.2" cy="10.2" r="2.3"/><circle cx="9.6" cy="6.2" r="2.4"/><circle cx="14.4" cy="6.2" r="2.4"/><circle cx="18.8" cy="10.2" r="2.3"/></svg>Paw!</button>
@@ -293,6 +294,7 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
   </div>
 </div>
 
+<div id="ver">Updated Dec 13, 5:59 PM</div>
 <div id="lock"><h2 id="locktitle"></h2><canvas id="lockcv" width="640" height="560"></canvas><button id="lockx">Not now</button></div>
 <div id="race"><div id="racehud"><span id="lapA">Blue 0/3</span><b id="racemsg"></b><span id="lapB">Red 0/3</span></div>
   <div id="racemenu"><h2>Race!</h2><button id="race1">1 player</button><button id="race2">2 players</button><button id="racex">Not now</button></div>
@@ -2501,7 +2503,7 @@ function updateAB(dt) {
     if (chew.t > 2.6) { chew.ph = 'home'; chew.t = 0; r.rotation.z = 0; c.sit.rotation.x = 0; setPose(c, 'run'); meow('trill', .3); ab.limp = .6; if (!ab.phewTold) { ab.phewTold = true; speechLines([74], .2); } else speech('Phew!', false, 'ab'); }
   } else { const h = HOME[c.spec.id].p; if (go(h[0], h[1], h[2], 3) < .15 || chew.t > 7) { settle(c); chew = null; chewAt = clock + 16; } }
 }
-$('#ridebtn').addEventListener('click', () => { if (ab.riding) dismount(); else mount(); }); $('#hellobtn').addEventListener('click', hello); $('#toybtn').addEventListener('click', playToy); $('#feedbtn').addEventListener('click', () => feed(ab.near)); $('#racebtn').addEventListener('click', openRace); $('#meowbtn').addEventListener('click', meowBtn); $('#lockbtn').addEventListener('click', openLock); $('#lockx').addEventListener('click', closeLock);
+$('#ridebtn').addEventListener('click', () => { if (ab.riding) dismount(); else mount(); }); $('#hellobtn').addEventListener('click', hello); $('#toybtn').addEventListener('click', playToy); $('#feedbtn').addEventListener('click', () => feed(ab.near)); $('#racebtn').addEventListener('click', openRace); $('#meowbtn').addEventListener('click', meowBtn); $('#lockbtn').addEventListener('click', openLock); $('#lockbtn2').addEventListener('click', openLock); $('#lockx').addEventListener('click', closeLock);
 $('#lock').addEventListener('pointerdown', e => { if (e.target.id === 'lockx') return; e.preventDefault(); lockTap(); });
 $('#race1').addEventListener('click', () => startRace(false)); $('#race2').addEventListener('click', () => startRace(true)); $('#racex').addEventListener('click', closeRace); $('#racedone').addEventListener('click', closeRace); $('#raceagain').addEventListener('click', () => startRace(race.two));
 for (const [id, i] of [['goA', 0], ['goB', 1]]) { const b = $('#' + id), set = v => e => { e.preventDefault(); race.cars[i].go = v; b.classList.toggle('down', v); }; b.addEventListener('pointerdown', set(true)); for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, set(false)); } $('#garfbtn').addEventListener('click', () => becomeCat(friends[0]));
@@ -2789,16 +2791,16 @@ const cage = { g: grp(scene), state: 'none', t: 0, next: 0, c: null, back: null,
   g.traverse(m => { if (m.isMesh) m.raycast = noRay; }); box(g, W, Hc, D, new T.MeshBasicMaterial({ visible: false }), 0, Hc / 2, 0); g.userData.tap = () => cageTap(); g.visible = false; }
 const cagePuff = () => emit(texPuff, cage.x, .4, cage.z, 8, { s0: .25, s1: .55, v: .4, up: .4, g: 0, life: .6, grow: .6 });
 function resetCage() { const cg = cage; for (const c of friends) if (c.caged) { c.caged = false; c.flee = null; c.away = false; c.legs.forEach(l => { l.rotation.x = 0; }); c.runG.position.y = 0; place(c, HOME[c.spec.id]); if (c.noRoll) { c.wp = 0; c.wait = 2; } }
-  cg.state = 'none'; cg.c = null; cg.back = null; cg.g.visible = false; cg.next = clock + 14; cg.told = false; $('#lockbtn').classList.remove('on'); closeLock(); }
+  cg.state = 'none'; cg.c = null; cg.back = null; cg.g.visible = false; cg.next = clock + 14; cg.told = false; $('#lockbtn').classList.remove('on'); $('#lockbtn2').classList.remove('on'); closeLock(); }
 function setCage() {                                  // Anya puts a cage down at the open spot nearest to her
   const a = anya, cg = cage; let best = null, bd = 1e9; for (const f of CAGE_SPOTS) { const d = Math.hypot(f[0] - a.x, f[1] - a.z); if (d < bd && Math.hypot(f[0] - P.x, f[1] - P.z) > 1.6 && Math.hypot(f[0] - peepaw.x, f[1] - peepaw.z) > 1.4 && !friends.some(c => Math.hypot(c.root.position.x - f[0], c.root.position.z - f[1]) < 1.3)) { bd = d; best = f; } }
   if (!best) return false; cg.state = 'set'; cg.t = 0; cg.c = null; cg.x = best[0]; cg.z = best[1]; cg.g.position.set(cg.x, 0, cg.z); cg.g.rotation.y = Math.atan2(4.6 - cg.x, -7.6 - cg.z); cg.g.visible = true; cg.open = 1; cg.door.rotation.x = -1.9; cg.bait.visible = true; cg.lockG.visible = false; cg.wait = rand(4, 6); cg.told = false;
   cagePuff(); tone(260, .2, 'square', .08, 0, 180); if (outCat() && Math.hypot(P.x - a.x, P.z - a.z) < 10) speech('I will set a trap!', false, 'anya'); return true; }
 function cageHome(c) { const t = c.noRoll ? TIPPY_WALK[c.wp] : HOME[c.spec.id].p; return [t[0], c.noRoll ? t[1] : t[2]]; }
 function cageWalk(c, x, z, sp) { const q = c.root.position, b = yardBFS(q.x, q.z), pts = yardTrace(b, yardNear(b, x, z)); pts.push([x, z]); c.roll = 0; c.rolled = false; c.root.rotation.z = 0; c.flee = { pts, i: 0, sp }; setPose(c, 'run'); }
-function cageTap() { const cg = cage; if (cg.state === 'caught') { if (isAB() && !ab.riding && Math.hypot(P.x - cg.x, P.z - cg.z) < 3.2) openLock(); else showBanner(cg.c.name + ' is stuck!', 'A B can pick the lock'); } else if (cg.state === 'set') showBanner("Anya's trap!", 'Watch out, kitties!'); }
+function cageTap() { const cg = cage; if (cg.state === 'caught') { if (((isAB() && !ab.riding) || isKit()) && Math.hypot(P.x - cg.x, P.z - cg.z) < 3.2) openLock(); else showBanner(cg.c.name + ' is stuck!', 'A B or the kitten can pick the lock'); } else if (cg.state === 'set') showBanner("Anya's trap!", 'Watch out, kitties!'); }
 function freeCat() { const cg = cage, c = cg.c; if (!c || cg.state !== 'caught') return; cg.state = 'freed'; cg.t = 0; cg.lockG.visible = false; cg.frees++; hop(c); heartsAt(c, 8); meow(c.spec, .5);
-  emit(texStar, cg.x, .8, cg.z, 12, { s0: .1, s1: .24, v: .8, up: 1.1, g: -.5 }); showBanner(c.name + ' is free!', 'A B picked the lock!'); if (Math.hypot(P.x - anya.x, P.z - anya.z) < 12) speech('Hey! My trap!', false, 'anya'); }
+  emit(texStar, cg.x, .8, cg.z, 12, { s0: .1, s1: .24, v: .8, up: 1.1, g: -.5 }); showBanner(c.name + ' is free!', (isKit() ? 'The kitten' : 'A B') + ' picked the lock!'); if (Math.hypot(P.x - anya.x, P.z - anya.z) < 12) speech('Hey! My trap!', false, 'anya'); }
 function updateCage(dt) {
   const cg = cage, out = outCat() && outside(); cg.t += dt;
   if (cg.back) { const c = cg.back; if (runPath(c, dt)) { c.flee = null; c.caged = false; cg.back = null; c.legs.forEach(l => { l.rotation.x = 0; }); c.runG.position.y = 0; if (c.noRoll) { c.away = false; setPose(c, 'sit'); c.wait = rand(1.5, 3); } else { c.away = false; place(c, HOME[c.spec.id]); } } }    // home again
@@ -2809,17 +2811,17 @@ function updateCage(dt) {
   else if (cg.state === 'lure') { const c = cg.c; if (runPath(c, dt) || cg.t > 25) { c.flee = null; c.legs.forEach(l => { l.rotation.x = 0; }); c.runG.position.y = 0; setPose(c, 'sit'); c.root.position.set(cg.x, .04, cg.z); c.root.rotation.y = cg.g.rotation.y;
       cg.state = 'caught'; cg.t = 0; cg.open = 0; cg.bait.visible = false; cg.lockG.visible = true; cg.told = false; cg.mew = 2; if (Math.hypot(P.x - cg.x, P.z - cg.z) < 14) { tone(900, .08, 'square', .1); tone(620, .16, 'square', .1, .07); meow(c.spec, .45); } } }
   else if (cg.state === 'caught') { const c = cg.c, d = Math.hypot(P.x - cg.x, P.z - cg.z); c.root.position.set(cg.x + Math.sin(clock * 9) * .012, .04, cg.z); if (d < 5) c.root.rotation.y += wrapPi(Math.atan2(P.x - cg.x, P.z - cg.z) - c.root.rotation.y) * Math.min(1, dt * 3);
-    if (out && !cg.told && d < 12) { cg.told = true; showBanner(c.name + ' is in a trap!', isAB() ? 'Go and pick the lock!' : 'A B can pick the lock'); }
+    if (out && !cg.told && d < 12) { cg.told = true; showBanner(c.name + ' is in a trap!', isAB() || isKit() ? 'Go and pick the lock!' : 'A B or the kitten can pick the lock'); }
     cg.mew -= dt; if (cg.mew <= 0 && d < 9 && out) { cg.mew = rand(4, 7); meow(c.spec, .3); hop(c); } }
   else if (cg.state === 'freed') { cg.open = 1; const c = cg.c; if (cg.t > 1.0 && c && !cg.back) { const h = cageHome(c); cageWalk(c, h[0], h[1], 2.0); cg.back = c; cg.c = null; }
     if (cg.t > 2.6) { cagePuff(); cg.g.visible = false; cg.state = 'none'; cg.next = clock + 30; } }
   cg.door.rotation.x += (-cg.open * 1.9 - cg.door.rotation.x) * Math.min(1, dt * 8);
-  $('#lockbtn').classList.toggle('on', isAB() && !ab.riding && cg.state === 'caught' && Math.hypot(P.x - cg.x, P.z - cg.z) < 2.2 && !lock.on);
+  { const nearIt = cg.state === 'caught' && Math.hypot(P.x - cg.x, P.z - cg.z) < 2.2 && !lock.on; $('#lockbtn').classList.toggle('on', isAB() && !ab.riding && nearIt); $('#lockbtn2').classList.toggle('on', isKit() && nearIt); }   // A B and the kitten can pick it
 }
 // ---- picking the lock: a pin slides back and forth; tap when it is in the green, three times
 const lock = { on: false, pins: 0, need: 3, x: 0, dir: 1, sp: .75, z0: .4, zw: .26, flash: 0, bad: 0, done: 0, t: 0 };
 function lockZone() { const k = lock.pins; lock.zw = [.28, .24, .2][k] || .2; lock.z0 = rand(.06, .94 - lock.zw); lock.sp = [.7, .85, 1.0][k] || 1.0; }
-function openLock() { if (lock.on || race.on || cage.state !== 'caught' || !isAB()) return; audioInit(); walk = null; Object.assign(lock, { on: true, pins: 0, x: 0, dir: 1, flash: 0, bad: 0, done: 0, t: 0 }); lockZone();
+function openLock() { if (lock.on || race.on || cage.state !== 'caught' || !(isAB() || isKit())) return; audioInit(); walk = null; Object.assign(lock, { on: true, pins: 0, x: 0, dir: 1, flash: 0, bad: 0, done: 0, t: 0 }); lockZone();
   document.body.classList.add('racing'); $('#lock').classList.add('on'); $('#locktitle').textContent = cage.c.name + ' is stuck!'; $('#say').classList.remove('on'); chime(); drawLock(); }
 function closeLock() { if (!lock.on) return; lock.on = false; document.body.classList.remove('racing'); $('#lock').classList.remove('on'); }
 function lockTap() { const k = lock; if (!k.on || k.done > 0 || k.t < .25) return;
