@@ -184,14 +184,21 @@ body.racing #nanabtn{display:none !important}
 #makeup{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vmin,14px);background:rgba(70,36,70,.82);z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;padding:calc(8px + var(--sat,0px)) 8px calc(8px + var(--sab))}
 #makeup.on{display:flex}
 #makeup h2{margin:0;color:#fff;font-size:clamp(22px,5.4vmin,42px);text-shadow:0 3px 0 rgba(44,33,27,.5)}
-#mkcv{height:min(56vh,calc(88vw * 760 / 640));width:auto;max-width:92vw;touch-action:none;cursor:crosshair;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));animation:mkzoom .55s cubic-bezier(.2,.9,.3,1.1) both}
+#mkcv{touch-action:none;cursor:crosshair;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));animation:mkzoom .55s cubic-bezier(.2,.9,.3,1.1) both}
 @keyframes mkzoom{from{transform:scale(.18);opacity:.2}to{transform:scale(1);opacity:1}}
-#mkkit{display:flex;gap:clamp(6px,1.8vmin,14px);flex-wrap:wrap;justify-content:center;max-width:94vw;background:rgba(255,255,255,.92);border-radius:22px;padding:clamp(6px,1.6vmin,12px) clamp(10px,2.4vmin,18px);box-shadow:0 4px 0 rgba(44,33,27,.25)}
-#mkkit .sw{width:clamp(36px,9.5vmin,62px);height:clamp(36px,9.5vmin,62px);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(44,33,27,.25);padding:0}
-#mkkit .sw.sel{box-shadow:0 0 0 4px var(--ink);transform:scale(1.12)}
+#mktools,#mkpal{display:flex;gap:clamp(4px,1.3vmin,10px);flex-wrap:wrap;justify-content:center;align-items:center;max-width:96vw;background:rgba(255,255,255,.92);border-radius:20px;padding:clamp(5px,1.3vmin,10px) clamp(8px,2vmin,16px);box-shadow:0 4px 0 rgba(44,33,27,.25)}
+#mksize,#mkkit{display:flex;gap:clamp(4px,1.3vmin,10px);flex-wrap:wrap;justify-content:center;align-items:center}
+#mksize{padding-right:clamp(6px,1.6vmin,12px);border-right:2px solid rgba(44,33,27,.15)}
+#mktools .tl,#mksize .sz{width:clamp(28px,7.3vmin,54px);height:clamp(28px,7.3vmin,54px);border-radius:14px;border:2px solid rgba(44,33,27,.18);background:#fff;padding:3px;display:flex;align-items:center;justify-content:center}
+#mktools .tl svg{width:100%;height:100%}
+#mksize .sz i{display:block;border-radius:50%;background:var(--ink)}
+#mktools .tl.sel,#mksize .sz.sel{background:var(--gold);border-color:var(--ink);transform:scale(1.1)}
+#mkkit .sw{width:clamp(26px,6.8vmin,46px);height:clamp(26px,6.8vmin,46px);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px rgba(44,33,27,.25);padding:0}
+#mkkit .sw.sel{box-shadow:0 0 0 4px var(--ink);transform:scale(1.14)}
 #makeup .row2{display:flex;gap:clamp(10px,3vmin,24px)}
 #makeup .row2 button{font-weight:700;border-radius:99px;border:3px solid #fff;box-shadow:0 4px 0 rgba(44,33,27,.3);color:var(--ink);background:var(--gold);font-size:clamp(17px,4.2vmin,28px);padding:.35em 1.1em .4em}
-#makeup #mkwipe{background:#fff;border-color:var(--gold)}
+#makeup #mkwipe,#makeup #mkundo{background:#fff;border-color:var(--gold)}
+#makeup #mkundo:disabled{opacity:.45}
 #lock{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1vmin;background:rgba(38,28,52,.6);z-index:6;touch-action:none;user-select:none;-webkit-user-select:none}
 #lock.on{display:flex}
 #lock h2{margin:0;color:#fff;font-size:clamp(24px,6vmin,46px);text-shadow:0 3px 0 rgba(44,33,27,.5)}
@@ -309,9 +316,9 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
   </div>
 </div>
 
-<div id="ver">Updated Dec 13, 6:30 PM</div>
+<div id="ver">Updated Dec 13, 6:47 PM</div>
 <button id="nanabtn">Make-up!</button>
-<div id="makeup"><h2>Make-up for Nana!</h2><canvas id="mkcv" width="640" height="760"></canvas><div id="mkkit"></div><div class="row2"><button id="mkwipe">Wipe off</button><button id="mkdone">Done</button></div></div>
+<div id="makeup"><h2 id="mktitle">Make-up!</h2><canvas id="mkcv" width="640" height="760"></canvas><div id="mktools"></div><div id="mkpal"><div id="mksize"></div><div id="mkkit"></div></div><div class="row2"><button id="mkundo">Undo</button><button id="mkwipe">Wipe off</button><button id="mkdone">Done</button></div></div>
 <div id="lock"><h2 id="locktitle"></h2><canvas id="lockcv" width="640" height="560"></canvas><button id="lockx">Not now</button></div>
 <div id="race"><div id="racehud"><span id="lapA">Blue 0/3</span><b id="racemsg"></b><span id="lapB">Red 0/3</span></div>
   <div id="racemenu"><h2>Race!</h2><button id="race1">1 player</button><button id="race2">2 players</button><button id="racex">Not now</button></div>
@@ -2526,8 +2533,8 @@ function updateAB(dt) {
   } else { const h = HOME[c.spec.id].p; if (go(h[0], h[1], h[2], 3) < .15 || chew.t > 7) { settle(c); chew = null; chewAt = clock + 16; } }
 }
 $('#ridebtn').addEventListener('click', () => { if (ab.riding) dismount(); else mount(); }); $('#hellobtn').addEventListener('click', hello); $('#toybtn').addEventListener('click', playToy); $('#feedbtn').addEventListener('click', () => feed(ab.near)); $('#racebtn').addEventListener('click', openRace); $('#meowbtn').addEventListener('click', meowBtn); $('#lockbtn').addEventListener('click', openLock); $('#lockbtn2').addEventListener('click', openLock); $('#lockx').addEventListener('click', closeLock);
-$('#nanabtn').addEventListener('click', openMakeup); $('#mkdone').addEventListener('click', () => closeMakeup(true)); $('#mkwipe').addEventListener('click', mkWipe);
-{ const cv = $('#mkcv'); cv.addEventListener('pointerdown', e => { e.preventDefault(); makeup.down = true; try { cv.setPointerCapture(e.pointerId); } catch (err) {} mkStroke(e, true); }); cv.addEventListener('pointermove', e => { if (makeup.down) { e.preventDefault(); mkStroke(e, false); } }); for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, () => { makeup.down = false; }); }
+$('#nanabtn').addEventListener('click', openMakeup); $('#mkdone').addEventListener('click', () => closeMakeup(true)); $('#mkwipe').addEventListener('click', mkWipe); $('#mkundo').addEventListener('click', mkUndo);
+{ const cv = $('#mkcv'); cv.addEventListener('pointerdown', e => { e.preventDefault(); makeup.down = true; try { cv.setPointerCapture(e.pointerId); } catch (err) {} mkStroke(e, true); }); cv.addEventListener('pointermove', e => { if (makeup.down) { e.preventDefault(); mkStroke(e, false); } }); for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, () => { makeup.down = false; }); window.addEventListener('resize', () => { if (makeup.on) mkFit(); }); }
 $('#lock').addEventListener('pointerdown', e => { if (e.target.id === 'lockx') return; e.preventDefault(); lockTap(); });
 $('#race1').addEventListener('click', () => startRace(false)); $('#race2').addEventListener('click', () => startRace(true)); $('#racex').addEventListener('click', closeRace); $('#racedone').addEventListener('click', closeRace); $('#raceagain').addEventListener('click', () => startRace(race.two));
 for (const [id, i] of [['goA', 0], ['goB', 1]]) { const b = $('#' + id), set = v => e => { e.preventDefault(); race.cars[i].go = v; b.classList.toggle('down', v); }; b.addEventListener('pointerdown', set(true)); for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, set(false)); } $('#garfbtn').addEventListener('click', () => becomeCat(friends[0]));
@@ -2962,30 +2969,76 @@ const bowlB = grp(scene); { cyl(bowlB, .09, .07, .05, L(0x3a9be6), 0, .025, 0, 1
 auntB.wait = 6; auntB.last = new Map(); auntNorm.cool = 0; auntNorm.cheer = 0;
 const hearNPC = (q, r = 5.5) => Math.hypot(P.x - q.x, P.z - q.z) < r;
 const NORM_SAYS = [['norm1', 'CHEESEBURGER!', 'burger'], ['norm3', 'Marella, do you want a cheeseburger?', 'burger'], ['norm5', 'I love you, Marella!', 'love'], ['norm2', 'Cheeseburger!', 'burger'], ['norm4', 'Marella, do you want a cheeseburger?', 'burger'], ['norm6', 'Bye!', 'bye']];
-/* ================= make-up for Nana: a yellow button beside Aunt Norm opens her picture, big, with a make-up kit. What you paint stays on her face in the game ================= */
-const MK_COLORS = [['Lipstick', '#e0245e'], ['Pink', '#ff8fb8'], ['Peach', '#ff7a59'], ['Purple', '#9b5de5'], ['Blue', '#3fa9f5'], ['Green', '#38c98e'], ['Sparkle', '#f7c948'], ['Liner', '#2c211b']];
-const makeup = { on: false, col: 0, img: null, paint: null, down: false, lx: 0, ly: 0, used: false, tex: null, base: null };
-function mkSetup() { const m = makeup; if (m.paint) return true; const face = auntNorm.head.userData.face, im = face.material.map && face.material.map.image; if (!im || !im.width) return false;
-  m.img = im; m.base = face.material.map; const cv = $('#mkcv'); cv.height = 760; cv.width = Math.round(760 * im.width / im.height); m.paint = document.createElement('canvas'); m.paint.width = cv.width; m.paint.height = cv.height;
-  const row = $('#mkkit'); MK_COLORS.forEach((c, i) => { const b = document.createElement('button'); b.className = 'sw'; b.style.background = i === 6 ? 'radial-gradient(circle at 30% 30%, #fff, #f7c948 45%, #e2a516)' : c[1]; b.setAttribute('aria-label', c[0]); b.addEventListener('click', () => { m.col = i; mkPick(); tone(600 + i * 60, .08, 'triangle', .12); }); row.appendChild(b); });
-  return true; }
-function mkPick() { [...$('#mkkit').children].forEach((b, i) => b.classList.toggle('sel', i === makeup.col)); }
-function mkDraw() { const m = makeup, cv = $('#mkcv'), g = cv.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(m.img, 0, 0, cv.width, cv.height);
-  g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .82; g.drawImage(m.paint, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }          // the colour only shows on her, never on the background
-function mkDab(x, y) { const m = makeup, g = m.paint.getContext('2d'), c = MK_COLORS[m.col][1], k = m.paint.height / 760;
-  if (m.col === 6) { for (let i = 0; i < 5; i++) { const a = rand(0, PI * 2), r = rand(0, 24) * k, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r, sz = rand(1.5, 4) * k; g.fillStyle = Math.random() < .35 ? '#ffffff' : c; g.globalAlpha = .95; g.beginPath(); g.moveTo(px, py - sz * 1.6); g.lineTo(px + sz * .5, py - sz * .5); g.lineTo(px + sz * 1.6, py); g.lineTo(px + sz * .5, py + sz * .5); g.lineTo(px, py + sz * 1.6); g.lineTo(px - sz * .5, py + sz * .5); g.lineTo(px - sz * 1.6, py); g.lineTo(px - sz * .5, py - sz * .5); g.closePath(); g.fill(); } g.globalAlpha = 1; return; }
-  const r = (m.col === 7 ? 6 : m.col === 0 ? 11 : 21) * k, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c); gr.addColorStop(m.col === 7 || m.col === 0 ? .7 : .35, c); gr.addColorStop(1, c + '00'); g.globalAlpha = m.col === 7 ? .9 : m.col === 0 ? .6 : .22; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, PI * 2); g.fill(); g.globalAlpha = 1; }
+/* ================= make-up: walk up to anybody and a yellow button opens their picture, big, with a make-up kit. On people it stays on their face in the game ================= */
+const MK_COLORS = ['#d81e4a', '#ff4f8b', '#ff8fb8', '#b03a7a', '#ff7a59', '#ffa23a', '#f7c948', '#38c98e', '#2bb8c4', '#3fa9f5', '#9b5de5', '#6b3fa0', '#2c211b', '#ffffff'];
+const MK_TOOLS = [
+  { id: 'lipstick', name: 'Lipstick', r: [7, 11, 16], a: .6, hard: .7 }, { id: 'gloss', name: 'Lip gloss', r: [7, 11, 16], a: .42, hard: .6, shine: true },
+  { id: 'blush', name: 'Blush', r: [16, 24, 34], a: .16, hard: .3 }, { id: 'shadow', name: 'Eye shadow', r: [10, 15, 22], a: .3, hard: .4 }, { id: 'liner', name: 'Eyeliner', r: [3, 5, 8], a: .9, hard: .8 },
+  { id: 'sparkle', name: 'Sparkles', r: [14, 22, 32], scatter: true }, { id: 'heart', name: 'Hearts', r: [13, 20, 30], stamp: 'heart' }, { id: 'star', name: 'Stars', r: [13, 20, 30], stamp: 'star' }, { id: 'flower', name: 'Flowers', r: [13, 20, 30], stamp: 'flower' },
+  { id: 'eraser', name: 'Eraser', r: [12, 20, 30], erase: true }];
+const MK_ICON = {
+  lipstick: '<rect x="8" y="12" width="8" height="10" rx="1.5" fill="#2c211b"/><path d="M9.5 12V6.5l5-3V12z" fill="#e0245e"/>',
+  gloss: '<rect x="10" y="2.5" width="4" height="9.5" rx="2" fill="#ff8fb8"/><rect x="9" y="12" width="6" height="9.5" rx="1.5" fill="#2c211b"/><circle cx="11.3" cy="5.5" r=".9" fill="#fff"/>',
+  blush: '<circle cx="12" cy="12" r="9.5" fill="#ff8fb8" opacity=".4"/><circle cx="12" cy="12" r="5.5" fill="#ff8fb8"/>',
+  shadow: '<path d="M2.5 15c3-8 16-8 19 0z" fill="#9b5de5"/><path d="M2.5 15c3 4.5 16 4.5 19 0" fill="none" stroke="#2c211b" stroke-width="1.7"/>',
+  liner: '<path d="M4.5 19.5L16.5 7.5l2.5 2.5L7 22l-3.5.5z" fill="#2c211b"/><path d="M16.5 7.5l2-2L21 8l-2 2z" fill="#f7c948"/>',
+  sparkle: '<path d="M9 2.5l1.7 4.8L15.5 9l-4.8 1.7L9 15.5l-1.7-4.8L2.5 9l4.8-1.7z" fill="#f7c948"/><path d="M17.5 13l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="#f7c948"/>',
+  heart: '<path d="M12 21C4 15 2.5 10.5 4.6 7.2 6.5 4.3 10.3 4.6 12 7.6c1.7-3 5.5-3.3 7.4-.4C21.5 10.5 20 15 12 21z" fill="#e0245e"/>',
+  star: '<path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z" fill="#f7c948"/>',
+  flower: '<g fill="#ff8fb8"><circle cx="12" cy="6" r="4"/><circle cx="17.7" cy="10.1" r="4"/><circle cx="15.5" cy="16.9" r="4"/><circle cx="8.5" cy="16.9" r="4"/><circle cx="6.3" cy="10.1" r="4"/></g><circle cx="12" cy="12" r="3.2" fill="#f7c948"/>',
+  eraser: '<path d="M4 15.5l8.5-9.5 7.5 5.5-8 9.5H7z" fill="#ff8fb8" stroke="#2c211b" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.6 10.4l7.4 5.6" stroke="#2c211b" stroke-width="1.5"/>' };
+const makeup = { on: false, col: 1, tool: 0, size: 1, who: null, near: null, down: false, lx: 0, ly: 0, sx: 0, sy: 0, built: false }, mkSets = {};
+function mkNearest() {                                 // who is she standing next to? People first, then the animals with a photo
+  let best = null, bd = 1e9; const tryIt = (t, reach, w) => { const d = Math.hypot(P.x - t.x, P.z - t.z); if (d < reach && d * w < bd) { bd = d * w; best = t; } };
+  for (const o of [[auntNorm, 'norm', 'Nana'], [auntB, 'auntb', 'Aunt B'], [anya, 'anya', 'Anya'], [peepaw, 'peepaw', 'PeePaw']]) tryIt({ key: o[1], name: o[2], x: o[0].x, z: o[0].z, y: 1.2, sp: o[0].head.userData.face, o: o[0] }, o[0] === auntNorm ? 2.4 : 2.0, 1);
+  if (man.root.visible) tryIt({ key: 'mark', name: 'Mark', x: man.x, z: man.z, y: 1.4, sp: man.face, mark: true }, 2.2, 1);
+  const me = catMode && catMode.c, pet = (c, key, name) => { if (c === me || !c.root.visible) return; const q = c.root.position; tryIt({ key, name, x: q.x, z: q.z, y: q.y + .5, c }, 1.5, 1.5); };
+  for (const c of cats) if (c.state === 'home') pet(c, c.spec.id, c.name); pet(brunie, 'brunie', 'Brunie'); for (const c of friends) if (!c.flee) pet(c, c.spec.id, c.name); if (!ab.riding) pet(ab, 'ab', 'A B');
+  if (angus.root.visible && !ab.riding) { const q = angus.root.position; tryIt({ key: 'angus', name: 'Angus', x: q.x, z: q.z, y: q.y + .7, dog: true }, 1.6, 1.5); }
+  return best; }
+function mkBuild() { const m = makeup; if (m.built) return; m.built = true;
+  MK_TOOLS.forEach((t, i) => { const b = document.createElement('button'); b.className = 'tl'; b.setAttribute('aria-label', t.name); b.title = t.name; b.innerHTML = '<svg viewBox="0 0 24 24">' + MK_ICON[t.id] + '</svg>'; b.addEventListener('click', () => { m.tool = i; mkPick(); tone(500 + i * 40, .08, 'triangle', .12); }); $('#mktools').appendChild(b); });
+  [8, 13, 19].forEach((d, i) => { const b = document.createElement('button'); b.className = 'sz'; b.setAttribute('aria-label', ['Small', 'Medium', 'Big'][i] + ' brush'); b.innerHTML = `<i style="width:${d}px;height:${d}px"></i>`; b.addEventListener('click', () => { m.size = i; mkPick(); tone(420 + i * 90, .08, 'sine', .12); }); $('#mksize').appendChild(b); });
+  MK_COLORS.forEach((c, i) => { const b = document.createElement('button'); b.className = 'sw'; b.style.background = c; b.setAttribute('aria-label', 'Colour ' + (i + 1)); b.addEventListener('click', () => { m.col = i; if (MK_TOOLS[m.tool].erase) m.tool = 0; mkPick(); tone(600 + i * 40, .08, 'triangle', .12); }); $('#mkkit').appendChild(b); }); }
+function mkPick() { const m = makeup; [...$('#mktools').children].forEach((b, i) => b.classList.toggle('sel', i === m.tool)); [...$('#mksize').children].forEach((b, i) => b.classList.toggle('sel', i === m.size)); [...$('#mkkit').children].forEach((b, i) => b.classList.toggle('sel', i === m.col && !MK_TOOLS[m.tool].erase)); }
+function mkDraw() { const w = makeup.who, cv = $('#mkcv'), g = cv.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(w.img, 0, 0, cv.width, cv.height);
+  g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .9; g.drawImage(w.paint, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }          // the colour only shows on the face, never on the background
+function mkShape(g, kind, x, y, r, c) { g.save(); g.translate(x, y); g.lineJoin = 'round'; g.lineWidth = Math.max(1.5, r * .16); g.strokeStyle = c === '#ffffff' ? '#ff8fb8' : '#ffffff'; g.fillStyle = c; g.beginPath();
+  if (kind === 'heart') { for (let i = 0; i <= 40; i++) { const t = i / 40 * PI * 2, px = r * Math.pow(Math.sin(t), 3), py = -r * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16; if (i) g.lineTo(px, py); else g.moveTo(px, py); } g.closePath(); g.stroke(); g.fill(); }
+  else if (kind === 'star') { for (let i = 0; i < 10; i++) { const a = -PI / 2 + i * PI / 5, rr = i % 2 ? r * .45 : r; if (i) g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else g.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.stroke(); g.fill(); }
+  else { for (let i = 0; i < 5; i++) { const a = -PI / 2 + i * PI * 2 / 5; g.moveTo(Math.cos(a) * r * .58 + r * .45, Math.sin(a) * r * .58); g.arc(Math.cos(a) * r * .58, Math.sin(a) * r * .58, r * .45, 0, PI * 2); } g.stroke(); g.fill(); g.beginPath(); g.fillStyle = c === '#f7c948' ? '#ffffff' : '#f7c948'; g.arc(0, 0, r * .34, 0, PI * 2); g.fill(); }
+  g.restore(); }
+function mkDab(x, y, first) { const m = makeup, w = m.who, g = w.paint.getContext('2d'), t = MK_TOOLS[m.tool], c = MK_COLORS[m.col], k = w.paint.height / 760, r = t.r[m.size] * k;
+  if (t.erase) { g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(x, y, r, 0, PI * 2); g.fill(); g.globalCompositeOperation = 'source-over'; return; }
+  if (t.stamp) { if (!first && Math.hypot(x - m.sx, y - m.sy) < r * 2.4) return; m.sx = x; m.sy = y; mkShape(g, t.stamp, x, y, r, c); tone(700 + Math.random() * 300, .06, 'triangle', .08); return; }
+  if (t.scatter) { for (let i = 0; i < 4; i++) { const a = rand(0, PI * 2), rr = rand(0, r), px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr, sz = rand(1.5, 4.2) * k; g.fillStyle = Math.random() < .35 ? '#ffffff' : c; g.globalAlpha = .95; g.beginPath(); for (let j = 0; j < 8; j++) { const b = j * PI / 4, q = j % 2 ? sz * .6 : sz * 1.7; if (j) g.lineTo(px + Math.sin(b) * q, py - Math.cos(b) * q); else g.moveTo(px + Math.sin(b) * q, py - Math.cos(b) * q); } g.closePath(); g.fill(); } g.globalAlpha = 1; return; }
+  const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c); gr.addColorStop(t.hard, c); gr.addColorStop(1, c + '00'); g.globalAlpha = t.a; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, PI * 2); g.fill();
+  if (t.shine && Math.random() < .1) { g.globalAlpha = .75; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x + rand(-r, r) * .4, y + rand(-r, r) * .4, rand(1.2, 2.6) * k, 0, PI * 2); g.fill(); }      // a little shine in the gloss
+  g.globalAlpha = 1; }
 function mkStroke(e, start) { const m = makeup, cv = $('#mkcv'), b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * cv.width, y = (e.clientY - b.top) / b.height * cv.height;
-  if (start) { m.lx = x; m.ly = y; mkDab(x, y); } else { const d = Math.hypot(x - m.lx, y - m.ly), n = Math.max(1, Math.ceil(d / 5)); for (let i = 1; i <= n; i++) mkDab(m.lx + (x - m.lx) * i / n, m.ly + (y - m.ly) * i / n); m.lx = x; m.ly = y; }
-  m.used = true; mkDraw(); }
-function openMakeup() { const m = makeup; if (m.on || race.on || lock.on || song.on || mode !== 'play' || !mkSetup()) return; audioInit(); walk = null; joy.x = joy.y = 0; m.on = true; m.down = false; mkPick(); mkDraw();
+  if (start) { mkSnap(); m.lx = x; m.ly = y; mkDab(x, y, true); } else { const d = Math.hypot(x - m.lx, y - m.ly), n = Math.max(1, Math.ceil(d / 5)); for (let i = 1; i <= n; i++) mkDab(m.lx + (x - m.lx) * i / n, m.ly + (y - m.ly) * i / n, false); m.lx = x; m.ly = y; }
+  if (!MK_TOOLS[m.tool].erase) m.who.used = true; mkDraw(); }
+function mkFit() { const cv = $('#mkcv'), tall = innerHeight > innerWidth, hv = Math.min(innerHeight * (tall ? .44 : .5), innerWidth * .9 * cv.height / cv.width); cv.style.height = hv + 'px'; cv.style.width = hv * cv.width / cv.height + 'px'; }
+function openMakeup() { const m = makeup, t = m.near; if (m.on || !t || race.on || lock.on || song.on || mode !== 'play') return; audioInit();
+  let w = mkSets[t.key];
+  if (!w) { let im; if (t.sp) { const tx = t.mark ? man.faceTex.smile : t.sp.material.map; im = tx && tx.image; if (!im || !im.width) return; w = { img: im, base: tx }; }
+    else { im = m.loading && m.loading.key === t.key ? m.loading.im : new Image(); if (!im.src) { im.src = 'img/' + t.key + '.jpg'; m.loading = { key: t.key, im }; } if (!im.complete || !im.width) { im.onload = () => { if (makeup.near && makeup.near.key === t.key) openMakeup(); }; return; } w = { img: im }; }
+    w.paint = document.createElement('canvas'); w.paint.height = 760; w.paint.width = Math.round(760 * im.width / im.height); w.used = false; w.tex = null; mkSets[t.key] = w; }
+  Object.assign(w, { key: t.key, name: t.name, x: t.x, y: t.y, z: t.z, sp: t.sp, mark: t.mark, c: t.c, dog: t.dog, o: t.o }); m.who = w; mkBuild();
+  const cv = $('#mkcv'); cv.width = w.paint.width; cv.height = w.paint.height; mkFit(); walk = null; joy.x = joy.y = 0; m.on = true; m.down = false; mkPick(); mkDraw(); mkUndoBtn(); $('#mktitle').textContent = 'Make-up for ' + w.name + '!';
   document.body.classList.add('racing'); const el = $('#makeup'); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); $('#nanabtn').classList.remove('on'); $('#say').classList.remove('on'); chime(); }
-function closeMakeup(done) { const m = makeup; if (!m.on) return; m.on = false; document.body.classList.remove('racing'); $('#makeup').classList.remove('on'); if (!done) return;
-  const face = auntNorm.head.userData.face;                                  // she wears it in the game now
-  if (m.used) { const c = document.createElement('canvas'); c.width = $('#mkcv').width; c.height = $('#mkcv').height; c.getContext('2d').drawImage($('#mkcv'), 0, 0); if (m.tex) m.tex.dispose(); m.tex = new T.CanvasTexture(c); if (REAL) m.tex.colorSpace = THREE.SRGBColorSpace; face.material.map = m.tex; }
-  else face.material.map = m.base;
-  face.material.needsUpdate = true; auntNorm.cheer = 2.2; fanfare(); emit(texSpark, auntNorm.x, 1.25, auntNorm.z, 14, { s0: .1, s1: .26, v: .6, up: .8, g: -.3, spread: .3 }); showBanner(m.used ? 'So pretty, Nana!' : 'All clean!', m.used ? 'Look at her now' : 'No make-up today'); const r = round; setTimeout(() => { if (r === round && mode === 'play') cheeseburger(); }, 900); }
-function mkWipe() { const m = makeup; m.paint.getContext('2d').clearRect(0, 0, m.paint.width, m.paint.height); m.used = false; mkDraw(); tone(300, .2, 'sine', .12, 0, 900); }
+function closeMakeup(done) { const m = makeup, w = m.who; if (!m.on) return; m.on = false; document.body.classList.remove('racing'); $('#makeup').classList.remove('on'); if (!done || !w) return;
+  if (w.sp) {                                                               // a person: they wear it in the game now
+    let tx = w.base; if (w.used) { const c = document.createElement('canvas'); c.width = $('#mkcv').width; c.height = $('#mkcv').height; c.getContext('2d').drawImage($('#mkcv'), 0, 0); if (w.tex) w.tex.dispose(); w.tex = tx = new T.CanvasTexture(c); if (REAL) tx.colorSpace = THREE.SRGBColorSpace; }
+    if (w.mark) { man.faceTex.smile = tx; if (man.faceNow === 'smile') { man.face.material.map = tx; man.face.material.needsUpdate = true; } } else { w.sp.material.map = tx; w.sp.material.needsUpdate = true; } }
+  else { const badge = document.querySelector('#b-' + w.key + ' i'); if (badge) badge.style.backgroundImage = w.used ? `url(${$('#mkcv').toDataURL('image/jpeg', .85)})` : img(w.key); }      // a house cat: the picture at the top of the screen wears it
+  fanfare(); emit(texSpark, w.x, w.y, w.z, 14, { s0: .1, s1: .26, v: .6, up: .8, g: -.3, spread: .3 }); showBanner(w.used ? 'So pretty, ' + w.name + '!' : 'All clean!', w.used ? 'Look at that!' : 'No make-up today');
+  if (w.key === 'norm') { auntNorm.cheer = 2.2; const r = round; setTimeout(() => { if (r === round && mode === 'play') cheeseburger(); }, 900); }
+  else if (w.dog) { angus.hop = 1; bark(.5); } else if (w.c === ab) { ab.hop = 1; squeak(); } else if (w.c) { hop(w.c); meow(w.c.spec, .4); } }
+function mkSnap() { const w = makeup.who, c = document.createElement('canvas'); c.width = w.paint.width; c.height = w.paint.height; c.getContext('2d').drawImage(w.paint, 0, 0); (w.undo = w.undo || []).push({ c, used: w.used }); if (w.undo.length > 20) w.undo.shift(); mkUndoBtn(); }      // remember the picture before each stroke
+function mkUndoBtn() { const w = makeup.who; $('#mkundo').disabled = !(w && w.undo && w.undo.length); }
+function mkUndo() { const w = makeup.who, u = w.undo && w.undo.pop(); if (!u) return; const g = w.paint.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, w.paint.width, w.paint.height); g.drawImage(u.c, 0, 0); w.used = u.used; mkDraw(); mkUndoBtn(); tone(520, .1, 'sine', .12, 0, 360); }
+function mkWipe() { const w = makeup.who; mkSnap(); w.paint.getContext('2d').clearRect(0, 0, w.paint.width, w.paint.height); w.used = false; mkDraw(); tone(300, .2, 'sine', .12, 0, 900); }
 function cheeseburger() {                             // each tap plays her next line, cut from her phone call
   const n = auntNorm, q = NORM_SAYS[(n.line = ((n.line ?? -1) + 1) % NORM_SAYS.length)]; n.cheer = 1.4; n.cool = clock + 2; n.kind = q[2];
   stopVO(); try { speechSynthesis.cancel(); } catch (e) {} const heard = playBuf(q[0], 1.5); speech(q[1], !heard, 'auntnorm');
@@ -3001,7 +3054,7 @@ function resetAunts() { const b = auntB; auntHome(); b.x = b.home.x; b.z = b.hom
 function updateAunts(dt) {
   const n = auntNorm, b = auntB;
   // Aunt Norm: watches you come over, and holds her burger up high
-  $('#nanabtn').classList.toggle('on', mode === 'play' && Math.hypot(P.x - n.x, P.z - n.z) < 2.5 && !cardCat && !song.on && !makeup.on && !race.on && !lock.on && !P.netted);
+  makeup.near = mode === 'play' && !cardCat && !song.on && !makeup.on && !race.on && !lock.on && !P.netted ? mkNearest() : null; $('#nanabtn').classList.toggle('on', !!makeup.near);
   { const d = Math.hypot(P.x - n.x, P.z - n.z), look = d < 4.5 ? clamp(wrapPi(Math.atan2(P.x - n.x, P.z - n.z) - n.ry), -1.1, 1.1) : 0; n.head.rotation.y += (look - n.head.rotation.y) * Math.min(1, dt * 4);
     if (mode === 'play' && d < 2.0 && !n.greeted && clock > n.cool && !cardCat) { n.greeted = true; cheeseburger(); if (pup.pal) setTimeout(() => { if (pup.pal) { yip(.4); pup.hopT = .5; } }, 900); } if (n.greeted && d > 4.5) { n.greeted = false; n.cool = Math.max(n.cool, clock + 5); } n.cheer = Math.max(0, n.cheer - dt); n.root.position.y = 0; personPose(n, dt, n.cheer > 0 ? -2.5 + Math.sin(clock * 14) * .12 : -1.1); n.arms[0].rotation.x = n.cheer > 0 && n.kind === 'bye' ? -2.6 + Math.sin(clock * 14) * .2 : -.75; }
   // Aunt B: every little while she walks to a cat that is home (or Brunie on the patio), puts down a bowl, and goes back to the kitchen
@@ -3261,7 +3314,7 @@ if (REAL) {
   loadModel('plant').then(m => { plantG.visible = false; put(m, world, -1.02, 0, 3.52, .8, 1.45); }).catch(() => {});
 }
 if (PIXAR) pixShadows(true);
-window.__game = { STAIR, makeup, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
+window.__game = { STAIR, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
 requestAnimationFrame(frame);
 })();
 
