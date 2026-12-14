@@ -178,9 +178,9 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
 #abbar button:active,#kitbar button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(44,33,27,.3)}
 #abbar #ridebtn,#abbar #garfbtn,#abbar #racebtn,#abbar #lockbtn{display:none;background:var(--gold);border-color:#fff}
 #abbar #ridebtn.on,#abbar #garfbtn.on,#abbar #racebtn.on,#abbar #lockbtn.on{display:block}
-#nanabtn{position:absolute;left:50%;top:57%;transform:translateX(-50%);display:none;z-index:5;font-weight:700;border-radius:99px;border:3px solid #fff;box-shadow:0 4px 0 rgba(44,33,27,.3);color:var(--ink);background:var(--gold);font-size:clamp(17px,4.2vmin,28px);padding:.35em 1em .4em}
-#nanabtn.on{display:block}
-body.racing #nanabtn,body.racing #pupbtn{display:none !important}
+#nanabtn,#frogbtn{position:absolute;left:50%;top:57%;transform:translateX(-50%);display:none;z-index:5;font-weight:700;border-radius:99px;border:3px solid #fff;box-shadow:0 4px 0 rgba(44,33,27,.3);color:var(--ink);background:var(--gold);font-size:clamp(17px,4.2vmin,28px);padding:.35em 1em .4em}
+#nanabtn.on,#frogbtn.on{display:block}
+body.racing #nanabtn,body.racing #pupbtn,body.racing #frogbtn{display:none !important}
 #pupbtn{position:absolute;left:calc(8px + var(--sal,0px));top:40%;display:none;z-index:5;font-weight:700;border-radius:99px;border:3px solid var(--gold);box-shadow:0 4px 0 rgba(44,33,27,.3);color:var(--ink);background:#fff;font-size:clamp(12px,2.8vmin,19px);padding:.35em .8em .4em}
 #pupbtn.on{display:block}
 #makeup{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vmin,14px);background:rgba(70,36,70,.82);z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;padding:calc(8px + var(--sat,0px)) 8px calc(8px + var(--sab))}
@@ -271,6 +271,7 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
     <button class="round" id="mute" aria-label="Sound on or off">🔊</button>
     <div class="pill" id="treats" aria-label="Treats found"><svg viewBox="0 0 24 24"><path d="M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z" fill="#ff9a3c" stroke="#2c211b" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.2" fill="#2c211b"/></svg><b>0</b>/5</div>
     <button class="pill" id="pawpill" aria-label="Golden Paws found. Tap for the list"><svg viewBox="0 0 24 24" fill="#f6b93b" stroke="#8a560c" stroke-width="1.3"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="5.2" cy="10.2" r="2.3"/><circle cx="9.6" cy="6.2" r="2.4"/><circle cx="14.4" cy="6.2" r="2.4"/><circle cx="18.8" cy="10.2" r="2.3"/></svg><b>0</b>/7</button>
+    <div class="pill" id="frogpill" hidden aria-label="Frogs in the aquarium"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="8" ry="6" fill="#5fbf4a" stroke="#2c211b" stroke-width="1.4"/><circle cx="7.5" cy="8.5" r="3.2" fill="#5fbf4a" stroke="#2c211b" stroke-width="1.4"/><circle cx="16.5" cy="8.5" r="3.2" fill="#5fbf4a" stroke="#2c211b" stroke-width="1.4"/><circle cx="7.5" cy="8.3" r="1.2" fill="#2c211b"/><circle cx="16.5" cy="8.3" r="1.2" fill="#2c211b"/><path d="M8.5 16.5c2 1.6 5 1.6 7 0" fill="none" stroke="#2c211b" stroke-width="1.4" stroke-linecap="round"/></svg><b id="frogn">0/12</b></div>
     <div class="pill" id="lvl">Level 1</div>
     <button class="round" id="again" aria-label="New game">↻</button>
   </div>
@@ -319,9 +320,10 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
   </div>
 </div>
 
-<div id="ver">Updated Dec 13, 7:01 PM</div>
+<div id="ver">Updated Dec 13, 7:16 PM</div>
 <button id="nanabtn">Make-up!</button>
 <button id="pupbtn">Puppy: box!</button>
+<button id="frogbtn">Let them go</button>
 <div id="makeup"><h2 id="mktitle">Make-up!</h2><canvas id="mkcv" width="640" height="760"></canvas><div id="mktools"></div><div id="mkhats"></div><div id="mkpal"><div id="mksize"></div><div id="mkkit"></div></div><div class="row2"><button id="mkundo">Undo</button><button id="mkwipe">Wipe off</button><button id="mkdone">Done</button></div></div>
 <div id="lock"><h2 id="locktitle"></h2><canvas id="lockcv" width="640" height="560"></canvas><button id="lockx">Not now</button></div>
 <div id="race"><div id="racehud"><span id="lapA">Blue 0/3</span><b id="racemsg"></b><span id="lapB">Red 0/3</span></div>
@@ -885,13 +887,13 @@ let blinds;
 /* ---- patio ---- */
 {
   const fm = L(0xffffff, texFence);
-  wall(-6.14, 4.14, -6, 7.64, 0, 1.85, fm, .6); wall(-6.14, 7.5, .14, 7.64, 0, 1.85, fm, .6); wall(0, 4.14, .14, 7.64, 0, 1.85, fm, .6);
+  wall(-6.14, 4.14, -6, 5.95, 0, 1.85, fm, .6); wall(-6.14, 6.95, -6, 7.64, 0, 1.85, fm, .6); wall(-6.14, 7.5, .14, 7.64, 0, 1.85, fm, .6); wall(0, 4.14, .14, 7.64, 0, 1.85, fm, .6);
   box(world, 6.3, .07, 2.0, L(0x56616f), -3, 2.5, 5.1);                         // awning
   cyl(world, .04, .04, 2.5, L(0x56616f), -5.8, 1.25, 6.05, 8); cyl(world, .04, .04, 2.5, L(0x56616f), -.2, 1.25, 6.05, 8);
   const leaf = [L(0x3f8f4f), L(0x56a85e), L(0x2f7a45)];
   for (let i = 0; i < 16; i++) sph(world, rand(.25, .42), pick(leaf), -5.6 + i * .36 + rand(-.1, .1), rand(.2, .5), 7.2 + rand(-.1, .1), 1, rand(.8, 1.1), 1, 8, 6);
   for (let i = 0; i < 22; i++) { const v = sph(world, rand(.1, .2), pick(leaf), rand(-5.8, -.3), rand(.6, 1.7), 7.46, 1, 1, .3, 7, 5); v.raycast = noRay; }
-  for (let i = 0; i < 10; i++) { const v = sph(world, rand(.1, .18), pick(leaf), -5.96, rand(.5, 1.6), rand(4.4, 7.3), .3, 1, 1, 7, 5); v.raycast = noRay; }
+  for (let i = 0; i < 10; i++) { const v = sph(world, rand(.1, .18), pick(leaf), -5.96, rand(.5, 1.6), rand(4.4, 5.75), .3, 1, 1, 7, 5); v.raycast = noRay; }
   const hm = L(0xc86f4a);                                                       // garden hose
   for (let i = 0; i < 3; i++) { const t = new T.Mesh(new T.TorusGeometry(.3 - i * .02, .03, 8, 24), hm); t.rotation.x = PI / 2; t.position.set(-.8, .04 + i * .055, 7.15); world.add(t); }
   cyl(world, .2, .15, .32, L(0xc4683f), -5.35, .16, 4.75, 14);                    // potted plant
@@ -900,6 +902,28 @@ let blinds;
   cyl(world, .09, .07, .05, L(0x4a90c2), -2.35, .025, 6.75, 12); cyl(world, .09, .07, .05, L(0xd8303f), -2.1, .025, 6.6, 12);   // bowls
   cyl(world, .07, .07, .01, L(0x8a5a2b), -2.1, .052, 6.6, 12);
   [[-8.5, 9.5, 1.5], [2.5, 10, 1.9], [-3, 11.5, 1.6], [7, 8, 1.4]].forEach(t => { cyl(world, .16, .2, 2.4, L(0x7a5a3c), t[0], 1.2, t[1], 8); sph(world, t[2], pick(leaf), t[0], 3.2, t[1], 1, 1.1, 1, 10, 8); sph(world, t[2] * .7, pick(leaf), t[0] + .8, 2.7, t[1] + .2, 1, 1, 1, 10, 8); });
+}
+/* ---- the frog garden: through the gate in the patio fence. Baby frogs hop about; she carries a little aquarium and collects them ---- */
+const FROG = { x0: -12.4, x1: -6.14, z0: 4.5, z1: 9.2, gx: -6.07, gz: 6.45, n: 12, open: 0, want: false, list: [], got: 0, told: false, done: false, croak: 2, pond: { x: -9.7, z: 7.55, rx: 1.15, rz: .8 }, stand: { x: -6.75, z: 5.3 } };
+{
+  const fm = L(0xffffff, texFence), grass = L(0x79c267), leaf = [L(0x3f8f4f), L(0x56a85e), L(0x2f7a45)], wood = L(0xb9824f), stone = L(0xa9aeb4), quiet = o => { o.raycast = noRay; return o; };
+  wall(FROG.x0 - .14, FROG.z0 - .14, -6.14, FROG.z0, 0, 1.85, fm, .6); wall(FROG.x0 - .14, FROG.z0, FROG.x0, FROG.z1, 0, 1.85, fm, .6); wall(FROG.x0 - .14, FROG.z1, -6, FROG.z1 + .14, 0, 1.85, fm, .6); wall(-6.14, 7.64, -6, FROG.z1, 0, 1.85, fm, .6);
+  floor(FROG.x1 - FROG.x0, FROG.z1 - FROG.z0, grass, (FROG.x0 + FROG.x1) / 2, .006, (FROG.z0 + FROG.z1) / 2); floor(.22, 1.0, grass, -6.05, .006, FROG.gz);
+  solid(-6.14, -6, 5.95, 6.95); colliders[colliders.length - 1][4] = 7;                                    // the gate: shut until she opens it
+  for (const z of [5.95, 6.95]) quiet(cyl(world, .05, .05, 1.5, wood, -6.07, .75, z, 8));
+  FROG.gate = grp(world, -6.07, 0, 5.98); box(FROG.gate, .05, 1.2, .94, wood, 0, .68, .47); for (const y of [.3, 1.05]) quiet(box(FROG.gate, .07, .09, .94, L(0x8f5f35), 0, y, .47)); { const d = quiet(box(FROG.gate, .075, .08, 1.15, L(0x8f5f35), 0, .68, .47)); d.rotation.x = .68; } quiet(sph(FROG.gate, .04, L(0xe6b93b), .05, .78, .86)); quiet(sph(FROG.gate, .04, L(0xe6b93b), -.05, .78, .86));
+  FROG.gate.userData.tap = () => { audioInit(); if (!FROG.want) { FROG.want = true; tone(170, .35, 'sawtooth', .06, 0, 260); } };
+  // the pond, lily pads, stones and reeds
+  { const q = FROG.pond, w = quiet(cyl(world, 1, 1, .02, new T.MeshLambertMaterial({ color: 0x4aa6d8, transparent: true, opacity: .85 }), q.x, .014, q.z, 30)); w.scale.set(q.rx, 1, q.rz);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2 + rand(-.1, .1); quiet(sph(world, rand(.09, .16), stone, q.x + Math.cos(a) * (q.rx + .08), .04, q.z + Math.sin(a) * (q.rz + .08), 1.2, .55, 1, 7, 5)); }
+    [[-.45, -.2], [.35, .25], [.1, -.4], [-.2, .35], [.65, -.15]].forEach((d, i) => { quiet(cyl(world, .16, .16, .012, L(0x3f9a52), q.x + d[0], .03, q.z + d[1], 12)); if (i % 2 === 0) quiet(sph(world, .05, L(0xff9ec4), q.x + d[0] + .04, .06, q.z + d[1], 1, .7, 1, 7, 5)); });
+    for (let i = 0; i < 9; i++) { const x = q.x - .9 + i * .22 + rand(-.05, .05), z = q.z + q.rz + .22 + rand(-.08, .08), hh = rand(.55, .95); quiet(cyl(world, .012, .016, hh, L(0x4f9d4a), x, hh / 2, z, 5)); quiet(cyl(world, .028, .028, .14, L(0x7a4a22), x, hh + .05, z, 6)); } }
+  for (let i = 0; i < 15; i++) quiet(sph(world, rand(.25, .4), pick(leaf), FROG.x0 + .35 + i * .4 + rand(-.1, .1), rand(.2, .45), FROG.z1 - .3 + rand(-.08, .08), 1, rand(.8, 1.1), 1, 8, 6));        // bushes along the far fence
+  for (let i = 0; i < 9; i++) quiet(sph(world, rand(.22, .36), pick(leaf), FROG.x0 + .3 + rand(-.06, .06), rand(.2, .4), FROG.z0 + .5 + i * .5, 1, rand(.8, 1.1), 1, 8, 6));
+  for (let i = 0; i < 14; i++) { const x = rand(FROG.x0 + .7, FROG.x1 - .6), z = rand(FROG.z0 + .4, FROG.z1 - .8); if (Math.hypot((x - FROG.pond.x) / 1.5, (z - FROG.pond.z) / 1.1) < 1 || Math.hypot(x - FROG.gx, z - FROG.gz) < 1.3) continue; quiet(cyl(world, .008, .008, .16, L(0x4f9d4a), x, .08, z, 4)); quiet(sph(world, .045, L(pick([0xff8fb8, 0xf7c948, 0xffffff, 0x9b5de5, 0xff7a59])), x, .18, z, 1, .6, 1, 7, 5)); }   // flowers
+  { const lg = quiet(cyl(world, .16, .18, 1.3, L(0x7a5a3c), -11.3, .16, 5.5, 10)); lg.rotation.z = PI / 2; lg.rotation.y = .3; for (const d of [[-10.6, 5.2], [-10.45, 5.45], [-11.9, 6.0]]) { quiet(cyl(world, .02, .025, .09, L(0xf3ead8), d[0], .045, d[1], 6)); quiet(sph(world, .06, L(0xd8303f), d[0], .1, d[1], 1, .6, 1, 8, 5)); } }     // a log and toadstools
+  // the little table by the gate, where the aquarium waits
+  { const g = grp(world, FROG.stand.x, 0, FROG.stand.z); quiet(box(g, .5, .04, .4, wood, 0, .42, 0)); for (const sx of [-1, 1]) for (const sz of [-1, 1]) quiet(cyl(g, .02, .02, .42, wood, sx * .2, .21, sz * .15, 6)); solid(FROG.stand.x - .25, FROG.stand.x + .25, FROG.stand.z - .2, FROG.stand.z + .2); }
 }
 // Brunie's seat
 const seat = grp(world, -3.3, 0, 6.35);
@@ -2543,7 +2567,7 @@ function updateAB(dt) {
     if (chew.t > 2.6) { chew.ph = 'home'; chew.t = 0; r.rotation.z = 0; c.sit.rotation.x = 0; setPose(c, 'run'); meow('trill', .3); ab.limp = .6; if (!ab.phewTold) { ab.phewTold = true; speechLines([74], .2); } else speech('Phew!', false, 'ab'); }
   } else { const h = HOME[c.spec.id].p; if (go(h[0], h[1], h[2], 3) < .15 || chew.t > 7) { settle(c); chew = null; chewAt = clock + 16; } }
 }
-$('#ridebtn').addEventListener('click', () => { if (ab.riding) dismount(); else mount(); }); $('#hellobtn').addEventListener('click', hello); $('#toybtn').addEventListener('click', playToy); $('#feedbtn').addEventListener('click', () => feed(ab.near)); $('#racebtn').addEventListener('click', openRace); $('#meowbtn').addEventListener('click', meowBtn); $('#pupbtn').addEventListener('click', () => { if (pup.pal) pupSend(); else pupCall(); }); $('#lockbtn').addEventListener('click', openLock); $('#lockbtn2').addEventListener('click', openLock); $('#lockx').addEventListener('click', closeLock);
+$('#ridebtn').addEventListener('click', () => { if (ab.riding) dismount(); else mount(); }); $('#hellobtn').addEventListener('click', hello); $('#toybtn').addEventListener('click', playToy); $('#feedbtn').addEventListener('click', () => feed(ab.near)); $('#racebtn').addEventListener('click', openRace); $('#meowbtn').addEventListener('click', meowBtn); $('#pupbtn').addEventListener('click', () => { if (pup.pal) pupSend(); else pupCall(); }); $('#lockbtn').addEventListener('click', openLock); $('#lockbtn2').addEventListener('click', openLock); $('#lockx').addEventListener('click', closeLock); $('#frogbtn').addEventListener('click', frogLetGo);
 $('#nanabtn').addEventListener('click', openMakeup); $('#mkdone').addEventListener('click', () => closeMakeup(true)); $('#mkwipe').addEventListener('click', mkWipe); $('#mkundo').addEventListener('click', mkUndo);
 { const cv = $('#mkcv'); cv.addEventListener('pointerdown', e => { e.preventDefault(); makeup.down = true; try { cv.setPointerCapture(e.pointerId); } catch (err) {} mkStroke(e, true); }); cv.addEventListener('pointermove', e => { if (makeup.down) { e.preventDefault(); mkStroke(e, false); } }); for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, () => { makeup.down = false; }); window.addEventListener('resize', () => { if (makeup.on) mkFit(); }); }
 $('#lock').addEventListener('pointerdown', e => { if (e.target.id === 'lockx') return; e.preventDefault(); lockTap(); });
@@ -2885,6 +2909,54 @@ function drawLock() { const cv = $('#lockcv'), g = cv.getContext('2d'), W = cv.w
   const px = x0 + k.x * tw; g.strokeStyle = '#2c211b'; g.lineWidth = 14; g.beginPath(); g.moveTo(px, 322); g.lineTo(px, 408); g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 8; g.beginPath(); g.moveTo(px, 322); g.lineTo(px, 408); g.stroke();
   g.fillStyle = '#2c211b'; g.beginPath(); g.arc(px, 318, 17, 0, PI * 2); g.fill(); g.fillStyle = '#ff6a8a'; g.beginPath(); g.arc(px, 318, 12, 0, PI * 2); g.fill();
   g.restore(); g.font = '700 30px system-ui, sans-serif'; g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = 'rgba(44,33,27,.6)'; g.fillStyle = '#fff'; const msg = k.done > 0 ? 'Click! It is open!' : k.pins ? `${k.need - k.pins} more!` : 'Tap when the pin is in the green'; g.strokeText(msg, 320, 532); g.fillText(msg, 320, 532); }
+/* ================= frogs and the aquarium ================= */
+const frogIn = (x, z) => x > FROG.x0 && x < FROG.x1 + .05 && z > FROG.z0 && z < FROG.z1;
+function makeFrog(col) { const g = grp(scene), m = L(col), bel = L(0xe9f3c9), wh = B(0xffffff), bk = B(0x1a1a1a);
+  sph(g, .05, m, 0, .04, 0, 1.15, .8, 1.35, 10, 8); sph(g, .034, bel, 0, .03, .034, 1.1, .7, 1, 8, 6);
+  for (const sx of [-1, 1]) { sph(g, .02, m, sx * .026, .076, .04, 1, 1, 1, 8, 6); sph(g, .013, wh, sx * .03, .083, .05, 1, 1, .8, 6, 5); sph(g, .007, bk, sx * .032, .084, .058, 1, 1, .6, 6, 5); sph(g, .03, m, sx * .055, .022, -.035, .8, .6, 1.5, 8, 6); sph(g, .016, m, sx * .05, .012, .052, 1, .5, 1.3, 6, 5); }
+  g.traverse(o => { if (o.isMesh) o.raycast = noRay; }); sph(g, .3, new T.MeshBasicMaterial({ visible: false }), 0, .1, 0); g.scale.setScalar(1.35); return g; }
+const tank = grp(scene); { const glass = new T.MeshLambertMaterial({ color: 0xcfefff, transparent: true, opacity: .28 }), water = new T.MeshLambertMaterial({ color: 0x57b7e6, transparent: true, opacity: .5 }), rim = L(0x3a6ea5);
+  box(tank, .3, .2, .2, glass, 0, .1, 0); box(tank, .29, .07, .19, water, 0, .04, 0); box(tank, .32, .02, .22, rim, 0, .2, 0); box(tank, .32, .015, .22, rim, 0, .0, 0);
+  { const hdl = new T.Mesh(new T.TorusGeometry(.11, .01, 6, 16, PI), rim); hdl.position.y = .2; tank.add(hdl); }
+  tank.frogs = []; for (let i = 0; i < 12; i++) { const f = grp(tank, -.105 + (i % 4) * .07, .075, -.05 + Math.floor(i / 4) * .05); sph(f, .02, L(i === 11 ? 0xf7c948 : pick([0x5fbf4a, 0x49a84a, 0x7ccf5a])), 0, 0, 0, 1.1, .8, 1.3, 7, 5); for (const sx of [-1, 1]) sph(f, .007, B(0xffffff), sx * .011, .016, .016, 1, 1, 1, 5, 4); f.visible = false; tank.frogs.push(f); }
+  tank.traverse(o => { if (o.isMesh) o.raycast = noRay; }); tank.position.set(FROG.stand.x, .44, FROG.stand.z); }
+for (let i = 0; i < FROG.n; i++) { const f = { root: makeFrog(i === FROG.n - 1 ? 0xf7c948 : pick([0x5fbf4a, 0x49a84a, 0x7ccf5a, 0x3f9a52])), x: 0, z: 0, y: 0, ry: 0, state: 'sit', wait: 1, t: 0, gold: i === FROG.n - 1 }; f.root.userData.tap = () => frogTap(f); FROG.list.push(f); }
+function frogSpot() { for (let k = 0; k < 40; k++) { const x = rand(FROG.x0 + .45, FROG.x1 - .55), z = rand(FROG.z0 + .45, FROG.z1 - .55); if (Math.hypot(x - FROG.gx, z - FROG.gz) > 1.4 && Math.hypot(x - FROG.stand.x, z - FROG.stand.z) > .8) return [x, z]; } return [-9.5, 6.2]; }
+function frogHud() { $('#frogn').textContent = FROG.got + '/' + FROG.n; tank.frogs.forEach((f, i) => { f.visible = i < FROG.got; }); }
+function resetFrogs(hopOut) { FROG.got = 0; FROG.done = false; for (const f of FROG.list) { const sp = frogSpot(); f.root.visible = true; f.y = 0; f.ry = rand(0, PI * 2); f.wait = rand(.4, 3);
+    if (hopOut) { f.state = 'hop'; f.t = 0; f.dur = rand(.55, .8); f.h = rand(.5, .8); f.x0 = tank.position.x; f.z0 = tank.position.z; f.x = f.x0; f.z = f.z0; f.x1 = sp[0]; f.z1 = sp[1]; } else { f.state = 'sit'; f.x = sp[0]; f.z = sp[1]; } }
+  frogHud(); $('#frogbtn').classList.remove('on'); }
+function ribbit(vol = .07) { tone(170, .07, 'square', vol, 0, 150); tone(230, .1, 'square', vol, .09, 190); }
+function frogCatch(f) { if (f.state === 'fly' || f.state === 'caught') return; audioInit(); f.state = 'fly'; f.t = 0; f.x0 = f.x; f.z0 = f.z; f.y0 = f.y; walk = null; tone(420, .16, 'sine', .14, 0, 980); }
+function frogTap(f) { if (f.state === 'fly' || f.state === 'caught' || mode !== 'play') return; if (!frogIn(P.x, P.z)) { showBanner('Baby frogs!', FROG.open > .6 ? 'Come into the frog garden' : 'Open the gate to the frog garden'); return; }
+  if (Math.hypot(f.x - P.x, f.z - P.z) < 2.8) frogCatch(f); else walkTo(f.x, f.z, 1.2); }
+function frogLetGo() { if (!FROG.got) return; audioInit(); fanfare(); showBanner('Bye bye, frogs!', 'Off they hop'); resetFrogs(true); }
+function updateFrogs(dt) {
+  const F = FROG, dg = Math.hypot(P.x - F.gx, P.z - F.gz), here = frogIn(P.x, P.z), nearby = P.z > 4.2 && P.x < -3.5;
+  if (mode === 'play' && dg < 1.0 && !F.want) { F.want = true; audioInit(); tone(170, .35, 'sawtooth', .06, 0, 260); }                      // she pushes the gate open
+  F.open += ((F.want ? 1 : 0) - F.open) * Math.min(1, dt * 4); F.gate.rotation.y = -F.open * 1.5;
+  $('#frogpill').hidden = !(here || F.got > 0); $('#frogbtn').classList.toggle('on', here && F.done && mode === 'play');
+  // the aquarium: in her hands in the garden, back on its table when she leaves
+  if (here && mode === 'play') { if (!F.told) { F.told = true; showBanner('The frog garden!', 'Catch the baby frogs for your aquarium'); chime(); }
+    if (catMode) { const rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw); tank.position.set(P.x - rx * .38, P.y + P.base + .02, P.z - rz * .38); tank.rotation.set(0, P.yaw, 0); tank.scale.setScalar(1); }
+    else { tank.position.set(.25, -.29, -.66).applyMatrix4(camera.matrixWorld); tank.quaternion.copy(camera.quaternion); tank.rotateX(.25); tank.scale.setScalar(.72); } }
+  else { tank.position.set(F.stand.x, .44, F.stand.z); tank.rotation.set(0, .3, 0); tank.scale.setScalar(1); }
+  if (!nearby) return;
+  if (mode === 'play') { F.croak -= dt; if (F.croak <= 0) { F.croak = rand(1.6, 4); const live = F.list.filter(f => f.state === 'sit'); if (live.length) { const f = pick(live), d = Math.hypot(f.x - P.x, f.z - P.z); if (d < 9) { ribbit(clamp(.09 - d * .008, .015, .08)); f.puff = .35; } } } }
+  for (const f of F.list) { const r = f.root; if (f.state === 'caught') continue; f.t += dt; f.puff = Math.max(0, (f.puff || 0) - dt);
+    if (f.state === 'fly') { const u = Math.min(1, f.t / .42), tx = tank.position.x, ty = tank.position.y + .08, tz = tank.position.z; f.x = f.x0 + (tx - f.x0) * u; f.z = f.z0 + (tz - f.z0) * u; f.y = f.y0 + (ty - f.y0) * u + Math.sin(u * PI) * .5; r.rotation.x = u * PI * 2;
+      if (u >= 1) { f.state = 'caught'; r.visible = false; r.rotation.x = 0; F.got++; frogHud(); ribbit(.08); emit(texStar, tx, ty + .1, tz, 6, { s0: .06, s1: .16, v: .5, up: .8, g: -.5 });
+        if (F.got >= F.n) { F.done = true; fanfare(); showBanner('You caught them all!', 'Tap "Let them go" to play again'); } else if (F.got === 1) showBanner('Got one!', 'It is in your aquarium'); else if (f.gold) showBanner('The golden frog!', 'What a catch'); } }
+    else if (f.state === 'hop') { const u = Math.min(1, f.t / f.dur); f.x = f.x0 + (f.x1 - f.x0) * u; f.z = f.z0 + (f.z1 - f.z0) * u; f.y = Math.sin(u * PI) * f.h; f.ry = Math.atan2(f.x1 - f.x0, f.z1 - f.z0);
+      if (u >= 1) { f.state = 'sit'; f.y = 0; f.wait = f.fled ? rand(.5, .9) : rand(1, 3.6); f.fled = false; const q = F.pond; if (Math.hypot((f.x - q.x) / q.rx, (f.z - q.z) / q.rz) < 1 && here) { tone(520, .1, 'sine', .05, 0, 260); emit(texPuff, f.x, .05, f.z, 2, { s0: .06, s1: .16, v: .15, up: .25, g: 0, life: .4, grow: .4 }); } } }
+    else { const dx = f.x - P.x, dz = f.z - P.z, d = Math.hypot(dx, dz); f.wait -= dt;
+      if (here && mode === 'play' && d < .42 && P.y < .3) { frogCatch(f); continue; }                                        // walk right up to one and it is scooped up
+      const flee = here && d < 1.15 && f.wait < 2.9, go = flee || f.wait <= 0;
+      if (go) { let a = flee ? Math.atan2(dx, dz) + rand(-.6, .6) : rand(0, PI * 2), len = flee ? rand(.7, 1.05) : rand(.3, .7), x1 = f.x + Math.sin(a) * len, z1 = f.z + Math.cos(a) * len;
+        if (x1 < F.x0 + .35 || x1 > F.x1 - .4 || z1 < F.z0 + .35 || z1 > F.z1 - .45) { a = Math.atan2((F.x0 + F.x1) / 2 - f.x, (F.z0 + F.z1) / 2 - f.z) + rand(-.5, .5); x1 = f.x + Math.sin(a) * len; z1 = f.z + Math.cos(a) * len; }      // not into the fence: back toward the middle
+        f.state = 'hop'; f.t = 0; f.dur = flee ? .34 : .42; f.h = flee ? .3 : rand(.14, .24); f.x0 = f.x; f.z0 = f.z; f.x1 = x1; f.z1 = z1; f.fled = flee; if (flee && Math.random() < .5) ribbit(.05); } }
+    const sq = f.state === 'sit' ? 1 + Math.sin(clock * 3 + f.x * 5) * .04 + f.puff * .5 : 1.12; r.position.set(f.x, f.y, f.z); r.rotation.y = f.ry; r.scale.set(1.35, 1.35 * sq, 1.35); }
+}
 /* ================= the sneaky kitten: orange, black, gray and white. He slips in at the front door to play with Boots and Angus, and you can be him ================= */
 FUR.calico = {
   head: () => headTex((g, w, h, F) => { g.fillStyle = '#f7f3ea'; g.fillRect(0, 0, w, h); F(-.55, -.3, .5, .5, '#e08a3c'); F(.6, -.35, .46, .46, '#1d1b1a'); F(.05, -.8, .3, .2, '#8d8f96'); F(0, .12, .13, .36, '#fbf7ef'); F(0, .66, .7, .36, '#fbf7ef'); }),
@@ -3079,7 +3151,7 @@ auntNorm.root.userData.tap = () => { audioInit(); cheeseburger(); };
 const bSay = (clip, text) => { stopVO(); try { speechSynthesis.cancel(); } catch (e) {} speech(text, !playBuf(clip, 1.5), 'auntb'); };       // Aunt B's lines are in her own voice
 auntB.root.userData.tap = () => { audioInit(); auntB.hi = 1; if (auntB.state === 'idle') bSay('auntb1', "Hi, sweetie! I'm about to feed the kitties."); else if (auntB.state === 'back') bSay('auntb3', 'All done! Everybody has a full tummy.'); else bSay('auntb2', "Hi, sweetie! It's supper time for the kitties."); };
 function auntHome() { const b = auntB; if (b.target && b.state === 'feed') b.target.sit.rotation.x = b.target.loaf.rotation.x = 0; b.target = null; b.reach = 0; bowlB.visible = false; }
-function resetAunts() { const b = auntB; auntHome(); b.x = b.home.x; b.z = b.home.z; b.ry = b.home.ry; b.state = 'idle'; b.t = 0; b.wait = 6; b.last.clear(); b.path = null; auntNorm.cool = clock + 2; auntNorm.cheer = 0; auntNorm.greeted = false; anya.x = 7.6; anya.z = -11.0; anya.state = 'chase'; anya.t = 0; anya.ti = 0; anya.stuck = 0; anya.target = null; anya.path = null; anya.dodge = 0; anya.voAt = 0; anya.skipP = 0; anya.taps = 0; anya.misses = 0; resetKit(); resetBall(); resetPup(); pup.sent = false; resetCage(); closeRace(); closeMakeup(false); mr.told = false; race.told = false; giveNetBack(); { const p = peepaw; p.x = p.home.x; p.z = p.home.z; p.ry = p.home.ry; p.state = 'idle'; p.called = false; p.path = null; }
+function resetAunts() { const b = auntB; auntHome(); b.x = b.home.x; b.z = b.home.z; b.ry = b.home.ry; b.state = 'idle'; b.t = 0; b.wait = 6; b.last.clear(); b.path = null; auntNorm.cool = clock + 2; auntNorm.cheer = 0; auntNorm.greeted = false; anya.x = 7.6; anya.z = -11.0; anya.state = 'chase'; anya.t = 0; anya.ti = 0; anya.stuck = 0; anya.target = null; anya.path = null; anya.dodge = 0; anya.voAt = 0; anya.skipP = 0; anya.taps = 0; anya.misses = 0; resetKit(); resetBall(); resetPup(); pup.sent = false; resetCage(); resetFrogs(); FROG.want = false; FROG.told = false; closeRace(); closeMakeup(false); mr.told = false; race.told = false; giveNetBack(); { const p = peepaw; p.x = p.home.x; p.z = p.home.z; p.ry = p.home.ry; p.state = 'idle'; p.called = false; p.path = null; }
   friends.forEach(c => { if (c.flee || c.away) { c.flee = null; c.away = false; c.legs.forEach(l => { l.rotation.x = 0; }); c.runG.position.y = 0; place(c, HOME[c.spec.id]); if (c.noRoll) { c.wp = 0; c.wait = 2; } } }); }
 function updateAunts(dt) {
   const n = auntNorm, b = auntB;
@@ -3113,7 +3185,7 @@ function updateAunts(dt) {
 
 /* ================= Moving around ================= */
 const R = .28;
-function blocked(x, z) { for (const c of colliders) { if (c[4] === 6) { if (catMode && catMode.c === ab && !ab.riding) continue; } else if (c[4] === 5) { if (catMode && catMode.c.sneak && manDoor.rotation.y > 1) continue; } else if (c[4] === 3) { if (door.open || (catMode && catMode.c.sneak)) continue; } else if (c[4] === 4) { if (catMode && ((catMode.c === ab && !ab.riding) || catMode.c.sneak)) continue; } else if (c[4] && c[4] !== (catMode && !ab.riding ? 2 : 1)) continue; if (x > c[0] - R && x < c[1] + R && z > c[2] - R && z < c[3] + R) return true; } return false; }   // c[4]: 1 stops people only, 2 stops cats only
+function blocked(x, z) { for (const c of colliders) { if (c[4] === 7) { if (FROG.open > .6) continue; } else if (c[4] === 6) { if (catMode && catMode.c === ab && !ab.riding) continue; } else if (c[4] === 5) { if (catMode && catMode.c.sneak && manDoor.rotation.y > 1) continue; } else if (c[4] === 3) { if (door.open || (catMode && catMode.c.sneak)) continue; } else if (c[4] === 4) { if (catMode && ((catMode.c === ab && !ab.riding) || catMode.c.sneak)) continue; } else if (c[4] && c[4] !== (catMode && !ab.riding ? 2 : 1)) continue; if (x > c[0] - R && x < c[1] + R && z > c[2] - R && z < c[3] + R) return true; } return false; }   // c[4]: 1 stops people only, 2 stops cats only
 function tryMove(dx, dz) { let m = 0; if (dx && !blocked(P.x + dx, P.z)) { P.x += dx; m += Math.abs(dx); } if (dz && !blocked(P.x, P.z + dz)) { P.z += dz; m += Math.abs(dz); } return m; }
 function walkTo(x, z, stop = .12, next = null) { walk = { x, z, stop, t: 0, stuck: 0, next }; }
 function walkVia(pts, stop = .2) { let w = null; for (let i = pts.length - 1; i >= 0; i--) w = { x: pts[i][0], z: pts[i][1], stop: i === pts.length - 1 ? stop : .25, t: 0, stuck: 0, next: w }; walk = w; }
@@ -3201,7 +3273,7 @@ function update(dt) {
   } else {
     P.yaw = START.yaw + Math.sin(clock * .25) * .35;
   }
-  updatePaws(dt); updateDoor(dt); updateMan(dt); updateKit(dt); updateRoom(dt); updateAunts(dt); updateYard(dt); updateAnya(dt); updatePeepaw(dt); updateCage(dt);
+  updatePaws(dt); updateDoor(dt); updateMan(dt); updateKit(dt); updateRoom(dt); updateAunts(dt); updateYard(dt); updateAnya(dt); updatePeepaw(dt); updateCage(dt); updateFrogs(dt);
   if (catMode) { catAvatar(dt); catCamera(dt); updateAB(dt); } else { updateAB(dt); camera.position.set(P.x, P.eye + P.y + Math.sin(P.bob) * .022, P.z); camera.rotation.y = P.yaw; camera.rotation.x = P.pitch; }
 
   for (const t of treats) { if (t.got) continue; t.g.rotation.y += dt * 2.2; t.g.position.y = .34 + Math.sin(clock * 2.5 + t.phase) * .05;
@@ -3344,7 +3416,7 @@ if (REAL) {
   loadModel('plant').then(m => { plantG.visible = false; put(m, world, -1.02, 0, 3.52, .8, 1.45); }).catch(() => {});
 }
 if (PIXAR) pixShadows(true);
-window.__game = { STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
+window.__game = { FROG, tank, frogIn, frogCatch, frogLetGo, resetFrogs, STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
 requestAnimationFrame(frame);
 })();
 
