@@ -320,7 +320,7 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
   </div>
 </div>
 
-<div id="ver">Updated Dec 13, 7:16 PM</div>
+<div id="ver">Updated Dec 13, 7:35 PM</div>
 <button id="nanabtn">Make-up!</button>
 <button id="pupbtn">Puppy: box!</button>
 <button id="frogbtn">Let them go</button>
@@ -905,9 +905,10 @@ let blinds;
 }
 /* ---- the frog garden: through the gate in the patio fence. Baby frogs hop about; she carries a little aquarium and collects them ---- */
 const FROG = { x0: -12.4, x1: -6.14, z0: 4.5, z1: 9.2, gx: -6.07, gz: 6.45, n: 12, open: 0, want: false, list: [], got: 0, told: false, done: false, croak: 2, pond: { x: -9.7, z: 7.55, rx: 1.15, rz: .8 }, stand: { x: -6.75, z: 5.3 } };
+const NOOK = { x0: -16.2, x1: -12.54, z0: 4.8, z1: 9.0, dx: -12.47, dz: 6.8, d0: 6.45, d1: 7.15, flap: null };      // the kitten garden, behind a little door only Buster and Boots fit through
 {
   const fm = L(0xffffff, texFence), grass = L(0x79c267), leaf = [L(0x3f8f4f), L(0x56a85e), L(0x2f7a45)], wood = L(0xb9824f), stone = L(0xa9aeb4), quiet = o => { o.raycast = noRay; return o; };
-  wall(FROG.x0 - .14, FROG.z0 - .14, -6.14, FROG.z0, 0, 1.85, fm, .6); wall(FROG.x0 - .14, FROG.z0, FROG.x0, FROG.z1, 0, 1.85, fm, .6); wall(FROG.x0 - .14, FROG.z1, -6, FROG.z1 + .14, 0, 1.85, fm, .6); wall(-6.14, 7.64, -6, FROG.z1, 0, 1.85, fm, .6);
+  wall(FROG.x0 - .14, FROG.z0 - .14, -6.14, FROG.z0, 0, 1.85, fm, .6); wall(FROG.x0 - .14, FROG.z0, FROG.x0, NOOK.d0, 0, 1.85, fm, .6); wall(FROG.x0 - .14, NOOK.d1, FROG.x0, FROG.z1, 0, 1.85, fm, .6); wall(FROG.x0 - .14, NOOK.d0, FROG.x0, NOOK.d1, 1.0, 1.85, fm, .6); wall(FROG.x0 - .14, FROG.z1, -6, FROG.z1 + .14, 0, 1.85, fm, .6); wall(-6.14, 7.64, -6, FROG.z1, 0, 1.85, fm, .6);
   floor(FROG.x1 - FROG.x0, FROG.z1 - FROG.z0, grass, (FROG.x0 + FROG.x1) / 2, .006, (FROG.z0 + FROG.z1) / 2); floor(.22, 1.0, grass, -6.05, .006, FROG.gz);
   solid(-6.14, -6, 5.95, 6.95); colliders[colliders.length - 1][4] = 7;                                    // the gate: shut until she opens it
   for (const z of [5.95, 6.95]) quiet(cyl(world, .05, .05, 1.5, wood, -6.07, .75, z, 8));
@@ -919,11 +920,32 @@ const FROG = { x0: -12.4, x1: -6.14, z0: 4.5, z1: 9.2, gx: -6.07, gz: 6.45, n: 1
     [[-.45, -.2], [.35, .25], [.1, -.4], [-.2, .35], [.65, -.15]].forEach((d, i) => { quiet(cyl(world, .16, .16, .012, L(0x3f9a52), q.x + d[0], .03, q.z + d[1], 12)); if (i % 2 === 0) quiet(sph(world, .05, L(0xff9ec4), q.x + d[0] + .04, .06, q.z + d[1], 1, .7, 1, 7, 5)); });
     for (let i = 0; i < 9; i++) { const x = q.x - .9 + i * .22 + rand(-.05, .05), z = q.z + q.rz + .22 + rand(-.08, .08), hh = rand(.55, .95); quiet(cyl(world, .012, .016, hh, L(0x4f9d4a), x, hh / 2, z, 5)); quiet(cyl(world, .028, .028, .14, L(0x7a4a22), x, hh + .05, z, 6)); } }
   for (let i = 0; i < 15; i++) quiet(sph(world, rand(.25, .4), pick(leaf), FROG.x0 + .35 + i * .4 + rand(-.1, .1), rand(.2, .45), FROG.z1 - .3 + rand(-.08, .08), 1, rand(.8, 1.1), 1, 8, 6));        // bushes along the far fence
-  for (let i = 0; i < 9; i++) quiet(sph(world, rand(.22, .36), pick(leaf), FROG.x0 + .3 + rand(-.06, .06), rand(.2, .4), FROG.z0 + .5 + i * .5, 1, rand(.8, 1.1), 1, 8, 6));
+  for (let i = 0; i < 9; i++) { const z = FROG.z0 + .5 + i * .5; if (Math.abs(z - NOOK.dz) < .7) continue; quiet(sph(world, rand(.22, .36), pick(leaf), FROG.x0 + .3 + rand(-.06, .06), rand(.2, .4), z, 1, rand(.8, 1.1), 1, 8, 6)); }
   for (let i = 0; i < 14; i++) { const x = rand(FROG.x0 + .7, FROG.x1 - .6), z = rand(FROG.z0 + .4, FROG.z1 - .8); if (Math.hypot((x - FROG.pond.x) / 1.5, (z - FROG.pond.z) / 1.1) < 1 || Math.hypot(x - FROG.gx, z - FROG.gz) < 1.3) continue; quiet(cyl(world, .008, .008, .16, L(0x4f9d4a), x, .08, z, 4)); quiet(sph(world, .045, L(pick([0xff8fb8, 0xf7c948, 0xffffff, 0x9b5de5, 0xff7a59])), x, .18, z, 1, .6, 1, 7, 5)); }   // flowers
   { const lg = quiet(cyl(world, .16, .18, 1.3, L(0x7a5a3c), -11.3, .16, 5.5, 10)); lg.rotation.z = PI / 2; lg.rotation.y = .3; for (const d of [[-10.6, 5.2], [-10.45, 5.45], [-11.9, 6.0]]) { quiet(cyl(world, .02, .025, .09, L(0xf3ead8), d[0], .045, d[1], 6)); quiet(sph(world, .06, L(0xd8303f), d[0], .1, d[1], 1, .6, 1, 8, 5)); } }     // a log and toadstools
   // the little table by the gate, where the aquarium waits
   { const g = grp(world, FROG.stand.x, 0, FROG.stand.z); quiet(box(g, .5, .04, .4, wood, 0, .42, 0)); for (const sx of [-1, 1]) for (const sz of [-1, 1]) quiet(cyl(g, .02, .02, .42, wood, sx * .2, .21, sz * .15, 6)); solid(FROG.stand.x - .25, FROG.stand.x + .25, FROG.stand.z - .2, FROG.stand.z + .2); }
+}
+/* ---- the kitten garden: plants, a fence, tiny rocks, medium rocks, big rocks and flowers. Three kittens live here until somebody leads them home ---- */
+{
+  const fm = L(0xffffff, texFence), grass = L(0x86cc6f), leaf = [L(0x3f8f4f), L(0x56a85e), L(0x2f7a45)], wood = L(0xb9824f), quiet = o => { o.raycast = noRay; return o; }, N = NOOK, rocks = [L(0xa9aeb4), L(0x8f959c), L(0xbfc3c8)];
+  wall(N.x0 - .14, N.z0 - .14, FROG.x0 - .14, N.z0, 0, 1.85, fm, .6); wall(N.x0 - .14, N.z0, N.x0, N.z1, 0, 1.85, fm, .6); wall(N.x0 - .14, N.z1, FROG.x0 - .14, N.z1 + .14, 0, 1.85, fm, .6);
+  floor(N.x1 - N.x0, N.z1 - N.z0, grass, (N.x0 + N.x1) / 2, .006, (N.z0 + N.z1) / 2); floor(.16, N.d1 - N.d0, grass, FROG.x0 - .07, .006, N.dz);
+  solid(FROG.x0 - .14, FROG.x0, N.d0, N.d1); colliders[colliders.length - 1][4] = 8;                         // the kitten door
+  for (const z of [N.d0, N.d1]) quiet(cyl(world, .04, .04, 1.04, wood, N.dx, .52, z, 8)); quiet(box(world, .1, .08, N.d1 - N.d0 + .1, wood, N.dx, 1.04, N.dz));
+  N.flap = grp(world, N.dx, 1.0, N.dz); quiet(box(N.flap, .03, .9, N.d1 - N.d0 - .08, L(0xf7bcd6), 0, -.46, 0));
+  { const tx = canvasTex(96, 96, (g, w, h) => { g.fillStyle = '#fff6e4'; g.fillRect(0, 0, w, h); g.fillStyle = '#e05f8e'; g.beginPath(); g.ellipse(48, 60, 20, 16, 0, 0, PI * 2); g.fill(); for (const d of [[22, 38, 8], [38, 24, 9], [58, 24, 9], [74, 38, 8]]) { g.beginPath(); g.arc(d[0], d[1], d[2], 0, PI * 2); g.fill(); } }, 1, 1);
+    const sg = quiet(plane(world, .34, .34, L(0xffffff, tx), FROG.x0 + .012, 1.36, N.dz)); sg.rotation.y = PI / 2; }                    // a paw-print sign over it
+  for (let i = 0; i < 9; i++) quiet(sph(world, rand(.25, .4), pick(leaf), N.x0 + .35 + i * .42 + rand(-.1, .1), rand(.2, .45), N.z1 - .3 + rand(-.08, .08), 1, rand(.8, 1.1), 1, 8, 6));      // plants: bushes along the fences
+  for (let i = 0; i < 8; i++) quiet(sph(world, rand(.22, .36), pick(leaf), N.x0 + .3 + rand(-.06, .06), rand(.2, .4), N.z0 + .4 + i * .52, 1, rand(.8, 1.1), 1, 8, 6));
+  for (let i = 0; i < 7; i++) quiet(sph(world, rand(.22, .34), pick(leaf), N.x0 + .6 + i * .5, rand(.2, .4), N.z0 + .28 + rand(-.05, .05), 1, rand(.8, 1.1), 1, 8, 6));
+  for (const d of [[-15.6, 5.6], [-13.2, 5.5], [-15.4, 8.3], [-13.1, 8.4]]) for (let k = 0; k < 7; k++) { const f = quiet(new T.Mesh(new T.ConeGeometry(.035, rand(.4, .62), 5), pick(leaf))); f.position.set(d[0] + Math.cos(k) * .07, .24, d[1] + Math.sin(k) * .07); f.rotation.z = Math.cos(k * .9) * .5; f.rotation.x = Math.sin(k * .9) * .5; world.add(f); }      // ferns
+  const clear = (x, z, r) => Math.hypot(x - N.dx, z - N.dz) > 1.0 + r && Math.hypot(x + 14.65, z - 7.25) > .85 + r;
+  [[-15.5, 6.5, .42], [-13.5, 7.9, .36], [-13.6, 5.9, .32], [-15.2, 8.6, .4]].forEach(d => { quiet(sph(world, d[2], pick(rocks), d[0], d[2] * .45, d[1], 1.2, .7, 1, 9, 7)); solid(d[0] - d[2] * .8, d[0] + d[2] * .8, d[1] - d[2] * .7, d[1] + d[2] * .7); });      // big rocks
+  for (let i = 0; i < 12; i++) { const x = rand(N.x0 + .5, N.x1 - .4), z = rand(N.z0 + .5, N.z1 - .5), r = rand(.1, .18); if (clear(x, z, r)) quiet(sph(world, r, pick(rocks), x, r * .4, z, 1.2, .65, 1, 7, 5)); }      // medium rocks
+  for (let i = 0; i < 60; i++) { const x = rand(N.x0 + .4, N.x1 - .2), z = rand(N.z0 + .4, N.z1 - .4), r = rand(.02, .045); quiet(sph(world, r, pick(rocks), x, r * .5, z, 1.2, .7, 1, 5, 4)); }                        // little teeny tiny rocks
+  for (let i = 0; i < 34; i++) { const x = rand(N.x0 + .5, N.x1 - .3), z = rand(N.z0 + .45, N.z1 - .5); if (!clear(x, z, 0)) continue; const hh = rand(.12, .22); quiet(cyl(world, .008, .008, hh, L(0x4f9d4a), x, hh / 2, z, 4)); quiet(sph(world, rand(.04, .06), L(pick([0xff8fb8, 0xf7c948, 0xffffff, 0x9b5de5, 0xff7a59, 0xff4f8b, 0x3fa9f5])), x, hh + .02, z, 1, .6, 1, 7, 5)); }      // flowers
+  { const g = grp(world, -14.65, 0, 7.25); const rim = quiet(new T.Mesh(new T.TorusGeometry(.5, .07, 8, 22), L(0x9a6a3a))); rim.rotation.x = PI / 2; rim.position.y = .09; g.add(rim); quiet(cyl(g, .5, .5, .05, L(0xf7a9c9), 0, .05, 0, 22)); }     // the kittens' basket
 }
 // Brunie's seat
 const seat = grp(world, -3.3, 0, 6.35);
@@ -2909,6 +2931,40 @@ function drawLock() { const cv = $('#lockcv'), g = cv.getContext('2d'), W = cv.w
   const px = x0 + k.x * tw; g.strokeStyle = '#2c211b'; g.lineWidth = 14; g.beginPath(); g.moveTo(px, 322); g.lineTo(px, 408); g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 8; g.beginPath(); g.moveTo(px, 322); g.lineTo(px, 408); g.stroke();
   g.fillStyle = '#2c211b'; g.beginPath(); g.arc(px, 318, 17, 0, PI * 2); g.fill(); g.fillStyle = '#ff6a8a'; g.beginPath(); g.arc(px, 318, 12, 0, PI * 2); g.fill();
   g.restore(); g.font = '700 30px system-ui, sans-serif'; g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = 'rgba(44,33,27,.6)'; g.fillStyle = '#fff'; const msg = k.done > 0 ? 'Click! It is open!' : k.pins ? `${k.need - k.pins} more!` : 'Tap when the pin is in the green'; g.strokeText(msg, 320, 532); g.fillText(msg, 320, 532); }
+/* ================= the garden kittens: Buster or Boots goes through the little door, they follow him home, and Aunt B says they can stay ================= */
+const gkits = [
+  { fur: 0xf4f2ec, pale: 0xffffff, tail: 0xe39a52, eye: 0x7fb0e0, nose: 0xe8a0a0, dark: 0xe39a52 },
+  { fur: 0x8d8f96, pale: 0xeeeeee, tail: 0x7d7f86, eye: 0xd9c14a, nose: 0x4a4448 },
+  { fur: 0x2a2523, pale: 0xffffff, tail: 0x2a2523, eye: 0x8fb85a, nose: 0xe8a0a0 },
+].map((k, i) => { const id = 'gkit' + i; SND[id] = i % 2 ? SND.aioli : SND.brunie;
+  const c = makeCat({ id, name: 'Kitten', fur: k.fur, ear: k.dark || k.fur, earIn: 0xf0b8b0, eye: k.eye, muzzle: k.pale, chin: k.pale, nose: k.nose, bib: k.pale, leg: k.dark || k.fur, paw: k.pale, tail: k.tail, whisk: 0xffffff, scale: [.46, .42, .5][i], pitch: 1.75 });
+  c.state = 'gkitten'; c.mode = 'nook'; c.ph = rand(0, 6); c.still = 0; c.root.userData.tap = () => gkitTap(c); sph(c.root, .6, new T.MeshBasicMaterial({ visible: false }), 0, .3, 0); return c; });
+const NOOK_HOME = [[-14.85, 7.1], [-14.45, 7.45], [-14.6, 6.95]], NK = { trail: [], lead: false, adopted: false, doorTold: false, flap: 0 };
+const gkLeader = () => !!catMode && (!!catMode.c.sneak || catMode.c.spec.id === 'boots');
+function resetNook() { NK.trail = []; NK.lead = false; if (NK.adopted) return;                                     // once Aunt B says they can stay, they stay
+  gkits.forEach((c, i) => { c.mode = 'nook'; c.still = 0; c.legs.forEach(l => { l.rotation.x = 0; }); c.runG.position.y = 0; place(c, { p: [NOOK_HOME[i][0], .06, NOOK_HOME[i][1]], ry: rand(0, 6), pose: i === 1 ? 'loaf' : 'sit' }); }); }
+resetNook();
+function gkStart() { if (!gkLeader() || NK.lead || mode !== 'play') return; NK.lead = true; NK.trail = [[P.x, P.z]]; const r = round; gkits.forEach((c, i) => { c.mode = 'follow'; setTimeout(() => { if (r === round) { meow(c.spec, .3); hop(c); } }, 150 + i * 260); });
+  if (!NK.adopted) showBanner('The kittens want to come!', 'Lead them into the house'); chime(); }
+function gkitTap(c) { audioInit(); hop(c); heartsAt(c, 3); meow(c.spec, .35); const q = c.root.position; if (gkLeader() && Math.hypot(q.x - P.x, q.z - P.z) < 3.2) gkStart(); else if (c.mode === 'nook') showBanner('Baby kittens!', 'Buster or Boots can lead them home'); }
+function updateNook(dt) {
+  const N = NOOK, dd = Math.hypot(P.x - N.dx, P.z - N.dz), ok = gkLeader() && mode === 'play';
+  NK.flap += ((ok && dd < 1.0 ? 1 : 0) - NK.flap) * Math.min(1, dt * 7); N.flap.rotation.z = NK.flap * 1.3 * (P.x < N.dx ? 1 : -1);
+  if (mode === 'play' && dd < 1.15 && !gkLeader() && !NK.doorTold && P.x > N.dx) { NK.doorTold = true; showBanner('A kitten door!', 'Only Buster and Boots fit through'); } else if (dd > 3) NK.doorTold = false;
+  if (NK.lead && !ok) NK.lead = false;                                                                           // their leader is gone: they sit down and wait
+  if (!NK.lead && ok) for (const c of gkits) { const q = c.root.position; if (Math.hypot(q.x - P.x, q.z - P.z) < 1.5) { gkStart(); break; } }
+  if (NK.lead) { const t = NK.trail, last = t[t.length - 1]; if (Math.hypot(P.x - last[0], P.z - last[1]) > .12) { t.push([P.x, P.z]); if (t.length > 500) t.shift(); } }
+  gkits.forEach((c, i) => { const r = c.root, q = r.position; let moving = false;
+    if (c.mode === 'follow' && NK.lead) { const t = NK.trail, k = t.length - 1 - (i + 1) * 5, tg = k >= 0 ? t[k] : null;           // each one walks where he walked, a little way behind the next
+      if (tg) { const dx = tg[0] - q.x, dz = tg[1] - q.z, d = Math.hypot(dx, dz);
+        if (d > 7) { emit(texPuff, q.x, .2, q.z, 4, { s0: .15, s1: .3, v: .3, up: .3, g: 0, life: .5, grow: .5 }); q.x = tg[0]; q.z = tg[1]; }
+        else if (d > .04) { const st = Math.min(d, clamp(1.4 + d * 4, 0, 5.5) * dt); q.x += dx / d * st; q.z += dz / d * st; r.rotation.y += wrapPi(Math.atan2(dx, dz) - r.rotation.y) * Math.min(1, dt * 12); moving = st > .003; } } }
+    if (c.mode !== 'nook') { q.y = 0;
+      if (moving) { c.still = 0; if (c.pose !== 'run') setPose(c, 'run'); c.ph += dt * 17; c.legs.forEach(l => { l.rotation.x = Math.sin(c.ph + (l.userData.front > 0 ? 0 : PI * .8)) * .9; }); c.runG.position.y = Math.abs(Math.sin(c.ph)) * .02; }
+      else { c.still += dt; if (c.still > .3 && c.pose === 'run') { c.legs.forEach(l => { l.rotation.x = 0; }); c.runG.position.y = 0; setPose(c, 'sit'); } if (c.pose !== 'run' && Math.hypot(P.x - q.x, P.z - q.z) < 4) r.rotation.y += wrapPi(Math.atan2(P.x - q.x, P.z - q.z) - r.rotation.y) * Math.min(1, dt * 3); } } });
+  if (NK.lead && !NK.adopted && P.z < 3.5 && P.x > -8.1 && P.x < -.3 && gkits[0].root.position.z < 3.95) {             // into the house they come
+    NK.adopted = true; speech('They can stay forever and ever and ever!', false, 'auntb'); showBanner('The kittens can stay!', 'Forever and ever and ever'); fanfare(); gkits.forEach(c => { hop(c); heartsAt(c, 6); }); emit(texHeart, auntB.x, 1.5, auntB.z, 8, { s0: .12, s1: .26, v: .4, up: .9, g: .1 }); }
+}
 /* ================= frogs and the aquarium ================= */
 const frogIn = (x, z) => x > FROG.x0 && x < FROG.x1 + .05 && z > FROG.z0 && z < FROG.z1;
 function makeFrog(col) { const g = grp(scene), m = L(col), bel = L(0xe9f3c9), wh = B(0xffffff), bk = B(0x1a1a1a);
@@ -3151,7 +3207,7 @@ auntNorm.root.userData.tap = () => { audioInit(); cheeseburger(); };
 const bSay = (clip, text) => { stopVO(); try { speechSynthesis.cancel(); } catch (e) {} speech(text, !playBuf(clip, 1.5), 'auntb'); };       // Aunt B's lines are in her own voice
 auntB.root.userData.tap = () => { audioInit(); auntB.hi = 1; if (auntB.state === 'idle') bSay('auntb1', "Hi, sweetie! I'm about to feed the kitties."); else if (auntB.state === 'back') bSay('auntb3', 'All done! Everybody has a full tummy.'); else bSay('auntb2', "Hi, sweetie! It's supper time for the kitties."); };
 function auntHome() { const b = auntB; if (b.target && b.state === 'feed') b.target.sit.rotation.x = b.target.loaf.rotation.x = 0; b.target = null; b.reach = 0; bowlB.visible = false; }
-function resetAunts() { const b = auntB; auntHome(); b.x = b.home.x; b.z = b.home.z; b.ry = b.home.ry; b.state = 'idle'; b.t = 0; b.wait = 6; b.last.clear(); b.path = null; auntNorm.cool = clock + 2; auntNorm.cheer = 0; auntNorm.greeted = false; anya.x = 7.6; anya.z = -11.0; anya.state = 'chase'; anya.t = 0; anya.ti = 0; anya.stuck = 0; anya.target = null; anya.path = null; anya.dodge = 0; anya.voAt = 0; anya.skipP = 0; anya.taps = 0; anya.misses = 0; resetKit(); resetBall(); resetPup(); pup.sent = false; resetCage(); resetFrogs(); FROG.want = false; FROG.told = false; closeRace(); closeMakeup(false); mr.told = false; race.told = false; giveNetBack(); { const p = peepaw; p.x = p.home.x; p.z = p.home.z; p.ry = p.home.ry; p.state = 'idle'; p.called = false; p.path = null; }
+function resetAunts() { const b = auntB; auntHome(); b.x = b.home.x; b.z = b.home.z; b.ry = b.home.ry; b.state = 'idle'; b.t = 0; b.wait = 6; b.last.clear(); b.path = null; auntNorm.cool = clock + 2; auntNorm.cheer = 0; auntNorm.greeted = false; anya.x = 7.6; anya.z = -11.0; anya.state = 'chase'; anya.t = 0; anya.ti = 0; anya.stuck = 0; anya.target = null; anya.path = null; anya.dodge = 0; anya.voAt = 0; anya.skipP = 0; anya.taps = 0; anya.misses = 0; resetKit(); resetBall(); resetPup(); pup.sent = false; resetCage(); resetFrogs(); FROG.want = false; FROG.told = false; resetNook(); closeRace(); closeMakeup(false); mr.told = false; race.told = false; giveNetBack(); { const p = peepaw; p.x = p.home.x; p.z = p.home.z; p.ry = p.home.ry; p.state = 'idle'; p.called = false; p.path = null; }
   friends.forEach(c => { if (c.flee || c.away) { c.flee = null; c.away = false; c.legs.forEach(l => { l.rotation.x = 0; }); c.runG.position.y = 0; place(c, HOME[c.spec.id]); if (c.noRoll) { c.wp = 0; c.wait = 2; } } }); }
 function updateAunts(dt) {
   const n = auntNorm, b = auntB;
@@ -3185,7 +3241,7 @@ function updateAunts(dt) {
 
 /* ================= Moving around ================= */
 const R = .28;
-function blocked(x, z) { for (const c of colliders) { if (c[4] === 7) { if (FROG.open > .6) continue; } else if (c[4] === 6) { if (catMode && catMode.c === ab && !ab.riding) continue; } else if (c[4] === 5) { if (catMode && catMode.c.sneak && manDoor.rotation.y > 1) continue; } else if (c[4] === 3) { if (door.open || (catMode && catMode.c.sneak)) continue; } else if (c[4] === 4) { if (catMode && ((catMode.c === ab && !ab.riding) || catMode.c.sneak)) continue; } else if (c[4] && c[4] !== (catMode && !ab.riding ? 2 : 1)) continue; if (x > c[0] - R && x < c[1] + R && z > c[2] - R && z < c[3] + R) return true; } return false; }   // c[4]: 1 stops people only, 2 stops cats only
+function blocked(x, z) { for (const c of colliders) { if (c[4] === 8) { if (gkLeader()) continue; } else if (c[4] === 7) { if (FROG.open > .6) continue; } else if (c[4] === 6) { if (catMode && catMode.c === ab && !ab.riding) continue; } else if (c[4] === 5) { if (catMode && catMode.c.sneak && manDoor.rotation.y > 1) continue; } else if (c[4] === 3) { if (door.open || (catMode && catMode.c.sneak)) continue; } else if (c[4] === 4) { if (catMode && ((catMode.c === ab && !ab.riding) || catMode.c.sneak)) continue; } else if (c[4] && c[4] !== (catMode && !ab.riding ? 2 : 1)) continue; if (x > c[0] - R && x < c[1] + R && z > c[2] - R && z < c[3] + R) return true; } return false; }   // c[4]: 1 stops people only, 2 stops cats only
 function tryMove(dx, dz) { let m = 0; if (dx && !blocked(P.x + dx, P.z)) { P.x += dx; m += Math.abs(dx); } if (dz && !blocked(P.x, P.z + dz)) { P.z += dz; m += Math.abs(dz); } return m; }
 function walkTo(x, z, stop = .12, next = null) { walk = { x, z, stop, t: 0, stuck: 0, next }; }
 function walkVia(pts, stop = .2) { let w = null; for (let i = pts.length - 1; i >= 0; i--) w = { x: pts[i][0], z: pts[i][1], stop: i === pts.length - 1 ? stop : .25, t: 0, stuck: 0, next: w }; walk = w; }
@@ -3273,14 +3329,14 @@ function update(dt) {
   } else {
     P.yaw = START.yaw + Math.sin(clock * .25) * .35;
   }
-  updatePaws(dt); updateDoor(dt); updateMan(dt); updateKit(dt); updateRoom(dt); updateAunts(dt); updateYard(dt); updateAnya(dt); updatePeepaw(dt); updateCage(dt); updateFrogs(dt);
+  updatePaws(dt); updateDoor(dt); updateMan(dt); updateKit(dt); updateRoom(dt); updateAunts(dt); updateYard(dt); updateAnya(dt); updatePeepaw(dt); updateCage(dt); updateFrogs(dt); updateNook(dt);
   if (catMode) { catAvatar(dt); catCamera(dt); updateAB(dt); } else { updateAB(dt); camera.position.set(P.x, P.eye + P.y + Math.sin(P.bob) * .022, P.z); camera.rotation.y = P.yaw; camera.rotation.x = P.pitch; }
 
   for (const t of treats) { if (t.got) continue; t.g.rotation.y += dt * 2.2; t.g.position.y = .34 + Math.sin(clock * 2.5 + t.phase) * .05;
     if (mode === 'play' && Math.hypot(t.g.position.x - P.x, t.g.position.z - P.z) < .75) collect(t); }
 
   // cats breathe, blink, wag
-  for (const c of cats.concat(brunie, friends, kittens, kit)) {
+  for (const c of cats.concat(brunie, friends, kittens, kit, gkits)) {
     const t = clock + c.phase, happy = c.state === 'home' || c.state === 'found' || c === brunie;
     if (c.run) { stepRun(c, dt); if (!look && mode === 'play') { const q = c.root.position, dx = q.x - P.x, dz = q.z - P.z, d = Math.hypot(dx, dz), k = Math.min(1, dt * 5); if (d > .9) { P.yaw += wrapPi(Math.atan2(-dx, -dz) - P.yaw) * k; P.pitch += (clamp(Math.atan2(q.y + .25 - 1.06, d), -.5, .3) - P.pitch) * k; } } }
     c.tails.forEach(tl => { tl.rotation.y = Math.sin(t * (happy ? 2.6 : 1.5)) * .22; });
@@ -3416,7 +3472,7 @@ if (REAL) {
   loadModel('plant').then(m => { plantG.visible = false; put(m, world, -1.02, 0, 3.52, .8, 1.45); }).catch(() => {});
 }
 if (PIXAR) pixShadows(true);
-window.__game = { FROG, tank, frogIn, frogCatch, frogLetGo, resetFrogs, STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
+window.__game = { NOOK, NK, gkits, gkStart, resetNook, FROG, tank, frogIn, frogCatch, frogLetGo, resetFrogs, STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
 requestAnimationFrame(frame);
 })();
 
