@@ -70,8 +70,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .star svg{width:clamp(42px,12vmin,92px);height:auto;filter:drop-shadow(0 3px 0 rgba(44,33,27,.18));animation:cardin .5s backwards cubic-bezier(.3,1.7,.5,1)}
 .star:nth-child(2) svg{animation-delay:.3s}.star:nth-child(3) svg{animation-delay:.6s}
 .star.off{color:#a3978a}.star.off svg path{fill:#e6dcc8}
-#again{display:none}
-#again.on{display:grid}
+#again{display:none;pointer-events:auto;background:var(--gold);border:2px solid #fff;padding:0 12px;font-size:15px}
+#again.on{display:flex;animation:feedpulse 1.2s ease-in-out 4}
 
 #say{position:absolute;left:50%;top:calc(clamp(46px,11vmin,84px) + 48px + var(--sat));transform:translate(-50%,-10px) scale(.9);opacity:0;transition:.3s;
   background:#fff;border-radius:22px;padding:8px 18px 8px 8px;display:flex;align-items:center;gap:10px;max-width:min(86vw,520px);
@@ -158,9 +158,24 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
 #card p{margin:0;color:#fff;font-weight:600;font-size:clamp(20px,5vmin,34px);text-shadow:0 2px 0 rgba(0,0,0,.3)}
 #card h2{margin:0;font-size:clamp(38px,11vmin,96px);line-height:.95;color:var(--gold);font-weight:700;text-shadow:0 .06em 0 var(--red-d),0 .1em .2em rgba(0,0,0,.3);animation:cardin .6s .1s backwards cubic-bezier(.3,1.7,.5,1)}
 @keyframes cardin{from{transform:scale(.2) rotate(-18deg);opacity:0}}
-#win h1{font-size:clamp(30px,8.5vmin,80px)}
-#win .pic i{width:clamp(40px,10vmin,90px)}
-#win .pic{font-size:clamp(11px,2.4vmin,17px)}
+/* finding the last cat: a card that pops in over the game for a few seconds. It never blocks a tap */
+#win{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;justify-content:flex-start;padding-top:calc(clamp(46px,11vmin,84px) + 44px + var(--sat))}
+#wincard{background:var(--cream);border-radius:26px;padding:10px 24px 12px;box-shadow:0 6px 0 rgba(44,33,27,.22);display:flex;flex-direction:column;gap:6px;align-items:center;animation:cardin .5s cubic-bezier(.3,1.7,.5,1)}
+#win h1{font-size:clamp(22px,6vmin,52px)}
+/* playing together: the panel for starting, joining and the game number */
+#tog{background:rgba(44,33,27,.4);z-index:40}
+#togbox{background:var(--cream);border-radius:26px;padding:clamp(10px,2.4vmin,18px) clamp(14px,3.4vmin,24px);width:min(92vw,470px);max-height:96vh;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,1.4vmin,10px);box-shadow:0 6px 0 rgba(44,33,27,.22)}
+#togh{font-size:clamp(21px,5.4vmin,34px)}
+#togmsg{font-size:clamp(14px,3.4vmin,19px);line-height:1.3;max-width:24em}#togmsg:empty{display:none}
+#togcode{font-size:clamp(38px,11vmin,80px);font-weight:800;letter-spacing:.12em;color:var(--red);line-height:1}#togcode:empty{display:none}
+#togpad{display:grid;grid-template-columns:repeat(3,clamp(52px,12vmin,74px));gap:clamp(5px,1.2vmin,9px)}#togpad:empty{display:none}
+#togpad button{height:clamp(40px,9.5vmin,60px);border-radius:16px;background:#fff;font-size:clamp(20px,5.2vmin,30px);font-weight:700;box-shadow:0 3px 0 #d9cdb6}
+#togpad button[data-k="✓"]{background:var(--gold)}
+#togbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#togbtns .go{font-size:clamp(17px,4.4vmin,26px);padding:.25em 1.1em .3em}
+#togpill{display:none;pointer-events:auto}#togpill.on{display:flex}
+#win .star svg{width:clamp(30px,8vmin,60px)}
+@media (orientation:landscape) and (max-height:480px){#corner{flex-direction:row-reverse;flex-wrap:wrap;justify-content:flex-start;max-width:calc(50vw - 130px)}}
 .conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 #err{background:var(--cream);font-size:20px;font-weight:600}
@@ -202,6 +217,13 @@ body.racing #nanabtn,body.racing #pupbtn,body.racing #frogbtn{display:none !impo
 #makeup .row2 button{font-weight:700;border-radius:99px;border:3px solid #fff;box-shadow:0 4px 0 rgba(44,33,27,.3);color:var(--ink);background:var(--gold);font-size:clamp(17px,4.2vmin,28px);padding:.35em 1.1em .4em}
 #makeup #mkwipe,#makeup #mkundo{background:#fff;border-color:var(--gold)}
 #makeup #mkundo:disabled{opacity:.45}
+@media (orientation:landscape) and (max-height:519px){
+#makeup.on{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"pic title" "pic tools" "pic hats" "pic pal" "pic row";align-content:center;justify-items:center;column-gap:14px;row-gap:6px}
+#mkcv{grid-area:pic;align-self:center}#mktitle{grid-area:title}#mktools{grid-area:tools}#mkhats{grid-area:hats}#mkpal{grid-area:pal}#makeup .row2{grid-area:row}
+#makeup h2{font-size:clamp(18px,5vmin,26px)}
+#mktools .tl,#mkhats .tl,#mksize .sz{width:36px;height:36px}#mkkit .sw{width:30px;height:30px}
+#mktools,#mkhats,#mkpal{max-width:100%;padding:5px 8px;gap:5px}#mksize,#mkkit{gap:5px}
+}
 #lock{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1vmin;background:rgba(38,28,52,.6);z-index:6;touch-action:none;user-select:none;-webkit-user-select:none}
 #lock.on{display:flex}
 #lock h2{margin:0;color:#fff;font-size:clamp(24px,6vmin,46px);text-shadow:0 3px 0 rgba(44,33,27,.5)}
@@ -232,6 +254,7 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
 #kitbar #playbtn.on,#kitbar #lockbtn2.on{display:block}
 #ver{position:absolute;left:50%;bottom:calc(2px + var(--sab));transform:translateX(-50%);font:600 10px system-ui,sans-serif;color:#fff;opacity:.6;text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;z-index:9;white-space:nowrap}
 @keyframes feedpulse{50%{transform:scale(1.1)}}
+#abbar #feedbtn.on:not(.pick),#abbar #ridebtn.on:not(.pick),#abbar #garfbtn.on:not(.pick),#abbar #racebtn.on:not(.pick),#abbar #lockbtn.on:not(.pick),#kitbar #playbtn.on:not(.pick),#kitbar #lockbtn2.on:not(.pick){display:none}
 @media (max-aspect-ratio:3/4){#abbar,#kitbar{bottom:calc(214px + var(--sab))}}
 #becat.on,#uncat.on{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
 #becat.on ~ #uncat{opacity:0;pointer-events:none}
@@ -273,7 +296,8 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
     <button class="pill" id="pawpill" aria-label="Golden Paws found. Tap for the list"><svg viewBox="0 0 24 24" fill="#f6b93b" stroke="#8a560c" stroke-width="1.3"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="5.2" cy="10.2" r="2.3"/><circle cx="9.6" cy="6.2" r="2.4"/><circle cx="14.4" cy="6.2" r="2.4"/><circle cx="18.8" cy="10.2" r="2.3"/></svg><b>0</b>/7</button>
     <div class="pill" id="frogpill" hidden aria-label="Frogs in the aquarium"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="8" ry="6" fill="#5fbf4a" stroke="#2c211b" stroke-width="1.4"/><circle cx="7.5" cy="8.5" r="3.2" fill="#5fbf4a" stroke="#2c211b" stroke-width="1.4"/><circle cx="16.5" cy="8.5" r="3.2" fill="#5fbf4a" stroke="#2c211b" stroke-width="1.4"/><circle cx="7.5" cy="8.3" r="1.2" fill="#2c211b"/><circle cx="16.5" cy="8.3" r="1.2" fill="#2c211b"/><path d="M8.5 16.5c2 1.6 5 1.6 7 0" fill="none" stroke="#2c211b" stroke-width="1.4" stroke-linecap="round"/></svg><b id="frogn">0/12</b></div>
     <div class="pill" id="lvl">Level 1</div>
-    <button class="round" id="again" aria-label="New game">↻</button>
+    <button class="pill" id="again">Hide again!</button>
+    <button class="pill" id="togpill" aria-label="Playing together. Tap for more"><svg viewBox="0 0 24 24" fill="#3a9be6" stroke="#2c211b" stroke-width="1.3"><circle cx="8" cy="7" r="3.2"/><circle cx="16.5" cy="7.5" r="2.8" fill="#e8413c"/><path d="M2.5 20c0-4 2.5-7 5.5-7s5.5 3 5.5 7z"/><path d="M12 20c.3-3.5 2-6 4.5-6s4.4 2.5 4.8 6z" fill="#e8413c"/></svg><b></b></button>
   </div>
   <div id="joy" aria-label="Walk"><em></em><div id="knob">
     <svg viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="5.2" cy="10.2" r="2.3"/><circle cx="9.6" cy="6.2" r="2.4"/><circle cx="14.4" cy="6.2" r="2.4"/><circle cx="18.8" cy="10.2" r="2.3"/></svg>
@@ -296,6 +320,7 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
   <div class="row" id="who"></div>
   <div class="helper"><i id="helperpic"></i><span>Brunie is on the patio. She gives hints!</span></div>
   <button class="go" id="play">Play</button>
+  <button class="go alt" id="together">Play together</button>
   <div id="pawtotal" hidden><svg viewBox="0 0 24 24" fill="#f6b93b" stroke="#8a560c" stroke-width="1.3"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="5.2" cy="10.2" r="2.3"/><circle cx="9.6" cy="6.2" r="2.4"/><circle cx="14.4" cy="6.2" r="2.4"/><circle cx="18.8" cy="10.2" r="2.3"/></svg><b>0</b> Golden Paws</div>
   <div class="row" id="levels" hidden></div>
   <div class="how">
@@ -307,20 +332,23 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
   </div>
 </div>
 
+<div class="over" id="tog"><div id="togbox">
+  <h2 id="togh">Play together</h2>
+  <div id="togcode"></div>
+  <p id="togmsg"></p>
+  <div id="togpad"></div>
+  <div id="togbtns"></div>
+</div></div>
+
 <div class="over" id="card"><p>You found</p><div class="ph"></div><h2></h2></div>
 
-<div class="over" id="win">
+<div class="over" id="win"><div id="wincard">
   <h1>You found everyone!</h1>
   <div id="stars"></div>
   <div id="winpaws"></div>
-  <div class="row" id="all"></div>
-  <div class="row">
-    <button class="go" id="replay">Play again</button>
-    <button class="go alt" id="stay">Keep exploring</button>
-  </div>
-</div>
+</div></div>
 
-<div id="ver">Updated Dec 13, 7:35 PM</div>
+<div id="ver">Updated Dec 15, 4:19 AM</div>
 <button id="nanabtn">Make-up!</button>
 <button id="pupbtn">Puppy: box!</button>
 <button id="frogbtn">Let them go</button>
@@ -717,7 +745,7 @@ function makeCat(s) {
   scene.add(root);
   return { spec: s, name: s.name, root, sit, loaf, runG: run, legs, heads: [h1, h2, h3], tails: [t1, t2, t3], state: 'idle', phase: rand(0, 6), blink: rand(1, 4), hop: 0, hit, blob: sh };
 }
-function setPose(c, p) { c.sit.visible = p === 'sit'; c.loaf.visible = p === 'loaf'; c.runG.visible = p === 'run'; c.pose = p; }
+function setPose(c, p) { if (c.solo) { c.pose = p; return; } c.sit.visible = p === 'sit'; c.loaf.visible = p === 'loaf'; c.runG.visible = p === 'run'; c.pose = p; }
 function place(c, o) { c.root.position.set(o.p[0], o.p[1], o.p[2]); c.root.rotation.y = o.ry || 0; c.root.scale.setScalar((o.scale || 1) * c.spec.scale); setPose(c, o.pose || 'sit'); }
 
 /* ================= Angus the dog ================= */
@@ -1200,22 +1228,22 @@ function updateRoom(dt) {
 }
 // Puppy Angus is hiding in the plaid present. Go near it as a cat and up he pops; then he jumps out and chases the balls
 function makePup() {
-  const root = new T.Group(), blk = L(0x1c1c20), wht = L(0xf3f2ee), ink = B(0x0c0c0e), amber = L(0x8a5a2a), legs = [];
-  const body = grp(root); sph(body, .11, blk, 0, .2, -.05, .9, .85, 1.5, 14, 10); sph(body, .07, wht, 0, .17, .095, .9, 1.15, .7, 10, 8);                      // black coat, white chest
+  const root = new T.Group(), inner = grp(root), blk = L(0x1c1c20), wht = L(0xf3f2ee), ink = B(0x0c0c0e), amber = L(0x8a5a2a), legs = [];      // everything you see is inside 'inner', so the whole puppy can bob as he runs
+  const body = grp(inner); sph(body, .11, blk, 0, .2, -.05, .9, .85, 1.5, 14, 10); sph(body, .07, wht, 0, .17, .095, .9, 1.15, .7, 10, 8);                      // black coat, white chest
   for (const sx of [-1, 1]) for (const fz of [1, -1]) { const piv = grp(body, sx * .06, .16, fz * .11 - .04); cyl(piv, .028, .024, .13, blk, 0, -.065, 0, 8); sph(piv, .033, wht, 0, -.14, .012, 1, .7, 1.3, 8, 6); piv.userData.front = fz; legs.push(piv); }   // white socks
   const tail = grp(body, 0, .26, -.2); { const t = cyl(tail, .012, .022, .16, blk, 0, .06, -.04, 6); t.rotation.x = -.6; sph(tail, .021, wht, 0, .13, -.09, 1, 1, 1, 6, 5); }                // white tip to his tail
-  const head = grp(root, 0, .32, .13); sph(head, .086, blk, 0, 0, 0, 1, .95, 1, 14, 10); sph(head, .05, wht, 0, -.027, .068, .85, .75, 1.1, 10, 8); sph(head, .02, wht, 0, .034, .074, .55, 2.3, .5, 8, 6);   // white muzzle and blaze
+  const head = grp(inner, 0, .32, .13); sph(head, .086, blk, 0, 0, 0, 1, .95, 1, 14, 10); sph(head, .05, wht, 0, -.027, .068, .85, .75, 1.1, 10, 8); sph(head, .02, wht, 0, .034, .074, .55, 2.3, .5, 8, 6);   // white muzzle and blaze
   sph(head, .018, ink, 0, -.012, .123, 1.2, .9, .8, 8, 6); sph(head, .018, L(0xd98a8a), 0, -.056, .098, .8, .3, 1, 8, 5);
   for (const sx of [-1, 1]) { const ek = PIXAR ? 1.5 : 1; sph(head, .014 * ek, amber, sx * .036, .018, .07, 1, 1, .6, 8, 6); sph(head, .007 * ek, ink, sx * .036, .018, .078 + (ek - 1) * .008, 1, 1, .5, 6, 5); if (PIXAR) sph(head, .004, B(0xffffff), sx * .036 + .006, .025, .088, 1, 1, .6, 6, 5);
     const ear = grp(head, sx * .06, .058, -.01); const e = new T.Mesh(new T.ConeGeometry(.034, .075, 6), blk); e.position.set(0, .03, 0); e.rotation.z = -sx * .45; ear.add(e); sph(ear, .022, blk, sx * .032, .055, .022, 1, .55, 1.1, 6, 5); }   // ears that tip over at the top
   root.traverse(m => { if (m.isMesh) m.raycast = noRay; }); sph(root, .26, new T.MeshBasicMaterial({ visible: false }), 0, .2, 0);
-  if (PIXAR) head.scale.setScalar(1.18); root.scale.setScalar(1.2); scene.add(root); return { root, head, tail, legs };
+  if (PIXAR) head.scale.setScalar(1.18); root.scale.setScalar(1.2); scene.add(root); return { root, inner, head, tail, legs };
 }
 const pup = Object.assign(makePup(), { state: 'in', t: 0, x: -8.15, z: 2.15, ry: PI, lid: 0, ph: 0, wait: 0, poke: false, gone: 0, hint: 3, told: false });
 const PUP_BOX = { x: -8.15, z: 2.15, fz: 1.36 };
 pup.root.visible = false;
 const yip = (vol = .4) => { if (Math.hypot(P.x - pup.x, P.z - pup.z) < 7) playBuf('bark', vol, 1.75 + rand(-.08, .08)); };
-pup.root.userData.tap = () => { audioInit(); yip(.45); pup.hopT = .5; emit(texHeart, pup.x, .5, pup.z, 5, { s0: .1, s1: .2, v: .35, up: .8, g: .1 }); };
+pup.root.userData.tap = () => { audioInit(); yip(.45); pup.hopT = .5; emit(texHeart, pup.x, .5, pup.z, 5, { s0: .1, s1: .2, v: .35, up: .8, g: .1 }); if (mode !== 'title' && !isPup()) offerCat(pupChar); };      // tap him, and you can be him
 function resetPup() { const q = pup; q.state = 'in'; q.t = 0; q.x = PUP_BOX.x; q.z = PUP_BOX.z; q.ry = PI; q.lid = 0; q.poke = false; q.gone = 0; q.told = false; q.root.visible = false; presentLid.rotation.x = 0; q.pal = false; q.joinT = 0; q.stuck = 0; q.y = 0; freeMe(); if (anya.state === 'netted' || anya.state === 'scared') { anya.state = 'chase'; anya.t = 0; anya.path = null; } }
 const outAt = (x, z) => x > .08 || (x > -1.75 && z < -6.3 && z > -7.8);
 function pupNear() { for (const rr of [.6, .8, .45, 1.0]) for (let k = 0; k < 8; k++) { const a = P.yaw + PI / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .7, x = P.x + Math.sin(a) * rr, z = P.z + Math.cos(a) * rr; if (!blocked(x, z)) return [x, z]; } return [P.x, P.z]; }   // a free spot just behind her
@@ -1238,6 +1266,8 @@ function updatePup(dt) {
   const q = pup, r = q.root, here = !!catMode && mode !== 'title' && inRoom(P.x, P.z), dBox = Math.hypot(P.x - PUP_BOX.x, P.z - PUP_BOX.z); let y = 0, lidTo = 0, run = false; q.t += dt; q.hopT = Math.max(0, (q.hopT || 0) - dt);
   $('#kitbar').classList.toggle('on', !!catMode && catMode.c !== ab && mode === 'play' && !cardCat);
   { const b = $('#pupbtn'), show = mode === 'play' && !cardCat && (q.pal || (!!catMode && q.state === 'in' && !here)) && q.state !== 'save', txt = q.pal ? 'Puppy: box!' : 'Puppy: come!'; b.classList.toggle('on', show); if (b.textContent !== txt) b.textContent = txt; }
+  { const mb = $('#meowbtn'), t = isPup() ? 'Woof!' : 'Meow!'; if (mb.textContent !== t) mb.textContent = t; }
+  if (q.state === 'me') { if (!isPup()) pupLeft(); else { q.x = P.x; q.z = P.z; q.y = P.y + (P.base || 0); q.ry = r.rotation.y; q.joinT = 0; q.tail.rotation.y = Math.sin(clock * 16) * .5; q.head.rotation.z = Math.sin(clock * 3) * .08; presentLid.rotation.x += (0 - presentLid.rotation.x) * Math.min(1, dt * 9); return; } }      // she is the puppy: the avatar code moves him
   if (q.state === 'in' && catMode && !here && mode === 'play' && !q.sent) { q.joinT = (q.joinT || 0) + dt; if (q.joinT > 2.4) pupJoin(); } else q.joinT = 0;        // she is a character: here he comes
   if (q.state === 'buddy' || q.state === 'save') { lidTo = 1.75; y = q.y;
     if (q.state === 'save') {                             // Anya has her in the net: he barks and charges
@@ -1357,7 +1387,8 @@ function updateRace(dt) {
     if (c.crash > 0) { c.crash -= dt; const u = 1 - c.crash / .8; c.g.position.x += c.fx * dt * (1 - u) * 1.6; c.g.position.z += c.fz * dt * (1 - u) * 1.6; c.g.position.y = Math.max(.02, c.fy + Math.sin(Math.min(1, u * 1.6) * PI) * .28 - u * c.fy); c.g.rotation.x += dt * 14; c.g.rotation.z += dt * 9;
       if (c.crash <= 0) { c.v = 0; c.over = 0; carPlace(c); emit(texPuff, c.g.position.x, c.g.position.y + .05, c.g.position.z, 3, { s0: .06, s1: .14, v: .2, up: .2, g: 0, life: .4, grow: .4 }); } continue; }
     const k = trkAt(c.s); let go = c.go;
-    if (c.cpu) { const me = race.cars[0], gap = c.dist - me.dist, look = trkAt(c.s + .12 + c.v * .22).vs, tgt = Math.min(look, k.vs) * (gap > .5 ? .5 : gap < -1.6 ? 1.1 : .88); go = c.v < Math.min(tgt, gap > .5 ? 1.0 : gap < -1.6 ? 2.7 : 2.1); }                 // the computer car waits for you if it gets ahead
+    if (c.cpu) { const me = race.cars[0], gap = c.dist - me.dist, look = trkAt(c.s + .12 + c.v * .22).vs, tgt = Math.min(look, k.vs) * (gap > .5 ? .5 : gap < -1.6 ? 1.1 : .8); go = c.v < Math.min(tgt, gap > .5 ? 1.0 : gap < -1.6 ? 2.7 : 1.9); }
+    else if (!race.two && go && c.v > Math.min(trkAt(c.s + .12 + c.v * .22).vs, k.vs) * 1.12) go = false;                     // one player: holding GO is enough. The car eases off by itself for the bends, and letting go at the right moment is still a little faster                 // the computer car waits for you if it gets ahead
     c.v = clamp(c.v + (go ? 2.7 : -2.1) * dt, 0, 3.1);
     c.over = c.v > k.vs * 1.4 ? c.over + dt : Math.max(0, c.over - dt * 2);
     if (c.over > .2) { c.crash = .8; c.fx = k.t[0] * c.v; c.fz = k.t[2] * c.v; c.fy = c.g.position.y; tone(220, .25, 'sawtooth', .12, 0, 90); if (!c.cpu && !race.told) { race.told = true; $('#racemsg').textContent = 'Let go on the bends!'; race.msgT = 1.8; } continue; }
@@ -1737,6 +1768,7 @@ function playBuf(n, vol = 1, rate = 1, offset = 0, dur = 0) {
 }
 function meow(who, vol = .45) {          // who: a cat's spec, or the name of a shared set ('call', 'trill')
   const key = typeof who === 'string' ? who : who.id, list = SND[key] || [];
+  if (key === 'pup') { if (!playBuf('bark', vol * 1.3, 1.75 + rand(-.08, .08))) tone(700, .12, 'square', .1, 0, 480); return; }      // the puppy has a bark, not a meow
   let n = pick(list); if (list.length > 1 && n === lastClip[key]) n = list[(list.indexOf(n) + 1) % list.length]; lastClip[key] = n;
   if (!n || !playBuf(n, vol * 2.2, 1 + rand(-.03, .03))) synthMeow(typeof who === 'string' ? 1 : who.pitch, vol);
 }
@@ -1859,7 +1891,7 @@ angus.root.userData.tap = d => {
 cats.forEach(c => { c.root.userData.tap = () => { if (!c.root.visible) return; if (c.state === 'hidden') { if (needsSong(c)) openSong(c); else foundCat(c); } else if (c.state === 'home') { if (isAB() && !ab.fed.has(c)) { const q = c.root.position; if (Math.hypot(q.x - P.x, q.z - P.z) < 2.6) feed(c); else walkTo(q.x, q.z, 1.3); } else { pet(c); offerCat(c); } } }; });
 
 const START = { x: -2.7, z: 3.0, yaw: .3 };
-const P = { x: START.x, z: START.z, yaw: START.yaw, pitch: -.04, bob: 0, vf: 0, vt: 0, y: 0, vy: 0, eye: 1.06, mv: 0 };
+const P = { x: START.x, z: START.z, yaw: START.yaw, pitch: -.04, bob: 0, vf: 0, vt: 0, y: 0, vy: 0, eye: 1.06, mv: 0, dx: 0, dz: -1 };
 let mode = 'title', walk = null, lastFind = 0, clock = 0, round = 0, nextMeow = 5, autoAt = 50, lastNope = -9, lastPetVO = -99, lastBark = -99, cheered = false, sparkle = null;
 let level = 1, hintsUsed = 0, treatsGot = 0, treatTold = false, treatBank = 0, lastSniff = -99;
 
@@ -1962,16 +1994,25 @@ function surprise(s) {
 function nope() { boop(); if (mode === 'play' && clock - lastNope > 2.5) { lastNope = clock; speechLines([pick([12, 13, 14, 15])], .3); } }
 
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function newRound() {
-  round++; anims.length = 0; sparkle = null; walk = null; hintsUsed = 0; treatTold = false;
-  toys.splice(0).forEach(g => scene.remove(g));
-  spots.forEach(s => { s.opened = false; s.cat = null; if (s.reset) s.reset(); });
-  const by = r => shuffle(spots.filter(s => s.room === r && (level > 1 || !s.hard)));
+let hideGen = 0, wonGen = -1;                        // hideGen counts every hiding of the cats, so things timed for one hiding never happen in the next
+function hideCats(plan) {                              // the four cats pick new hiding places. With a plan (playing together), they go where the starting device says
+  hideGen++; spots.forEach(s => { s.opened = false; s.cat = null; if (s.reset) s.reset(); });
+  if (plan) {
+    for (const pc of plan.cats) { const c = cats.find(k => k.spec.id === pc.id), s = spots.find(k => k.id === pc.spot); if (!c || !s) continue;
+      c.spot = s; s.cat = c; c.hints = 0; c.ran = true; c.sneaky = false; c.run = null; c.tok = (c.tok || 0) + 1; c.runG.rotation.x = 0;
+      if (pc.st === 'found' || pc.st === 'home') { c.state = 'home'; place(c, HOME[c.spec.id]); $('#b-' + c.spec.id).classList.add('found'); } else { c.state = 'hidden'; place(c, s.hide); } }
+    return;
+  }
+  const by = r => shuffle(spots.filter(s => s.room === r && (level > 1 || !s.hard) && !(s === pawSpot && !pawGot.peek)));      // not in the place that is keeping a Golden Paw
   const liv = by('living'); if (level >= 2) { const pn = liv.find(k => k.id === 'piano'); liv.splice(liv.indexOf(pn), 1); liv.unshift(pn); }      // levels 2 and 3 always have a cat behind the piano
-  closeSong(false); song.done = false; resetAB(); resetAunts();
   const chosen = shuffle([by('kitchen')[0], by('dining')[0], ...liv.slice(0, 2)]);
   shuffle(cats.slice()).forEach((c, i) => { const s = chosen[i]; c.spot = s; s.cat = c; c.state = 'hidden'; c.hints = 0; c.ran = false; c.sneaky = false; c.run = null; c.tok = (c.tok || 0) + 1; c.runG.rotation.x = 0; place(c, s.hide); });
   shuffle(cats.slice()).slice(0, L_().sneaky).forEach(c => { c.sneaky = true; });
+}
+function newRound() {
+  round++; anims.length = 0; sparkle = null; walk = null; hintsUsed = 0; treatTold = false;
+  toys.splice(0).forEach(g => scene.remove(g));
+  pawSpot = null; closeSong(false); song.done = false; resetAB(); resetAunts(); hideCats();
   placeTreats(); leaveCat(true); $('#becat').classList.remove('on'); $('#pawlist').classList.remove('on'); placePaws();
   P.x = START.x; P.z = START.z; P.yaw = START.yaw; P.pitch = -.04; P.vf = P.vt = 0; P.y = P.vy = 0;
   document.querySelectorAll('.badge').forEach(b => b.classList.remove('found', 'ask')); $('#hud').classList.remove('dim'); $('#say').classList.remove('on');
@@ -1991,10 +2032,11 @@ function tapSpot(s, d) {
   if (s.cover && !s.opened) { s.opened = true; s.open(); nope(); surprise(s); emit(texPuff, s.bubble[0], s.bubble[1] - .4, s.bubble[2], 5, { s0: .2, s1: .4, v: .25, up: .3, g: 0, life: .6, grow: .5 }); return; }
   if (s.nudge) s.nudge(); nope();
 }
-function foundCat(c) {
+function foundCat(c, friend) {                         // friend: someone playing together found it on their own screen
   if (c.state !== 'hidden') return;
-  c.state = 'found'; lastFind = clock; autoAt = clock + L_().auto; cheered = false; stopVO(); sparkle = null; bubble.visible = false; walk = null;
-  const s = c.spot, r = round;
+  c.state = 'found'; lastFind = clock; autoAt = clock + L_().auto; cheered = false; sparkle = null; bubble.visible = false;
+  if (!friend) { stopVO(); walk = null; if (net.role === 'guest') netSend({ t: 'find', id: c.spec.id }); }
+  const s = c.spot, r = round, g = hideGen;
   if (s.cover && !s.opened) { s.opened = true; s.open(); }
   const from = c.root.position.clone(), to = new T.Vector3(...s.out.p), s0 = c.root.scale.x, s1 = c.spec.scale;
   if (to.y === 0) { const dx = to.x - P.x, dz = to.z - P.z, d = Math.hypot(dx, dz); if (d < 1) { const k = 1 / (d || 1); to.x = P.x + (d ? dx * k : 1); to.z = P.z + (d ? dz * k : 0); } }   // don't land on the player's toes
@@ -2003,15 +2045,15 @@ function foundCat(c) {
   const tok = c.tok = (c.tok || 0) + 1;
   anim(.6, t => { if (c.tok !== tok) return; const e = ease(t); c.root.position.lerpVectors(from, to, e); c.root.position.y += Math.sin(t * PI) * .4; c.root.scale.setScalar(lerp(s0, s1, e)); c.root.rotation.y = lerp(r0, r1, e); }, () => { if (c.tok === tok) { hop(c); heartsAt(c, 9); } });
   emit(texStar, to.x, to.y + .7, to.z, 12, { s0: .1, s1: .22, v: .9, up: 1.6, g: -2.2 });
-  if (c.sneaky && !c.ran && freeSpots(s).length) { c.ran = true; c.state = 'running'; meow(c.spec); $('#tip').classList.add('off'); setTimeout(() => { if (r === round) runAway(c); }, 1250); return; }
+  if (!friend && c.sneaky && !c.ran && freeSpots(s).length) { c.ran = true; c.state = 'running'; meow(c.spec); $('#tip').classList.add('off'); setTimeout(() => { if (r === round && g === hideGen) runAway(c); }, 1250); return; }
   meow(c.spec); chime();
   const b = $('#b-' + c.spec.id); b.classList.remove('ask'); b.classList.add('found');
   $('#tip').classList.add('off');
-  setTimeout(() => { if (r === round) showCard(c); }, 1100);
+  setTimeout(() => { if (r !== round || g !== hideGen) return; if (friend) { speech(`Your friend found ${c.name}!`, false, c.spec.id); goHome(c); checkWin(); } else showCard(c); }, 1100);
 }
 function freeSpots(old) { return spots.filter(k => !k.cat && !k.opened && k !== old && (k !== pawSpot || pawGot.peek) && (level > 1 || !k.hard) && !(k.id === 'piano' && level > 1)); }
-function runAway(c) {
-  const old = c.spot, free = freeSpots(old), far = free.filter(k => k.room !== old.room), ns = pick(far.length ? far : free), q = c.root.position;
+function runAway(c, to) {                             // to: where to run. Playing together, the starting device has already chosen
+  const old = c.spot, free = freeSpots(old), far = free.filter(k => k.room !== old.room), ns = to || pick(far.length ? far : free), q = c.root.position;
   tone(500, .3, 'triangle', .18, 0, 1500);
   old.cat = null; c.spot = ns; ns.cat = c; c.hints = 0; const tok = c.tok = (c.tok || 0) + 1;
   speech(`Oops! ${c.name} ran away! Find ${c.spec.id === 'boots' ? 'him' : 'her'} again!`, false, c.spec.id); sayLines([36], .25);
@@ -2094,28 +2136,45 @@ $('#songx').addEventListener('click', () => closeSong(false));
 
 let cardCat = null, cardTimer = 0;
 function showCard(c) {
+  if (cardCat) closeCard();                            // two cats found close together: the first one's card makes way, and that cat still goes home
   cardCat = c; $('#card .ph').style.backgroundImage = `url(img/${c.spec.id}.jpg)`; $('#card h2').textContent = c.name + '!';
   $('#card').classList.add('on'); $('#hud').classList.add('dim'); $('#say').classList.remove('on'); c.finds = (c.finds || 0) + 1; sayLines([FOUND_LINES[c.spec.id][(c.finds + round) % 2]]);
   clearTimeout(cardTimer); cardTimer = setTimeout(closeCard, 2800);
 }
 function closeCard() {
   if (!cardCat) return; clearTimeout(cardTimer); $('#card').classList.remove('on'); $('#hud').classList.remove('dim');
-  const c = cardCat; cardCat = null; goHome(c);
-  if (cats.every(k => k.state === 'home')) { const r = round; setTimeout(() => { if (r === round) win(); }, 1500); }
+  const c = cardCat; cardCat = null; goHome(c); checkWin();
 }
+function checkWin() { if (!cats.every(k => k.state === 'home')) return; const r = round, g = hideGen; setTimeout(() => { if (r === round && g === hideGen && cats.every(k => k.state === 'home')) win(); }, 1500); }
 function goHome(c) {
   const p = c.root.position; emit(texPuff, p.x, p.y + .3, p.z, 8, { s0: .25, s1: .5, v: .4, up: .4, g: 0, life: .6, grow: .6 });
   const h = HOME[c.spec.id]; c.tok = (c.tok || 0) + 1; place(c, h); c.state = 'home'; hop(c); pop();
   emit(texSpark, h.p[0], h.p[1] + .3, h.p[2], 10, { s0: .1, s1: .22, v: .5, up: .7, g: -.3 });
 }
-let nextLevel = 1;
+let nextLevel = 1, winTimer = 0;
+function softRound(lv, plan) {                         // "Hide again!": the cats go and hide, and everything else carries on just as it is. A plan comes from the starting device when playing together, and cannot wait
+  if (mode === 'title' || (!plan && (cardCat || song.on || race.on || lock.on || makeup.on))) return; audioInit();
+  if (cardCat) { clearTimeout(cardTimer); $('#card').classList.remove('on'); $('#hud').classList.remove('dim'); cardCat = null; }
+  if (typeof lv === 'number') level = lv;
+  if (catMode && cats.includes(catMode.c)) leaveCat(true);                                              // she cannot stay a cat that is going off to hide
+  if (chew) { settle(chew.c); chew = null; ab.limp = 0; } if (ab.eater) { settle(ab.eater); ab.eater = null; ab.feedT = 0; bowl.visible = false; }
+  if (!isKit() && kit.pal && kit.pal.c && (kit.ai === 'go' || kit.ai === 'play')) kitNext(); kit.playT = 0;
+  for (const c of cats) { const q = c.root.position; emit(texPuff, q.x, q.y + .3, q.z, 6, { s0: .2, s1: .45, v: .4, up: .4, g: 0, life: .6, grow: .6 }); }
+  closeSong(false); song.done = false; sparkle = null; hintsUsed = 0; treatTold = false; clearTimeout(winTimer); $('#win').classList.remove('on');
+  document.querySelectorAll('.badge').forEach(b => b.classList.remove('found', 'ask')); $('#again').classList.remove('on');
+  hideCats(plan); placeTreats();
+  lastFind = clock; autoAt = clock + L_().auto; cheered = false; nextMeow = clock + 5;
+  $('#lvl').textContent = 'Level ' + level; showBanner('Level ' + level, 'The cats are hiding again!'); tone(500, .3, 'triangle', .18, 0, 1500);
+  sayLines([level === 2 && !voMiss[37] ? 37 : level === 3 && !voMiss[38] ? 38 : 1], .35);
+}
 function win() {
-  leaveCat(true); $('#becat').classList.remove('on'); showPaws();
-  mode = 'won'; angus.hop = 1; fanfare(); setTimeout(() => bark(.6), 700); $('#win').classList.add('on');
+  if (wonGen === hideGen) return; wonGen = hideGen;
+  showPaws();                                          // a celebration over the top of the game: nothing stops, and she stays whoever she is
+  angus.hop = 1; fanfare(); setTimeout(() => bark(.6), 700); $('#say').classList.remove('on'); $('#win').classList.add('on'); clearTimeout(winTimer); winTimer = setTimeout(() => $('#win').classList.remove('on'), 6500);
   const got = [true, treatsGot === 5, hintsUsed <= 1], n = got.filter(Boolean).length, cap = ['Found everyone', `Treats ${treatsGot}/5`, hintsUsed <= 1 ? 'Hardly any hints' : `Hints: ${hintsUsed}`];
   $('#stars').innerHTML = got.map((g, i) => `<div class="star ${g ? 'on' : 'off'}"><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5 1.3-7.1-5.2-5 7.1-.9z" fill="#f6b93b" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>${cap[i]}</div>`).join('');
   saveStars(n);
-  nextLevel = level < 3 && n >= 2 ? level + 1 : level; $('#replay').textContent = nextLevel > level ? `Level ${nextLevel}` : 'Play again';
+  nextLevel = level < 3 && n >= 2 ? level + 1 : level; $('#again').textContent = nextLevel > level ? `Hide again! Level ${nextLevel}` : 'Hide again!'; $('#again').classList.add('on');
   sayLines(n === 3 && !voMiss[41] ? [2, 3, 41] : [2, 3], 1.3); hop(brunie); meow(BRUNIE, .3);
   const cols = ['#d8303f', '#f6b93b', '#2f7f86', '#8fb5a3', '#ff8fb1', '#fff'];
   for (let i = 0; i < 60; i++) { const d = document.createElement('div'); d.className = 'conf'; d.style.left = rand(0, 100) + 'vw'; d.style.background = pick(cols); d.style.animationDuration = rand(2.2, 4.5) + 's'; d.style.animationDelay = rand(0, 1.2) + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 6000); }
@@ -2269,21 +2328,22 @@ function land() {
 
 // be the cat: tap a cat you found, then run, jump and squeeze where only a cat can
 function offerCat(c) {
-  if (mode === 'title' || (catMode && (catMode.c === c || P.netted || race.on || lock.on || c.caged || (c.playable && !outside())))) return; catOffer = c; const b = $('#becat'); b.textContent = `Be ${c.name}!`; b.classList.add('on'); $('#tip').classList.add('off');
+  if (mode === 'title' || netTaken(c) || (catMode && (catMode.c === c || P.netted || race.on || lock.on || c.caged || (c.playable && !outside())))) return; catOffer = c; const b = $('#becat'); b.textContent = `Be ${c.name}!`; b.classList.add('on'); $('#tip').classList.add('off');
   clearTimeout(offerTimer); offerTimer = setTimeout(() => { b.classList.remove('on'); catOffer = null; }, 6000);
 }
 function becomeCat(c) {
+  if (c && netTaken(c)) { speech(`Your friend is ${c.name} right now!`, false); return; }
   const swap = !!catMode, px0 = P.x, pz0 = P.z;
   if (swap) {                                                   // already a character: change straight into the new one. The old one goes home
     if (!c || c === catMode.c || P.netted || mode === 'title' || c.caged || (c.playable && !outside()) || (c.state !== 'home' && c !== brunie && !c.playable && !c.sneak) || (c.sneak && c.ai === 'away')) return;
     const wasOut = outside(); leaveCat(true, true, true); if (wasOut && !(c === ab || c.playable || c.sneak)) { P.x = -2.5; P.z = -7.0; P.yaw = PI / 2; } }      // house cats stay indoors
-  if (!c || (c.state !== 'home' && c !== brunie && !c.playable && !c.sneak) || mode === 'title') return; walk = null; if (c.sneak) { c.ai = 'me'; c.root.visible = true; c.root.position.y = 0; } if (c.playable) { c.roll = 0; c.rolled = false; c.root.rotation.z = 0; } catOffer = null; clearTimeout(offerTimer);
+  if (!c || (c.state !== 'home' && c !== brunie && !c.playable && !c.sneak) || mode === 'title') return; walk = null; if (c.sneak) { c.ai = 'me'; c.root.visible = true; c.root.position.y = 0; } if (c.playable) { c.roll = 0; c.rolled = false; c.root.rotation.z = 0; } if (c.pupMe) pupBecome(); catOffer = null; clearTimeout(offerTimer);
   const q = c.root.position; emit(texPuff, q.x, q.y + .3, q.z, 8, { s0: .25, s1: .5, v: .4, up: .4, g: 0, life: .6, grow: .6 }); emit(texSpark, P.x, .5, P.z, 10, { s0: .12, s1: .28, v: .6, up: .9, g: -.3 }); emit(texPuff, P.x, .3, P.z, 6, { s0: .25, s1: .5, v: .4, up: .4, g: 0, life: .6, grow: .6 });
-  catMode = { c, ph: 0, still: 9 }; c.root.rotation.y = P.yaw + PI; if (!swap) { camP.set(P.x, P.eye, P.z); camLook.set(P.x - Math.sin(P.yaw), .5, P.z - Math.cos(P.yaw)); P.pitch = -.05; } else if (Math.hypot(P.x - px0, P.z - pz0) > 1) catCamera(.016, true);      // the cat pops up where you stand; the camera swings out behind
+  catMode = { c, ph: 0, still: 9 }; c.root.rotation.y = P.yaw + PI; P.vf = Math.max(0, P.vf); P.dx = -Math.sin(P.yaw); P.dz = -Math.cos(P.yaw); if (!swap) { camYaw = P.yaw; camP.set(P.x, P.eye, P.z); camLook.set(P.x - Math.sin(P.yaw), .5, P.z - Math.cos(P.yaw)); P.pitch = -.05; } else if (Math.hypot(P.x - px0, P.z - pz0) > 1) catCamera(.016, true);      // the cat pops up where you stand; the camera swings out behind
   tone(300, .45, 'sine', .16, 0, 1400); if (c === ab) { squeak(); chewAt = clock + 6; } else meow(c.spec, .5);
   $('#becat').classList.remove('on'); $('#uncat').classList.add('on');
-  showBanner(`You are ${c.name}!`, c === ab ? 'Say hello and feed the kittens!' : c.playable ? 'Run away from Anya!' : c.sneak ? 'Play with Boots and Angus!' : 'Run fast and jump high!'); $('#say').classList.remove('on');
-  if (c === ab) { if (!ab.tipTold) { ab.tipTold = true; const r = round; setTimeout(() => { if (r === round && isAB()) speechLines([72]); }, 2600); } } else if (!pawTold.cat) { pawTold.cat = true; const r = round; setTimeout(() => { if (r === round && catMode) speechLines([49]); }, 2600); }
+  showBanner(`You are ${c.name}!`, c === ab ? 'Say hello and feed the kittens!' : c.pupMe ? 'Woof! Woof!' : c.playable ? 'Run away from Anya!' : c.sneak ? 'Play with Boots and Angus!' : 'Run fast and jump high!'); $('#say').classList.remove('on');
+  if (c === ab) { if (!ab.tipTold) { ab.tipTold = true; const r = round; setTimeout(() => { if (r === round && isAB()) speechLines([72]); }, 2600); } } else if (!pawTold.cat && !c.pupMe) { pawTold.cat = true; const r = round; setTimeout(() => { if (r === round && catMode) speechLines([49]); }, 2600); }
 }
 function unstick() {                                   // growing back inside something small: step out to the nearest open floor
   if (!blocked(P.x, P.z)) return; let best = null, bd = 1e9;
@@ -2291,10 +2351,11 @@ function unstick() {                                   // growing back inside so
   if (best) { P.x = best[0]; P.z = best[1]; }
 }
 function leaveCat(quiet, stay, swapping) {
-  if (!catMode) return; const c = catMode.c, wasOut = outside(); if ((c === ab || c.playable || c.sneak) && wasOut && !stay) { P.x = -2.5; P.z = -7.0; P.yaw = PI / 2; }
-  if ((c.sneak && (P.x < -8.15 || inRoom(P.x, P.z))) || inMR(P.x, P.z)) { P.x = -7.4; P.z = -1.475; }                    // you were in the bedroom hallway: step back out past the doors
+  if (!catMode) return; const c = catMode.c, wasOut = outside(); P.yaw = camYaw; if ((c === ab || c.playable || c.sneak) && wasOut && !stay) { P.x = -2.5; P.z = -7.0; P.yaw = PI / 2; }
+  if (P.x < FROG.x0 && P.z > NOOK.z0 - .3) { P.x = -11.75; P.z = NOOK.dz; P.yaw = -PI / 2; }                          // you were in the kitten garden, where only Buster and Boots fit through the door: step back out into the frog garden
+  else if ((c.sneak && ((P.x < -8.15 && P.z < -.7 && P.z > -2.4) || inRoom(P.x, P.z))) || inMR(P.x, P.z)) { P.x = -7.4; P.z = -1.475; }                    // you were in the bedroom hallway: step back out past the doors
   catMode = null; if (!swapping) unstick(); $('#uncat').classList.remove('on'); $('#pawbtn').classList.remove('on'); pawArm.visible = false;
-  c.legs.forEach(l => { l.rotation.x = 0; }); c.runG.rotation.x = 0; c.runG.position.y = 0; if (c.sneak) kitLeft(wasOut); else place(c, HOME[c.spec.id]); camera.rotation.z = 0; P.pitch = -.04;   // the cat goes back to its bed
+  c.legs.forEach(l => { l.rotation.x = 0; }); c.runG.rotation.x = 0; c.runG.position.y = 0; if (c.pupMe) pupLeft(); else if (c.sneak) kitLeft(wasOut); else place(c, HOME[c.spec.id]); camera.rotation.z = 0; P.pitch = -.04;   // the cat goes back to its bed
   c.root.rotation.z = 0; if (c === ab) abStop();
   if (!quiet) { hop(c); tone(1200, .4, 'sine', .14, 0, 320); emit(texSpark, P.x, .6, P.z, 8, { s0: .12, s1: .28, v: .6, up: .9, g: -.3 }); speechLines([50]); }
 }
@@ -2454,10 +2515,14 @@ function updateMan(dt) { manFace(!isBoots() && (isKit() || man.state === 'hi' ||
 
 // cat mode is seen from behind: the cat you are runs ahead of the camera
 const camP = new T.Vector3(), camT = new T.Vector3(), camLook = new T.Vector3();
+let camYaw = 0;                                       // which way the camera looks in cat mode. The character can face any way it likes
 function camWall(x, z) { for (const c of colliders) { if (!(c[5] === 1 || (c[4] === 3 && !door.open))) continue; if (x > c[0] - .14 && x < c[1] + .14 && z > c[2] - .14 && z < c[3] + .14) return true; } return false; }
 function camFurn(x, z) { for (const c of colliders) { if (c[5] === 1 || c[4]) continue; if (x > c[0] - .12 && x < c[1] + .12 && z > c[2] - .12 && z < c[3] + .12) return true; } return false; }
 function catCamera(dt, snap) {
-  const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), tube = Math.abs(P.x - TUN.x) < .5 && P.z > TUN.z0 - .2 && P.z < TUN.z1 + .2;
+  const tube = Math.abs(P.x - TUN.x) < .5 && P.z > TUN.z0 - .2 && P.z < TUN.z1 + .2;
+  { const d = wrapPi(P.yaw - camYaw);                 // the camera drifts round behind the character: quickly in the tunnel, gently while it runs sideways, and not at all while it runs straight at you
+    if (snap) camYaw = P.yaw; else if (tube) camYaw += clamp(d, -6 * dt, 6 * dt); else if (!look) camYaw += Math.sin(d) * (P.mv > 0 ? .8 : catMode.still > .5 ? 1.2 : 0) * dt; }
+  const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw);
   let mb = 0; if (man.root.visible) { const d = Math.hypot(man.x - P.x, man.z - P.z); mb = clamp(1 - (d - 3.2) / 1.2, 0, 1) * (man.state === 'carry' ? .5 : 1) * clamp((fx * (man.x - P.x) + fz * (man.z - P.z)) / (d + .01) * 2, 0, 1); }   // he is close and ahead: stand back and look up so his face is in the picture
   man.cam = (man.cam || 0) + (mb - (man.cam || 0)) * (snap ? 1 : Math.min(1, dt * 5)); mb = man.cam;
   let D = tube ? 1.0 : 1.8 + mb * .6 + (ab.riding ? .5 : 0), hgt = tube ? .44 : clamp(1.1 - P.pitch * 1.2, .45, 2.0) + mb * .4 + (ab.riding ? .3 : 0), t = .3;
@@ -2517,11 +2582,19 @@ const ab = (() => {
     }
     return { head, limbs };
   }
-  const sit = grp(root), loaf = grp(root), run = grp(root), a = figure(sit), b = figure(run), flop = grp(loaf, 0, .09, .3); flop.rotation.x = -PI / 2; figure(flop, true);
+  const sit = grp(root), loaf = grp(root), run = grp(root), a = figure(sit), b = figure(run), flop = grp(loaf, 0, .09, .3); flop.rotation.x = -PI / 2; const c3 = figure(flop, true);
   sph(root, .3, new T.MeshBasicMaterial({ visible: false }), 0, .32, 0);
-  return { spec: { id: 'ab', name: 'A B', scale: 1 }, name: 'A B', root, sit, loaf, runG: run, legs: b.limbs, arms: [a.limbs[2], b.limbs[2]], state: 'home', pose: 'sit', hop: 0, limp: 0, wave: 0, feedT: 0, eater: null, fed: new Set() };
+  return { spec: { id: 'ab', name: 'A B', scale: 1 }, name: 'A B', root, sit, loaf, runG: run, legs: b.limbs, arms: [a.limbs[2], b.limbs[2]], heads: [a.head, b.head, c3.head], state: 'home', pose: 'sit', hop: 0, limp: 0, wave: 0, feedT: 0, eater: null, fed: new Set() };
 })();
 HOME.ab = { p: [-2.62, 0, .8], ry: 0, pose: 'sit' }; place(ab, HOME.ab);
+// A B's make-up: whatever she paints on his picture is laid over the front of his face, on all three of his poses
+ab.mkMat = new T.MeshBasicMaterial({ transparent: true, depthWrite: false, visible: false });
+{ const geo = new T.SphereGeometry(.132, 24, 16, PI / 2 - 1.05, 2.1, .3, 2.25); ab.heads.forEach(h => { const m = new T.Mesh(geo, ab.mkMat); m.scale.set(1.12, .98, 1.08); m.position.z = .012; m.raycast = noRay; m.renderOrder = 2; h.add(m); }); }
+function abMakeup(w) {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.globalAlpha = .92; g.drawImage(w.paint, 0, 0, 512, 512); g.globalAlpha = 1;
+  g.save(); g.scale(512 / w.paint.width, 512 / w.paint.height); for (const h of w.hats) mkHat(g, h.kind, h.x, h.y, h.s, h.col); g.restore();
+  if (ab.mkMat.map) ab.mkMat.map.dispose(); ab.mkMat.map = new T.CanvasTexture(c); ab.mkMat.visible = !!w.used; ab.mkMat.needsUpdate = true;
+}
 const isAB = () => !!catMode && catMode.c === ab;
 const squeak = () => { tone(900, .09, 'sine', .16, 0, 1500); tone(1300, .12, 'sine', .14, .1, 900); };
 ab.root.userData.tap = () => { if (isAB()) return; ab.hop = 1; squeak(); offerCat(ab); if (!ab.told) { ab.told = true; speechLines([71], .2); } else speech("Hi! I'm A B!", false, 'ab'); };
@@ -3108,6 +3181,14 @@ const bowlB = grp(scene); { cyl(bowlB, .09, .07, .05, L(0x3a9be6), 0, .025, 0, 1
 auntB.wait = 6; auntB.last = new Map(); auntNorm.cool = 0; auntNorm.cheer = 0;
 const hearNPC = (q, r = 5.5) => Math.hypot(P.x - q.x, P.z - q.z) < r;
 const NORM_SAYS = [['norm1', 'CHEESEBURGER!', 'burger'], ['norm3', 'Marella, do you want a cheeseburger?', 'burger'], ['norm5', 'I love you, Marella!', 'love'], ['norm2', 'Cheeseburger!', 'burger'], ['norm4', 'Marella, do you want a cheeseburger?', 'burger'], ['norm6', 'Bye!', 'bye']];
+/* ================= being Puppy Angus: tap him and you can be him. He runs, jumps and barks; when you are you again, he goes back to being your buddy ================= */
+const pupChar = { spec: { id: 'pup', name: 'Puppy Angus', scale: 1.2, pitch: 1.6 }, name: 'Puppy Angus', root: pup.root, sit: new T.Group(), loaf: new T.Group(), runG: pup.inner, legs: pup.legs, solo: true, pupMe: true, state: 'home', pose: 'sit', hop: 0 };
+const isPup = () => !!catMode && catMode.c === pupChar;
+function pupBecome() { const q = pup; q.state = 'me'; q.pal = false; q.sent = false; q.joinT = 0; q.root.visible = true; }
+function pupLeft() {                                   // she stops being the puppy: there he is beside her, her buddy again
+  const q = pup; q.state = 'buddy'; q.pal = true; q.sent = false; q.t = 0; q.stuck = 0; q.x = P.x; q.z = P.z; q.y = outAt(q.x, q.z) ? groundAt(q.x, q.z) : 0; q.ry = P.yaw + PI;
+  q.root.visible = true; q.root.position.set(q.x, q.y, q.z); q.root.rotation.set(0, q.ry, 0); q.inner.rotation.x = 0; q.inner.position.y = 0;
+}
 /* ================= make-up: walk up to a person (or A B) and a yellow button opens their picture, big, with a make-up kit and hats. On people it stays on their face in the game ================= */
 const MK_COLORS = ['#d81e4a', '#ff4f8b', '#ff8fb8', '#b03a7a', '#ff7a59', '#ffa23a', '#f7c948', '#38c98e', '#2bb8c4', '#3fa9f5', '#9b5de5', '#6b3fa0', '#2c211b', '#ffffff'];
 const MK_TOOLS = [
@@ -3177,7 +3258,8 @@ function mkStroke(e, start) { const m = makeup, w = m.who, cv = $('#mkcv'), b = 
   if (m.hat >= 0) { const kind = MK_HATS[m.hat].id, sz = [70, 100, 135][m.size] * w.ih / 600; let h = w.hats.find(q => q.kind === kind); if (!h) { h = { kind }; w.hats.push(h); if (start) tone(880, .12, 'triangle', .14, 0, 1320); } h.x = x; h.y = y; h.s = sz; h.col = MK_COLORS[m.col]; w.used = true; mkDraw(); return; }    // one of each hat: tap to put it on, drag to slide it about
   if (start) { m.lx = x; m.ly = y; mkDab(x, y, true); } else { const d = Math.hypot(x - m.lx, y - m.ly), n = Math.max(1, Math.ceil(d / 5)); for (let i = 1; i <= n; i++) mkDab(m.lx + (x - m.lx) * i / n, m.ly + (y - m.ly) * i / n, false); m.lx = x; m.ly = y; }
   if (!MK_TOOLS[m.tool].erase) w.used = true; mkDraw(); }
-function mkFit() { const cv = $('#mkcv'), tall = innerHeight > innerWidth, hv = Math.min(innerHeight * (tall ? .4 : .41), innerWidth * .9 * cv.height / cv.width); cv.style.height = hv + 'px'; cv.style.width = hv * cv.width / cv.height + 'px'; }
+// on a phone held sideways the picture stands at the left, as tall as the screen, with the kit beside it
+function mkFit() { const cv = $('#mkcv'), tall = innerHeight > innerWidth, side = !tall && innerHeight < 520, hv = side ? Math.min(innerHeight * .84, innerWidth * .4 * cv.height / cv.width) : Math.min(innerHeight * (tall ? .4 : .41), innerWidth * .9 * cv.height / cv.width); cv.style.height = hv + 'px'; cv.style.width = hv * cv.width / cv.height + 'px'; }
 function openMakeup() { const m = makeup, t = m.near; if (m.on || !t || race.on || lock.on || song.on || mode !== 'play') return; audioInit();
   let w = mkSets[t.key];
   if (!w) { let im; if (t.sp) { const tx = t.mark ? man.faceTex.smile : t.sp.material.map; im = tx && tx.image; if (!im || !im.width) return; w = { img: im, base: tx }; }
@@ -3192,7 +3274,7 @@ function closeMakeup(done) { const m = makeup, w = m.who; if (!m.on) return; m.o
     let tx = w.base; if (w.used) { const c = document.createElement('canvas'); c.width = $('#mkcv').width; c.height = $('#mkcv').height; c.getContext('2d').drawImage($('#mkcv'), 0, 0); if (w.tex) w.tex.dispose(); w.tex = tx = new T.CanvasTexture(c); tx.mk = { ky: c.height / w.ih }; if (REAL) tx.colorSpace = THREE.SRGBColorSpace; }
     if (w.mark) { man.faceTex.smile = tx; if (man.faceNow === 'smile') faceApply(man.face, tx); } else faceApply(w.sp, tx); }
   fanfare(); emit(texSpark, w.x, w.y, w.z, 14, { s0: .1, s1: .26, v: .6, up: .8, g: -.3, spread: .3 }); showBanner(w.used ? 'So pretty, ' + w.name + '!' : 'All clean!', w.used ? 'Look at that!' : 'No make-up today');
-  if (w.key === 'norm') { auntNorm.cheer = 2.2; const r = round; setTimeout(() => { if (r === round && mode === 'play') cheeseburger(); }, 900); } else if (w.c === ab) { ab.hop = 1; squeak(); } }
+  if (w.key === 'norm') { auntNorm.cheer = 2.2; const r = round; setTimeout(() => { if (r === round && mode === 'play') cheeseburger(); }, 900); } else if (w.c === ab) { abMakeup(w); ab.hop = 1; squeak(); } }
 function mkSnap() { const w = makeup.who, c = document.createElement('canvas'); c.width = w.paint.width; c.height = w.paint.height; c.getContext('2d').drawImage(w.paint, 0, 0); w.undo.push({ c, used: w.used, hats: w.hats.map(h => Object.assign({}, h)) }); if (w.undo.length > 20) w.undo.shift(); mkUndoBtn(); }      // remember the picture before each stroke
 function mkUndoBtn() { const w = makeup.who; $('#mkundo').disabled = !(w && w.undo && w.undo.length); }
 function mkUndo() { const w = makeup.who, u = w.undo.pop(); if (!u) return; const g = w.paint.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, w.paint.width, w.paint.height); g.drawImage(u.c, 0, 0); w.used = u.used; w.hats = u.hats; mkDraw(); mkUndoBtn(); tone(520, .1, 'sine', .12, 0, 360); }
@@ -3243,6 +3325,20 @@ function updateAunts(dt) {
 const R = .28;
 function blocked(x, z) { for (const c of colliders) { if (c[4] === 8) { if (gkLeader()) continue; } else if (c[4] === 7) { if (FROG.open > .6) continue; } else if (c[4] === 6) { if (catMode && catMode.c === ab && !ab.riding) continue; } else if (c[4] === 5) { if (catMode && catMode.c.sneak && manDoor.rotation.y > 1) continue; } else if (c[4] === 3) { if (door.open || (catMode && catMode.c.sneak)) continue; } else if (c[4] === 4) { if (catMode && ((catMode.c === ab && !ab.riding) || catMode.c.sneak)) continue; } else if (c[4] && c[4] !== (catMode && !ab.riding ? 2 : 1)) continue; if (x > c[0] - R && x < c[1] + R && z > c[2] - R && z < c[3] + R) return true; } return false; }   // c[4]: 1 stops people only, 2 stops cats only
 function tryMove(dx, dz) { let m = 0; if (dx && !blocked(P.x + dx, P.z)) { P.x += dx; m += Math.abs(dx); } if (dz && !blocked(P.x, P.z + dz)) { P.z += dz; m += Math.abs(dz); } return m; }
+// A helping hand through the narrow doorways. Whoever may go through, and is pushing toward the door from close by, is drawn gently onto its middle line
+const DOORS = [
+  { x: -12.47, z: 6.8, ax: 'x', ok: () => gkLeader() },                                    // the kitten door
+  { x: -9.25, z: -.83, ax: 'z', ok: () => isKit() && manDoor.rotation.y > 1 },              // Mark's door
+  { x: -11.5, z: -.83, ax: 'z', ok: () => isAB() && !ab.riding },                           // Marella's door
+  { x: -1.73, z: -6.985, ax: 'x', ok: () => (isAB() && !ab.riding) || isKit() },            // the front door (the way through is a little to one side, because Boots's sleigh bed stands beside it)
+  { x: -6.07, z: 6.45, ax: 'x', ok: () => FROG.open > .6 },                                 // the frog-garden gate
+];
+function doorAssist(dx, dz, dt) {                      // (dx, dz): the way she is pushing, length 1
+  for (const d of DOORS) { const along = d.ax === 'x' ? P.x - d.x : P.z - d.z, side = d.ax === 'x' ? P.z - d.z : P.x - d.x, push = Math.abs(d.ax === 'x' ? dx : dz);
+    if (Math.abs(along) > 1.0 || Math.abs(side) > .8 || push < .35 || !d.ok()) continue;
+    const n = side * (1 - Math.min(1, dt * 7 * push * push));
+    if (d.ax === 'x') { if (!blocked(P.x, d.z + n)) P.z = d.z + n; } else if (!blocked(d.x + n, P.z)) P.x = d.x + n; }
+}
 function walkTo(x, z, stop = .12, next = null) { walk = { x, z, stop, t: 0, stuck: 0, next }; }
 function walkVia(pts, stop = .2) { let w = null; for (let i = pts.length - 1; i >= 0; i--) w = { x: pts[i][0], z: pts[i][1], stop: i === pts.length - 1 ? stop : .25, t: 0, stuck: 0, next: w }; walk = w; }
 
@@ -3264,7 +3360,7 @@ canvas.addEventListener('pointermove', e => {
   if (!look || e.pointerId !== look.id) return;
   const dx = e.clientX - look.x, dy = e.clientY - look.y; look.x = e.clientX; look.y = e.clientY;
   if (Math.hypot(e.clientX - look.sx, e.clientY - look.sy) > 10) look.moved = true;
-  if (look.moved) { const k = .0052 * (camera.fov / 70); P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.0, 1.0); walk = null; }
+  if (look.moved) { const k = .0052 * (camera.fov / 70); if (catMode) camYaw -= dx * k; else P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.0, 1.0); walk = null; }
 });
 const lookEnd = e => { if (!look || e.pointerId !== look.id) return; const l = look; look = null; if (e.type === 'pointerup' && !l.moved && performance.now() - l.t < 600) doTap(e.clientX, e.clientY); };
 canvas.addEventListener('pointerup', lookEnd); canvas.addEventListener('pointercancel', lookEnd);
@@ -3287,6 +3383,209 @@ function doTap(cx, cy) {
   if (h.object.userData.floor) { walkTo(h.point.x, h.point.z); ring.position.set(h.point.x, .02, h.point.z); ring.material.opacity = .9; ring.scale.setScalar(1); }
 }
 
+/* ================= Playing together: up to four players in one game, each on their own device, joined by a four-digit number.
+   The device that starts the game decides where the cats hide and tells the others. Everyone sends where they are and who they are being,
+   and sees everyone else. The devices talk to each other directly (WebRTC, through PeerJS); a free PeerJS server only introduces them.
+   Nothing typed is ever sent: no names and no chat, because the web link is public ================= */
+const PEERJS_URL = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js', NET_PREFIX = 'findthecats-v1-', NET_COLS = ['#e8413c', '#3a9be6', '#43b36a', '#8f6be8'];
+const net = { role: null, peer: null, conns: [], conn: null, me: 0, code: '', gen: 0, sig: '', sendT: 0, last: '', remotes: {}, timer: 0, typed: '' };
+const netOn = () => !!net.role;
+
+// ---- the panel: start, join, the game number, and what went wrong
+function togView(view, msg) {
+  const h = $('#togh'), m = $('#togmsg'), code = $('#togcode'), pad = $('#togpad'), btns = $('#togbtns'), B = (id, txt, alt) => `<button class="go${alt ? ' alt' : ''}" data-a="${id}">${txt}</button>`;
+  code.textContent = ''; pad.innerHTML = ''; m.textContent = msg || '';
+  if (view === 'pick') { h.textContent = 'Play together'; m.textContent = msg || 'Everyone needs their own iPad, phone or computer.'; btns.innerHTML = B('host', 'Start a game') + B('join', 'Join a game') + B('close', 'Back', 1); }
+  else if (view === 'wait') { h.textContent = 'Play together'; btns.innerHTML = B('cancel', 'Cancel', 1); }
+  else if (view === 'code') { h.textContent = 'Your game number'; code.textContent = net.code; m.textContent = 'On the other iPad, phone or computer, tap Play together, then Join a game, and type this number.'; btns.innerHTML = B('close', "Let's go!"); }
+  else if (view === 'join') { h.textContent = 'Type the game number'; net.typed = ''; code.textContent = '_ _ _ _'; pad.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✓'].map(k => `<button data-k="${k}">${k}</button>`).join(''); btns.innerHTML = B('back', 'Back', 1); }
+  else if (view === 'menu') { h.textContent = 'Playing together'; m.textContent = `Game number ${net.code}. ${netCount()} playing.`; btns.innerHTML = B('close', 'Keep playing') + B('stop', 'Stop playing together', 1); }
+  else if (view === 'fail') { h.textContent = "Couldn't connect"; m.textContent = msg || (location.hostname.endsWith('github.io') ? 'Check that both of you have the internet, then try again. If it keeps happening, one of your internet connections may be blocking it.' : 'Playing together needs the internet, and it only works on the web link, not inside the Claude app.'); btns.innerHTML = B('back', 'OK'); }
+  $('#tog').dataset.view = view; $('#tog').classList.add('on');
+}
+function togClose() { $('#tog').classList.remove('on'); }
+const netCount = () => net.role === 'host' ? net.conns.length + 1 : Object.keys(net.remotes).length + 1;
+function netPill() { const p = $('#togpill'); p.classList.toggle('on', !!net.role); p.querySelector('b').textContent = `${net.code} · ${netCount()}`; }
+
+// ---- connecting
+function loadPeer() { return new Promise((ok, no) => { if (window.Peer) return ok(); const s = document.createElement('script'); s.src = PEERJS_URL; s.onload = () => (window.Peer ? ok() : no(new Error('no Peer'))); s.onerror = () => no(new Error('load')); document.head.appendChild(s); }); }
+const peerOpts = () => Object.assign({ debug: 0 }, window.FTC_PEER || {});        // tests point this at a PeerJS server of their own
+function netFail(msg) { if (net.role) return; clearTimeout(net.timer); netStop(true); togView('fail', msg); }
+async function netHost() {
+  audioInit(); togView('wait', 'Getting a game number…');
+  try { await loadPeer(); } catch (e) { return netFail(); }
+  net.timer = setTimeout(() => netFail(), 12000);
+  const tryCode = n => {
+    const code = String(1000 + ((Math.random() * 9000) | 0)), peer = new Peer(NET_PREFIX + code, peerOpts()); net.peer = peer;
+    peer.on('open', () => { if (net.peer !== peer) return; clearTimeout(net.timer); net.role = 'host'; net.code = code; net.me = 0; net.sig = ''; if (mode === 'title') start(unlocked()); togView('code'); netPill(); });
+    peer.on('error', e => { if (net.peer !== peer) return; if (e.type === 'unavailable-id' && n < 5) { peer.destroy(); tryCode(n + 1); } else if (!net.role) netFail(); });
+    peer.on('connection', conn => netAccept(conn));
+    peer.on('disconnected', () => { if (net.role === 'host' && net.peer === peer) setTimeout(() => { try { if (!peer.destroyed) peer.reconnect(); } catch (e) {} }, 2000); });      // lost the server that introduces devices: games already joined carry on, and it tries to get back so others can still join
+  };
+  tryCode(0);
+}
+function netAccept(conn) {
+  conn.on('open', () => {
+    if (net.role !== 'host' || net.conns.length >= 3) { try { conn.send({ t: 'full' }); } catch (e) {} setTimeout(() => conn.close(), 400); return; }
+    const used = net.conns.map(c => c.n); let n = 1; while (used.includes(n)) n++; conn.n = n; net.conns.push(conn);
+    conn.send({ t: 'welcome', n, code: net.code, plan: netPlan() }); net.last = ''; netPill();
+    showBanner('A friend joined!', 'Find the cats together!'); chime(); if ($('#tog').dataset.view === 'code') togClose();
+  });
+  conn.on('data', d => { try { netHostData(conn, d); } catch (e) { console.error(e); } });
+  conn.on('close', () => netDrop(conn)); conn.on('error', () => netDrop(conn));
+}
+function netDrop(conn) {
+  const i = net.conns.indexOf(conn); if (i < 0) return; net.conns.splice(i, 1);
+  netRemoveRemote(conn.n); netCast({ t: 'gone', n: conn.n }); netPill(); if (mode !== 'title') speech('A friend stopped playing together.', false);
+}
+async function netJoin(code) {
+  audioInit(); net.code = code; togView('wait', `Looking for game ${code}…`);
+  try { await loadPeer(); } catch (e) { return netFail(); }
+  net.timer = setTimeout(() => netFail(), 15000);
+  const peer = new Peer(peerOpts()); net.peer = peer;
+  peer.on('open', () => {
+    if (net.peer !== peer) return; const conn = peer.connect(NET_PREFIX + code, { reliable: true }); net.conn = conn;
+    conn.on('open', () => conn.send({ t: 'hello', v: 1 }));
+    conn.on('data', d => { try { netGuestData(d); } catch (e) { console.error(e); } });
+    conn.on('close', () => netLost()); conn.on('error', () => netLost());
+  });
+  peer.on('error', e => { if (net.peer !== peer) return; if (e.type === 'peer-unavailable' && !net.role) { clearTimeout(net.timer); netStop(true); togView('join'); $('#togmsg').textContent = `No game has the number ${code}. Check it and try again.`; } else if (!net.role) netFail(); else netLost(); });
+}
+function netLost() { if (net.role !== 'guest') return; netStop(true); if (mode !== 'title') { showBanner('Just you now', 'Your friend stopped playing together.'); } }
+function netStop(quiet) {
+  clearTimeout(net.timer); const peer = net.peer, role = net.role; net.peer = null; net.role = null; net.conn = null;
+  for (const n in net.remotes) netRemoveRemote(n); net.conns = [];
+  try { if (peer) peer.destroy(); } catch (e) {}
+  netPill(); if (!quiet && role && mode !== 'title') showBanner('Just you now', 'You stopped playing together.');
+}
+function netSend(d) { if (net.role === 'guest') { try { if (net.conn && net.conn.open) net.conn.send(d); } catch (e) {} } else if (net.role === 'host') netCast(d); }
+function netCast(d, except) { for (const c of net.conns) if (c !== except && c.open) { try { c.send(d); } catch (e) {} } }
+
+// ---- the hiding plan: which cat is in which hiding place, and which have been found. The starting device is in charge of it
+function netPlan() { return { gen: hideGen, level, cats: cats.map(c => ({ id: c.spec.id, spot: c.spot ? c.spot.id : null, st: c.state })) }; }
+function netHostData(conn, d) {
+  if (d.t === 'me') { d.n = conn.n; netRemote(d); netCast(d, conn); }
+  else if (d.t === 'find') {                           // a friend found a cat on their screen: it is found here too, and it does not run away
+    const c = cats.find(k => k.spec.id === d.id); if (!c || mode === 'title') return;
+    if (c.state === 'running') { c.run = null; c.tok = (c.tok || 0) + 1; place(c, c.spot.hide); c.state = 'hidden'; }
+    if (c.state === 'hidden') { c.ran = true; if (song.on && song.cat === c) closeSong(false); foundCat(c, true); }
+  }
+  else if (d.t === 'again') { if (mode !== 'title' && cats.every(k => k.state === 'home')) softRound(nextLevel); }
+}
+function netGuestData(d) {
+  if (d.t === 'full') { netStop(true); togView('join'); $('#togmsg').textContent = 'That game already has four players.'; return; }
+  if (d.t === 'welcome') {
+    clearTimeout(net.timer); net.role = 'guest'; net.me = d.n; net.code = d.code; net.last = ''; togClose();
+    if (mode === 'title') start(d.plan.level); netApplyPlan(d.plan, true); netPill(); showBanner('Playing together!', 'Find the cats together!'); chime(); return;
+  }
+  if (!net.role) return;
+  if (d.t === 'plan') netApplyPlan(d.plan);
+  else if (d.t === 'me') netRemote(d);
+  else if (d.t === 'gone') { netRemoveRemote(d.n); netPill(); speech('A friend stopped playing together.', false); }
+}
+function netApplyPlan(p, first) {
+  if (mode === 'title') return;
+  if (first) {
+    net.gen = p.gen; level = p.level; $('#lvl').textContent = 'Level ' + level; document.querySelectorAll('.badge').forEach(b => b.classList.remove('found', 'ask')); hideCats(p);
+    if (cats.every(c => c.state === 'home')) { $('#again').textContent = 'Hide again!'; $('#again').classList.add('on'); } return;
+  }
+  if (p.gen !== net.gen) { net.gen = p.gen; softRound(p.level, p); return; }
+  for (const pc of p.cats) {
+    const c = cats.find(k => k.spec.id === pc.id), s = spots.find(k => k.id === pc.spot); if (!c || !s) continue;
+    if ((pc.st === 'found' || pc.st === 'home') && (c.state === 'hidden' || c.state === 'running')) { if (c.state === 'running') { c.run = null; c.tok = (c.tok || 0) + 1; place(c, c.spot.hide); c.state = 'hidden'; } if (song.on && song.cat === c) closeSong(false); foundCat(c, true); }
+    else if (pc.st !== 'found' && pc.st !== 'home' && c.state === 'hidden' && c.spot !== s) runAway(c, s);       // it ran off to a new hiding place on the other screen: run there here too
+  }
+}
+function netAgain() { netSend({ t: 'again' }); speech('Asking your friend to hide the cats again…', false); }
+
+// ---- everyone else, as they look on this screen
+const charById = id => [...cats, brunie, ab, kit, pupChar, ...friends].find(c => c.spec.id === id);
+const netTaken = c => !!net.role && Object.values(net.remotes).some(r => r.want === c.spec.id);
+function cloneChar(c) {                                // a second copy of a character's model, for a friend who is being it
+  const root = c.root.clone(true), at = node => { if (!node) return null; const ix = []; let o = node; while (o !== c.root) { if (!o.parent) return null; ix.unshift(o.parent.children.indexOf(o)); o = o.parent; } let q = root; for (const i of ix) q = q.children[i]; return q; };
+  const m = { root, sit: at(c.sit), loaf: at(c.loaf), runG: at(c.runG), legs: (c.legs || []).map(at).filter(Boolean), sc: c.spec.scale || 1, top: (c === ab ? .75 : .7) * (c.spec.scale || 1) + .15 };
+  root.traverse(o => { o.raycast = noRay; }); root.visible = true; root.rotation.set(0, 0, 0); root.scale.setScalar(m.sc); if (m.runG) { m.runG.rotation.set(0, 0, 0); m.runG.position.y = 0; } m.legs.forEach(l => { l.rotation.x = 0; });
+  scene.add(root); return m;
+}
+function makeGuest(col) {                              // a friend who is being themselves: a child in their own colour, with a cap
+  const root = grp(scene), skin = L(0xe0ac8a), top = L(new T.Color(col).getHex()), pants = L(0x3a4660), shoe = L(0x2a2622), legs = [], arms = [];
+  for (const sd of [-1, 1]) { const lg = grp(root, sd * .1, .55, 0); cyl(lg, .075, .065, .5, pants, 0, -.25, 0, 10); box(lg, .11, .07, .2, shoe, 0, -.52, .04); legs.push(lg); }
+  { const t = cyl(root, .19, .17, .42, top, 0, .78, 0, 14); t.scale.z = .72; sph(root, .19, top, 0, .99, 0, 1, .3, .72, 14, 8); }
+  for (const sd of [-1, 1]) { const ar = grp(root, sd * .25, .98, 0); cyl(ar, .06, .05, .42, top, 0, -.2, 0, 10); sph(ar, .055, skin, 0, -.44, 0); arms.push(ar); }
+  const head = grp(root, 0, 1.22, 0); sph(head, .16, skin, 0, 0, 0, 1, 1.08, 1, 18, 12);
+  const ft = canvasTex(256, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#2c211b'; for (const x of [.4, .6]) { g.beginPath(); g.ellipse(w * x, h * .42, 9, 13, 0, 0, PI * 2); g.fill(); }
+    g.strokeStyle = '#2c211b'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.arc(w * .5, h * .5, 30, .25 * PI, .75 * PI); g.stroke(); g.fillStyle = 'rgba(240,130,130,.45)'; for (const x of [.31, .69]) { g.beginPath(); g.arc(w * x, h * .62, 12, 0, PI * 2); g.fill(); } });
+  const face = new T.Mesh(new T.SphereGeometry(.163, 24, 16, PI / 2 - .9, 1.8, .75, 1.35), new T.MeshLambertMaterial({ map: ft, transparent: true })); face.scale.set(1, 1.08, 1); head.add(face);
+  const cap = new T.Mesh(new T.SphereGeometry(.172, 18, 8, 0, PI * 2, 0, PI / 2), top); cap.position.y = .03; head.add(cap); box(head, .2, .02, .13, top, 0, .04, .17);
+  root.traverse(o => { o.raycast = noRay; }); return { root, legs, arms, person: true, sc: 1, top: 1.6 };
+}
+function netStar(n) {                                  // a star in the friend's colour floats over their head, so she can tell who is who
+  const col = NET_COLS[n % 4], t = spriteTex(g => { g.translate(48, 50); g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 17 : 40, a = i * PI / 5 - PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke(); });
+  const s = new T.Sprite(new T.SpriteMaterial({ map: t, depthWrite: false })); s.scale.setScalar(.22); s.raycast = noRay; scene.add(s); return s;
+}
+function netRemote(d) {
+  let r = net.remotes[d.n];
+  if (!r) { r = net.remotes[d.n] = { n: d.n, who: null, models: {}, m: null, star: netStar(d.n), x: d.x, y: d.y, z: d.z, ry: d.ry, ph: 0 }; netPill(); }
+  r.tx = d.x; r.ty = d.y; r.tz = d.z; r.tr = d.ry; r.mv = d.mv; r.pose = d.pose; r.want = d.who; r.seen = clock;
+}
+function netRemoveRemote(n) { const r = net.remotes[n]; if (!r) return; Object.values(r.models).forEach(m => scene.remove(m.root)); scene.remove(r.star); delete net.remotes[n]; }
+function netMe() {
+  const c = catMode && catMode.c;
+  return { t: 'me', who: c ? c.spec.id : 'p', x: +P.x.toFixed(2), y: +(P.y + (P.base || 0)).toFixed(2), z: +P.z.toFixed(2), ry: +(c ? c.root.rotation.y : P.yaw + PI).toFixed(2), pose: c ? c.pose || 'sit' : 'p', mv: P.mv > 0 ? 1 : 0 };
+}
+function netUpdate(dt) {
+  if (!net.role) return;
+  if (net.role === 'host') { const sig = hideGen + ':' + level + ':' + cats.map(c => (c.spot ? c.spot.id : '') + c.state).join(); if (sig !== net.sig) { net.sig = sig; netCast({ t: 'plan', plan: netPlan() }); } }
+  net.sendT -= dt;
+  if (mode !== 'title' && net.sendT <= 0) { const me = netMe(), s = JSON.stringify(me); if (s !== net.last || net.sendT < -.9) { net.last = s; me.n = net.me; netSend(me); net.sendT = .08; } }
+  const k = Math.min(1, dt * 10);
+  for (const r of Object.values(net.remotes)) {
+    if (r.want !== r.who) {                            // they changed who they are being
+      if (r.m) r.m.root.visible = false; const c = r.want === 'p' ? null : charById(r.want);
+      r.m = r.models[r.want] || (r.models[r.want] = c ? cloneChar(c) : makeGuest(NET_COLS[r.n % 4])); r.who = r.want; r.m.root.visible = true; r.x = r.tx; r.y = r.ty; r.z = r.tz; r.ry = r.tr;
+    }
+    if (Math.hypot(r.tx - r.x, r.tz - r.z) > 3) { r.x = r.tx; r.z = r.tz; } else { r.x += (r.tx - r.x) * k; r.z += (r.tz - r.z) * k; }
+    r.y += (r.ty - r.y) * k; r.ry += wrapPi(r.tr - r.ry) * k;
+    const m = r.m; m.root.position.set(r.x, r.y, r.z); m.root.rotation.y = r.ry;
+    if (r.mv) r.ph += dt * (m.person ? 9 : 15);
+    if (m.person) { const sw = r.mv ? Math.sin(r.ph) * .55 : 0; m.legs[0].rotation.x = sw; m.legs[1].rotation.x = -sw; m.arms[0].rotation.x = -sw * .7; m.arms[1].rotation.x = sw * .7; m.root.position.y += r.mv ? Math.abs(Math.sin(r.ph)) * .02 : 0; }
+    else {
+      const pose = r.pose === 'loaf' || r.pose === 'sit' ? r.pose : 'run'; if (m.sit) m.sit.visible = pose === 'sit'; if (m.loaf) m.loaf.visible = pose === 'loaf'; if (m.runG && (m.sit || m.loaf)) m.runG.visible = pose === 'run';
+      m.legs.forEach(l => { l.rotation.x = pose === 'run' && r.mv ? Math.sin(r.ph + (l.userData.front > 0 ? 0 : PI * .8)) * .95 : 0; });
+    }
+    r.star.position.set(r.x, r.y + m.top + Math.sin(clock * 3 + r.n) * .04, r.z);
+  }
+}
+// a friend who is being a character takes it over: the one that lives here is not drawn while they are being it
+const netHid = [];
+function netBeforeDraw() {
+  if (!net.role) return;
+  for (const r of Object.values(net.remotes)) { if (!r.who || r.who === 'p') continue; const c = charById(r.who); if (c && !(catMode && catMode.c === c) && c.root.visible) { c.root.visible = false; netHid.push(c); } }
+}
+function netAfterDraw() { while (netHid.length) netHid.pop().root.visible = true; }
+
+$('#together').addEventListener('click', () => { audioInit(); togView('pick'); });
+$('#togpill').addEventListener('click', () => togView('menu'));
+$('#togbtns').addEventListener('click', e => {
+  const a = e.target.closest('button'); if (!a) return; const act = a.dataset.a;
+  if (act === 'host') netHost(); else if (act === 'join') togView('join');
+  else if (act === 'close') togClose(); else if (act === 'back') togView(mode === 'title' ? 'pick' : 'menu');
+  else if (act === 'cancel') { netStop(true); togView('pick'); } else if (act === 'stop') { netStop(); togClose(); }
+  if (act === 'back' && !net.role && mode !== 'title') togClose();
+});
+$('#togpad').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; tone(700, .05, 'triangle', .1);
+  if (k === '⌫') net.typed = net.typed.slice(0, -1); else if (k === '✓') { if (net.typed.length === 4) netJoin(net.typed); return; } else if (net.typed.length < 4) net.typed += k;
+  $('#togcode').textContent = (net.typed + '____').slice(0, 4).split('').join(' '); $('#togmsg').textContent = '';
+  if (net.typed.length === 4) b.blur();
+});
+// One action button at a time. Each of these buttons still switches itself on where it is useful; of the ones that are on, only the one that matters most is shown
+const CTX_AB = ['lockbtn', 'racebtn', 'garfbtn', 'feedbtn', 'ridebtn'], CTX_AB_RIDING = ['lockbtn', 'racebtn', 'ridebtn', 'garfbtn', 'feedbtn'], CTX_KIT = ['lockbtn2', 'playbtn'], ctxEls = {};
+function ctxPick() {
+  for (const list of [CTX_AB, CTX_KIT]) { let pick = null;
+    for (const id of (list === CTX_AB && ab.riding ? CTX_AB_RIDING : list)) { const el = ctxEls[id] || (ctxEls[id] = $('#' + id)); if (!pick && el.classList.contains('on')) pick = el; }
+    for (const id of list) ctxEls[id].classList.toggle('pick', ctxEls[id] === pick); }
+}
 /* ================= Frame loop ================= */
 function update(dt) {
   clock += dt;
@@ -3299,19 +3598,27 @@ function update(dt) {
     if (Math.abs(f) < .15) f = 0; if (Math.abs(tr) < .15) tr = 0;
     if ((catMode && catMode.c === ab && ab.limp > 0) || (P.aim && P.y > 0)) { f = 0; tr = 0; walk = null; }                      // a toy holds perfectly still
     let moved = 0;
-    P.vf += (f - P.vf) * Math.min(1, dt * 9); P.vt += (tr - P.vt) * Math.min(1, dt * 12);          // ease in and out instead of lurching
-    if (!f && Math.abs(P.vf) < .03) P.vf = 0; if (!tr && Math.abs(P.vt) < .03) P.vt = 0;
     if (f || tr) walk = null;
-    if (P.vf || P.vt) {
+    if (catMode) {                                     // being a character: push the stick and it runs that way on the screen, turning to face where it is going
+      const h = Math.hypot(f, tr), m = Math.min(1, h); P.vt = 0; P.vf = Math.max(0, P.vf); P.vf += (m - P.vf) * Math.min(1, dt * 9); if (!m && P.vf < .03) P.vf = 0;      // ease in and out instead of lurching
+      if (m) { const cs = Math.cos(camYaw), sn = Math.sin(camYaw); P.dx = (-sn * f + cs * tr) / h; P.dz = (-cs * f - sn * tr) / h; P.pitch *= 1 - Math.min(1, 1.6 * dt); }
+    } else {                                           // herself: the stick walks forward and back, and turns her
+      P.vf += (f - P.vf) * Math.min(1, dt * 9); P.vt += (tr - P.vt) * Math.min(1, dt * 12);
+      if (!f && Math.abs(P.vf) < .03) P.vf = 0; if (!tr && Math.abs(P.vt) < .03) P.vt = 0;
+    }
+    if (catMode && P.vf) {
+      P.yaw += clamp(wrapPi(Math.atan2(-P.dx, -P.dz) - P.yaw), -11 * dt, 11 * dt);
+      doorAssist(P.dx, P.dz, dt); const sp = 2.2 * P.vf * dt * (ab.riding ? 1.9 : 1.4); moved = tryMove(P.dx * sp, P.dz * sp);
+    } else if (!catMode && (P.vf || P.vt)) {
       P.yaw -= P.vt * 1.9 * dt;
-      const sp = (P.vf > 0 ? 2.2 : 1.5) * P.vf * dt * (catMode ? (ab.riding ? 1.9 : 1.4) : 1); moved = tryMove(-Math.sin(P.yaw) * sp, -Math.cos(P.yaw) * sp);
+      const sp = (P.vf > 0 ? 2.2 : 1.5) * P.vf * dt, sg = P.vf < 0 ? -1 : 1; if (P.vf) doorAssist(-Math.sin(P.yaw) * sg, -Math.cos(P.yaw) * sg, dt); moved = tryMove(-Math.sin(P.yaw) * sp, -Math.cos(P.yaw) * sp);
       if (f) P.pitch *= 1 - Math.min(1, 1.6 * dt);
     } else if (walk) {
       const dx = walk.x - P.x, dz = walk.z - P.z, d = Math.hypot(dx, dz); walk.t += dt;
       if (d < walk.stop || walk.t > 7) walk = walk.t > 7 ? null : walk.next;
       else {
         const dy = wrapPi(Math.atan2(-dx, -dz) - P.yaw); P.yaw += clamp(dy, -3.2 * dt, 3.2 * dt); P.pitch *= 1 - Math.min(1, 1.6 * dt);
-        if (Math.abs(dy) < 1.0) { const st = Math.min(2.4 * dt * (catMode ? 1.4 : 1), d); moved = tryMove(dx / d * st, dz / d * st); walk.stuck = moved < st * .3 ? walk.stuck + dt : 0; if (walk.stuck > .45) walk = null; }
+        if (Math.abs(dy) < 1.0) { const st = Math.min(2.4 * dt * (catMode ? 1.4 : 1), d); doorAssist(dx / d, dz / d, dt); moved = tryMove(dx / d * st, dz / d * st); walk.stuck = moved < st * .3 ? walk.stuck + dt : 0; if (walk.stuck > .45) walk = null; }
       }
     }
     P.mv = moved; if (moved > 0) P.bob += moved * 5.5;
@@ -3338,7 +3645,7 @@ function update(dt) {
   // cats breathe, blink, wag
   for (const c of cats.concat(brunie, friends, kittens, kit, gkits)) {
     const t = clock + c.phase, happy = c.state === 'home' || c.state === 'found' || c === brunie;
-    if (c.run) { stepRun(c, dt); if (!look && mode === 'play') { const q = c.root.position, dx = q.x - P.x, dz = q.z - P.z, d = Math.hypot(dx, dz), k = Math.min(1, dt * 5); if (d > .9) { P.yaw += wrapPi(Math.atan2(-dx, -dz) - P.yaw) * k; P.pitch += (clamp(Math.atan2(q.y + .25 - 1.06, d), -.5, .3) - P.pitch) * k; } } }
+    if (c.run) { stepRun(c, dt); if (!look && mode === 'play') { const q = c.root.position, dx = q.x - P.x, dz = q.z - P.z, d = Math.hypot(dx, dz), k = Math.min(1, dt * 5); if (d > .9) { if (catMode) camYaw += wrapPi(Math.atan2(-dx, -dz) - camYaw) * k; else P.yaw += wrapPi(Math.atan2(-dx, -dz) - P.yaw) * k; P.pitch += (clamp(Math.atan2(q.y + .25 - 1.06, d), -.5, .3) - P.pitch) * k; } } }
     c.tails.forEach(tl => { tl.rotation.y = Math.sin(t * (happy ? 2.6 : 1.5)) * .22; });
     c.blink -= dt; const closed = c.blink < .12; if (c.blink < 0) c.blink = rand(2, 5);
     c.heads.forEach(h => { h.rotation.z = Math.sin(t * .8) * .07; h.rotation.y = Math.sin(t * .5) * .12; h.userData.eyes.forEach(e => { e.scale.y = closed ? .12 : 1; }); });
@@ -3370,12 +3677,16 @@ function update(dt) {
   }
   if (bubble.visible) { bubbleT -= dt; const k = clamp((1.6 - bubbleT) * 6, 0, 1) * clamp(bubbleT * 5, 0, 1); bubble.scale.set(.62 * k, .31 * k, 1); bubble.position.y += dt * .05; if (bubbleT <= 0) bubble.visible = false; }
   if (ring.material.opacity > 0) { ring.material.opacity = Math.max(0, ring.material.opacity - dt * 1.6); ring.scale.setScalar(1 + (1 - ring.material.opacity) * .8); }
+  ctxPick();
 }
 let last = performance.now();
 let fcount = 0;
+const verEl = $('#ver'), verTxt = verEl.textContent; let fpsN = 0, fpsT = last;      // frames drawn each second, shown beside the version label
 let dbgHold = false;
-function frame(now) { if (dbgHold) { last = now; requestAnimationFrame(frame); return; } const dt = Math.min(.05, (now - last) / 1000); last = now; update(song.on || race.on || lock.on || makeup.on ? 1e-4 : dt); if (race.on) updateRace(dt); if (lock.on) updateLock(dt); if (REAL && (fcount++ % 3) === 0) renderer.shadowMap.needsUpdate = true;
+function frame(now) { if (dbgHold) { last = now; requestAnimationFrame(frame); return; } const dt = Math.min(.05, (now - last) / 1000); last = now; fpsN++; if (now - fpsT >= 1000) { verEl.textContent = verTxt + ' \u00b7 ' + Math.round(fpsN * 1000 / (now - fpsT)) + ' fps'; fpsN = 0; fpsT = now; } update(song.on || race.on || lock.on || makeup.on ? 1e-4 : dt); if (race.on) updateRace(dt); if (lock.on) updateLock(dt); if (REAL && (fcount++ % 3) === 0) renderer.shadowMap.needsUpdate = true;
+  netUpdate(dt); netBeforeDraw();
   if (composer) { composer.render(dt); quality(now); } else { renderer.render(scene, camera); if (PIXAR) pixQuality(now); }
+  netAfterDraw();
   requestAnimationFrame(frame); }
 // If the device can't keep up, drop the expensive effects first, then resolution.
 let qT = 0, qN = 0, qStep = 0, qLast = 0;
@@ -3399,7 +3710,6 @@ function quality(now) {
 const img = id => `url(img/${id}.jpg)`;
 $('#cats').innerHTML = CATS.map(c => `<div class="badge" id="b-${c.id}"><i style="background-image:${img(c.id)}"></i><s>★</s><b>${c.name}</b></div>`).join('');
 $('#who').innerHTML = CATS.map(c => `<div class="pic"><i style="background-image:${img(c.id)}"></i>${c.name}</div>`).join('');
-$('#all').innerHTML = CATS.concat(BRUNIE, { id: 'angus', name: 'Angus' }).map(c => `<div class="pic"><i style="background-image:${img(c.id)}"></i>${c.name}</div>`).join('');
 $('#logo').innerHTML = [...'Find the Cats!'].map(ch => ch === ' ' ? ' ' : `<span>${ch}</span>`).join('');
 $('#helperpic').style.backgroundImage = img('brunie'); $('#hint i').style.backgroundImage = img('brunie'); $('#say i').style.backgroundImage = img('brunie');
 
@@ -3408,16 +3718,14 @@ function start(lv) {
   audioInit(); newRound(); mode = 'play';
   const bn = $('#banner'); bn.querySelector('b').textContent = 'Level ' + level; bn.querySelector('span').textContent = L_().sub; bn.classList.remove('show'); void bn.offsetWidth; bn.classList.add('show');
   $('#lvl').textContent = 'Level ' + level;
-  $('#title').classList.remove('on'); $('#win').classList.remove('on'); $('#hud').classList.add('on'); $('#tip').classList.remove('off');
+  $('#title').classList.remove('on'); clearTimeout(winTimer); $('#win').classList.remove('on'); $('#hud').classList.add('on'); $('#tip').classList.remove('off');
   setTimeout(() => $('#tip').classList.add('off'), 9000);
   pop(); sayLines([level === 2 && !voMiss[37] ? 37 : level === 3 && !voMiss[38] ? 38 : 1], .35);
 }
 $('#play').addEventListener('click', () => start(unlocked()));
 $('#levels').addEventListener('click', e => { const b = e.target.closest('.lv'); if (b && !b.disabled) start(+b.dataset.l); });
 showLevels();
-$('#replay').addEventListener('click', () => start(nextLevel));
-$('#again').addEventListener('click', () => start(level));
-$('#stay').addEventListener('click', () => { $('#win').classList.remove('on'); $('#again').classList.add('on'); });
+$('#again').addEventListener('click', () => (net.role === 'guest' ? netAgain() : softRound(nextLevel)));
 $('#hint').addEventListener('click', () => { audioInit(); hint(); });
 $('#mute').addEventListener('click', () => { muted = !muted; $('#mute').textContent = muted ? '🔇' : '🔊'; if (muted) { stopVO(); try { speechSynthesis.cancel(); } catch (e) {} } else audioInit(); });
 $('#card').addEventListener('click', closeCard);
@@ -3472,7 +3780,7 @@ if (REAL) {
   loadModel('plant').then(m => { plantG.visible = false; put(m, world, -1.02, 0, 3.52, .8, 1.45); }).catch(() => {});
 }
 if (PIXAR) pixShadows(true);
-window.__game = { NOOK, NK, gkits, gkStart, resetNook, FROG, tank, frogIn, frogCatch, frogLetGo, resetFrogs, STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
+window.__game = { net, netHost, netJoin, netStop, netPlan, netApplyPlan, netUpdate, netBeforeDraw, netAfterDraw, charById, cloneChar, togView, get hideGen() { return hideGen; }, softRound, hideCats, win, pupChar, pupLeft, abMakeup, doorAssist, DOORS, get camYaw() { return camYaw; }, setCam: v => { camYaw = v; }, get roundLevel() { return level; }, NOOK, NK, gkits, gkStart, resetNook, FROG, tank, frogIn, frogCatch, frogLetGo, resetFrogs, STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
 requestAnimationFrame(frame);
 })();
 
