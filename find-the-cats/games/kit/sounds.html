@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Game sounds</title><link rel="stylesheet" href="kit.css"><style>
+body{margin:0;background:#f4ead6;font-family:Fredoka,ui-rounded,system-ui,sans-serif;color:#4a3020}
+main{max-width:760px;margin:0 auto;padding:28px 16px}h1{margin:0 0 4px;color:#8a3a2c}p{margin:0 0 18px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+button{font:600 18px Fredoka,ui-rounded,sans-serif;border:0;border-radius:16px;padding:16px 10px;background:#2f7f86;color:#fff;box-shadow:0 5px 0 #1d5559;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #1d5559}
+</style></head><body><main><h1>Game sounds</h1><p>Tap a button to hear it. These are the sounds the newer games use (sounds made with ZzFX by Frank Force).</p><div class="g" id="g"></div></main><canvas id="c" hidden></canvas>
+<script src="kit.js"></script><script>
+const K = Kit({ id: 'sounds', title: 'Game sounds', canvas: document.getElementById('c') }); K.ready();
+const N = { jump: 'Jump', land: 'Land', boing: 'Bouncy cloud', bounce: 'Bounce', coin: 'Pick up', star: 'Find it!', sparkle: 'Sparkle', magic: 'Flip the world', whoosh: 'Whoosh', good: 'Got it!', yay: 'Hooray!', chime: 'Lamp lit', bad: 'Oops', pop: 'Pop', tick: 'Click', giggle: 'Mini-Mark giggle', meow: 'Stone cat', boom: 'Firework', splash: 'Splash', door: 'Big door', thud: 'Bridge thud', step: 'Footstep' };
+const g = document.getElementById('g'); Object.entries(N).forEach(([k, n]) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { K.audio(); K.sfx[k](); }; g.append(b); });
+</script></body></html>

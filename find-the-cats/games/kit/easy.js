@@ -1,0 +1,2 @@
+/* Easy graphics: one switch on Odd Ball's menu (saved on this device) that every game follows, for slower computers like Grandma's kitchen PC. */
+(() => { try { if (localStorage.getItem('ftc-easy') !== '1') return; Object.defineProperty(Navigator.prototype, 'deviceMemory', { get: () => 2, configurable: true }); if (!/[?&#]low/.test(location.href)) history.replaceState(history.state, '', location.pathname + (location.search ? location.search + '&low' : '?low') + location.hash); } catch (e) { /* no storage */ } })();

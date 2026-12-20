@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Find the Cats!</title>
-<meta name="claude:search" content="A first-person hide-and-seek game for young children, set in a cozy 3D apartment with a kitchen, dining room, living room and outdoor patio. The player walks with an on-screen joystick, drags to look around and taps furniture to find four hiding cats named Boots, Oreo, Mama and Aioli, while a fifth cat, Brunie, waits on the patio and gives hints. Bright toy-like low-poly look with real cat photos as rewards; a dog, Angus, lies on his bed and sniffs out a paw-print trail toward a hidden cat in exchange for a treat. Three levels get sneakier, with fish treats to collect and up to three stars per round; made for iPad and iPhone touch screens. A seek-and-find, hidden-object game.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Find the Cats! Secret test</title>
+<meta name="claude:search" content="A first-person hide-and-seek game for young children, set in a cozy 3D apartment with a kitchen, dining room, living room and outdoor patio. The player walks with an on-screen joystick, drags to look around and taps furniture to find four hiding cats named Boots, Oreo, Mama and Aioli, while a fifth cat, Brunie, waits on the patio and gives hints. Bright toy-like low-poly look with real cat photos as rewards; a dog, Angus, lies on his bed and sniffs out a paw-print trail toward a hidden cat in exchange for a treat. Three levels get sneakier, with fish treats to collect and up to three stars per round; made for iPad and iPhone touch screens. One object in the living room hides a second game: a three-lane running adventure through a giant piano, the inside of a Christmas tree and a wave of hot cocoa. A seek-and-find, hidden-object game with an endless-runner style surprise.">
+<style>@font-face{font-family:Fredoka;src:url(games/kit/fredoka.woff2);font-weight:300 700}</style>
 <style>
 /* Design: cozy picture-book. Cream paper, sleigh red, gold stars, soft ink. One rounded display face. */
 :root{--cream:#fff6e4;--ink:#2c211b;--red:#d8303f;--red-d:#a81f2d;--gold:#f6b93b;--sage:#8fb5a3;--teal:#2f7f86;
@@ -282,6 +281,7 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
 #pawbtn.on{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1);animation:pawpulse 1s ease-in-out infinite}
 #pawbtn:active{box-shadow:0 1px 0 #c98a12;margin-bottom:-5px}
 @keyframes pawpulse{50%{transform:translateX(-50%) scale(1.08)}}
+body.oddworld>*:not(#stage):not(#odd):not(#castleroom):not(script){visibility:hidden!important}
 </style>
 </head>
 <body>
@@ -348,7 +348,7 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
   <div id="winpaws"></div>
 </div></div>
 
-<div id="ver">Updated Dec 15, 4:19 AM</div>
+<div id="ver">Updated Dec 19, 7:34 PM</div>
 <button id="nanabtn">Make-up!</button>
 <button id="pupbtn">Puppy: box!</button>
 <button id="frogbtn">Let them go</button>
@@ -372,7 +372,13 @@ body.racing #say,body.racing #banner,body.racing #joy,body.racing #jump,body.rac
 
 <div class="over" id="err">The game could not load. Check the internet connection and open it again.</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="games/kit/three.min.js"></script>
+<script>window.CATDATA = {};</script>
+<script src="cats/boots.js"></script>
+<script src="cats/oreo.js"></script>
+<script src="cats/mama.js"></script>
+<script src="cats/aioli.js"></script>
+<script src="games/angus/angus.js"></script>
 <script>
 (() => {
 'use strict';
@@ -400,13 +406,13 @@ const noRay = () => {};
 /* ================= The cats ================= */
 const CATS = [
   { id: 'boots', name: 'Boots', fur: 0x171615, ear: 0x171615, earIn: 0x4a3636, eye: 0xf0cf45, muzzle: 0x171615, chin: 0xffffff,
-    nose: 0x221f1f, bib: 0xffffff, leg: 0x171615, paw: 0xffffff, tail: 0x171615, whisk: 0xffffff, scale: .88, pitch: 1.0 },
+    nose: 0x221f1f, bib: 0xffffff, leg: 0x171615, paw: 0xffffff, tail: 0x171615, whisk: 0xffffff, scale: .97, pitch: 1.0 },
   { id: 'oreo', name: 'Oreo', fur: 0x151414, ear: 0x151414, earIn: 0x40302f, eye: 0xa9a445, muzzle: 0xffffff, chin: 0x151414,
-    nose: 0x3a3536, bib: 0xffffff, leg: 0x151414, paw: 0xffffff, tail: 0x151414, whisk: 0xffffff, fluffy: true, scale: .96, pitch: .82 },
+    nose: 0x3a3536, bib: 0xffffff, leg: 0x151414, paw: 0xffffff, tail: 0x151414, whisk: 0xffffff, fluffy: true, scale: .90, pitch: .82 },
   { id: 'mama', name: 'Mama', fur: 0x6f6253, ear: 0x54473b, earIn: 0xd9a79a, eye: 0xb5c25a, muzzle: 0xffffff, chin: 0xffffff,
-    nose: 0xd98f8f, bib: 0xffffff, leg: 0x75675a, paw: 0xffffff, tail: 0x4d4238, whisk: 0xffffff, scale: .9, pitch: .9, tex: 'mama' },
+    nose: 0xd98f8f, bib: 0xffffff, leg: 0x75675a, paw: 0xffffff, tail: 0x4d4238, whisk: 0xffffff, scale: .83, pitch: .9, tex: 'mama' },
   { id: 'aioli', name: 'Aioli', fur: 0xf1e8d8, ear: 0x6a5242, earIn: 0xe3b3a6, eye: 0x4d78b8, muzzle: 0xffffff, chin: 0xffffff,
-    nose: 0xe9a3a3, bib: 0xfaf5ea, leg: 0xf1e8d8, paw: 0xffffff, tail: 0x6a5242, whisk: 0xffffff, scale: .86, pitch: 1.18, tex: 'aioli' },
+    nose: 0xe9a3a3, bib: 0xfaf5ea, leg: 0xf1e8d8, paw: 0xffffff, tail: 0x6a5242, whisk: 0xffffff, scale: .74, pitch: 1.18, tex: 'aioli' },
 ];
 const BRUNIE = { id: 'brunie', name: 'Brunie', fur: 0x1c1917, ear: 0x26201c, earIn: 0x6b4a40, eye: 0xb9dc7c, muzzle: 0x3b2d24, chin: 0xd8c3a0,
   nose: 0x2a2222, bib: 0xd8c3a0, leg: 0x241f1b, paw: 0x2c2520, tail: 0x1c1917, whisk: 0x111111, scale: .84, pitch: 1.3, tex: 'brunie', earSize: 1.2, bibSize: .55 };
@@ -415,9 +421,10 @@ const ROOM = { living: 'living room', dining: 'dining room', kitchen: 'kitchen' 
 /* ================= Renderer ================= */
 const canvas = $('#c');
 let renderer;
-try { renderer = new T.WebGLRenderer({ canvas, antialias: !REAL, powerPreference: 'high-performance' }); }
+const EASY = (() => { try { return localStorage.getItem('ftc-easy') === '1'; } catch (e) { return false; } })();
+try { renderer = new T.WebGLRenderer({ canvas, antialias: !REAL && !EASY, powerPreference: 'high-performance' }); }
 catch (e) { $('#title').classList.remove('on'); $('#err').classList.add('on'); return; }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, REAL ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, REAL ? 1.5 : EASY ? 1 : 2));
 if (REAL) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; }
 const scene = new T.Scene();
 scene.background = new T.Color(0xbfe6ff);
@@ -743,11 +750,133 @@ function makeCat(s) {
   const sh = new T.Mesh(new T.PlaneGeometry(.75, .75), new T.MeshBasicMaterial({ map: texShadow, transparent: true, depthWrite: false })); sh.rotation.x = -PI / 2; sh.position.y = .012; sh.raycast = noRay; sh.visible = !REAL && !PIXAR; sh.userData.blob = true; root.add(sh);
   const hit = sph(root, .36, new T.MeshBasicMaterial({ visible: false }), 0, .3, .05);
   scene.add(root);
-  return { spec: s, name: s.name, root, sit, loaf, runG: run, legs, heads: [h1, h2, h3], tails: [t1, t2, t3], state: 'idle', phase: rand(0, 6), blink: rand(1, 4), hop: 0, hit, blob: sh };
+  return sculpt({ spec: s, name: s.name, root, sit, loaf, runG: run, legs, heads: [h1, h2, h3], tails: [t1, t2, t3], state: 'idle', phase: rand(0, 6), blink: rand(1, 4), hop: 0, hit, blob: sh });
 }
 function setPose(c, p) { if (c.solo) { c.pose = p; return; } c.sit.visible = p === 'sit'; c.loaf.visible = p === 'loaf'; c.runG.visible = p === 'run'; c.pose = p; }
 function place(c, o) { c.root.position.set(o.p[0], o.p[1], o.p[2]); c.root.rotation.y = o.ry || 0; c.root.scale.setScalar((o.scale || 1) * c.spec.scale); setPose(c, o.pose || 'sit'); }
 
+/* The sculpted cats. makeBoots2(THREE, data) gives back the same named parts as the game's own cats (sit, loaf, runG, legs, heads, tails), so it can stand in for one. */
+function makeBoots2(T, D, opt) {
+  opt = Object.assign({ shells: 14 }, opt || {}); const OWN = 'gl_FragColor.rgb = pow(clamp(gl_FragColor.rgb * 1.12, 0., 1.), vec3(.4545));', own = m => { if (opt.own) { m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <encodings_fragment>', OWN); }; m.customProgramCacheKey = () => 'ownstd'; } return m; };
+  const raw = (s, A) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new A(u.buffer); };
+  const K = D.look; const shared = { uS: { value: 0 }, uE: { value: 0 }, uB: { value: 0 }, uJ: { value: 0 }, uH: { value: new T.Vector2(D.hinge[1], D.hinge[2]) }, tick: { value: K.tick }, furOn: { value: 1 }, rimC: { value: new T.Color(.50, .62, .85) }, rimK: { value: .55 } };
+  function attrs(g, d) {
+    const p = raw(d.p, Int16Array), v = new Float32Array(p.length); for (let i = 0; i < p.length; i++) v[i] = p[i] / 32767 * d.s;
+    const c8 = raw(d.c, Uint8Array), c = new Float32Array(c8.length); for (let i = 0; i < c.length; i++) c[i] = (c8[i] / 255) ** 2;
+    g.setAttribute('position', new T.BufferAttribute(v, 3)); g.setAttribute('normal', new T.BufferAttribute(raw(d.N, Int8Array), 3, true)); g.setAttribute('color', new T.BufferAttribute(c, 3));
+    g.setAttribute('aux', new T.BufferAttribute(raw(d.x, Uint8Array), 2, true)); g.setAttribute('comb', new T.BufferAttribute(raw(d.g, Int8Array), 3, true)); for (const k of ['m1', 'm2']) if (d[k]) g.setAttribute(k, new T.BufferAttribute(raw(d[k], Int16Array), 3, true)); for (const k of ['bw', 'jw']) if (d[k]) g.setAttribute(k, new T.BufferAttribute(raw(d[k], Uint8Array), 1, true));
+    g.setIndex(new T.BufferAttribute(raw(d.i, Uint16Array), 1)); return g;
+  }
+  const MOVE = `attribute vec3 m1; attribute vec3 m2; attribute float bw; attribute float jw; uniform float uJ; uniform vec2 uH; uniform float uS; uniform float uE; uniform float uB;
+    mat2 turn(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
+    vec3 go(vec3 p) { if (jw > 0.) p.yz = uH + turn(uJ * jw) * (p.yz - uH); p += (m1 * uS + m2 * uE) * .12; if (bw > 0.) { vec2 v = p.yz - PIV; v = turn(uB * bw) * v; p.yz = PIV + v; } return p; }
+    vec3 goN(vec3 n) { if (jw > 0.) n.yz = turn(uJ * jw) * n.yz; if (bw > 0.) n.yz = turn(uB * bw) * n.yz; return n; }`.replace(/PIV/g, 'vec2(.215, .010)');
+  const uni = s => { s.uniforms.uS = shared.uS; s.uniforms.uE = shared.uE; s.uniforms.uB = shared.uB; s.uniforms.uJ = shared.uJ; s.uniforms.uH = shared.uH; };
+  const depthM = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }); depthM.onBeforeCompile = s => { uni(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + MOVE).replace('#include <begin_vertex>', 'vec3 transformed = go(position);'); };
+  // one material for skin and fur: "h" is how far up the fur a layer is, 0 at the skin and 1 at the tips
+  function furMat(shell, rough) {
+    const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: rough || .82, metalness: 0 }); if (shell) { m.alphaToCoverage = true; } m.extensions = { derivatives: true };
+    m.onBeforeCompile = s => {
+      uni(s); s.uniforms.rimC = shared.rimC; s.uniforms.tick = shared.tick; s.uniforms.rimK = shared.rimK;
+      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+        attribute vec2 aux; attribute vec3 comb; ${shell ? 'attribute float lay;' : ''} varying vec3 vB; varying vec3 vT; varying float vH; varying float vA; varying float vL; ${MOVE}`)
+        .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = goN(normal);')
+        .replace('#include <begin_vertex>', `float h = ${shell ? 'lay' : '0.'}; float len = aux.y * .025; vB = position; vH = h; vA = aux.x; vL = len; vec3 cb = goN(comb); vT = normalize(normalMatrix * (cb + objectNormal * .35));
+        vec3 transformed = go(position) + objectNormal * len * h * (1. - .42 * h) + cb * len * h * h * .95;`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+        uniform vec3 rimC; uniform float rimK; uniform float tick; varying vec3 vB; varying vec3 vT; varying float vH; varying float vA; varying float vL;
+        float hs(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 q = vB + .0022 * sin(vB.yzx * 210.) ; vec3 c = q * 640.; vec3 id = floor(c); float px = min(length(dFdx(c)), length(dFdy(c))); float det = clamp(2.3 - px, 0., 1.); float r = mix(.5, hs(id), det); float clump = mix(.5, hs(floor(q * 95.) + 7.), clamp(2. - .30 * px, 0., 1.));
+        ${shell ? `if (vL < .0008) discard; float top = .30 + .70 * r; top *= .80 + .20 * clump; if (vH > top) discard; vec3 f = fract(c) - .5; float w = mix(.95, .62 * (1. - .80 * vH / top), det); float ed = length(f), aa = max(fwidth(ed), .02); float al = clamp((w - ed) / aa + .5, 0., 1.); if (al < .05) discard; diffuseColor.a = al;` : ''}
+        float tone = mix(.55, 1.12, vH) * (1. - tick + 2. * tick * r) * (1. - tick * .5 + tick * clump); diffuseColor.rgb *= mix(1., tone, step(.0008, vL)) * mix(.36, 1., vA);${opt.tinsel ? ' if (vH > .25 && hs(id + 3.) > .87) { float tw = .5 + .5 * sin(hs(id) * 40. + vViewPosition.x * 9. + vViewPosition.y * 7.); diffuseColor.rgb = mix(vec3(.5, .56, .72), vec3(1., .9, .6), step(.96, hs(id + 3.))) * (.35 + 1.5 * tw); }' : ''}`)
+        .replace('#include <output_fragment>', 'OUT').replace(/gl_FragColor = vec4\( outgoingLight, diffuseColor\.a \);|OUT/, `
+        { vec3 V = normalize(vViewPosition), N = normalize(normal), T_ = normalize(vT); float ndv = clamp(dot(N, V), 0., 1.);
+          float rim = pow(1. - ndv, 3.2); float up = .5 + .5 * N.y; float sheen = 0.;
+          #if NUM_DIR_LIGHTS > 0
+          vec3 H = normalize(directionalLights[0].direction + V); float th = dot(T_, H); sheen = pow(sqrt(max(0., 1. - th * th)), 34.) * clamp(dot(N, directionalLights[0].direction) + .25, 0., 1.);
+          outgoingLight += directionalLights[0].color * sheen * (.0065 + .06 * diffuseColor.rgb) * (.35 + 1.3 * r * clump + .3 * r) * vA * (.45 + .8 * vH);
+          #endif
+          outgoingLight += rimC * rimK * rim * up * vA * (.35 + .65 * vH) * (.13 + .5 * dot(diffuseColor.rgb, vec3(.33))); }
+        gl_FragColor = vec4( outgoingLight, diffuseColor.a );`); if (opt.own) s.fragmentShader = s.fragmentShader.replace('#include <encodings_fragment>', OWN);
+    };
+    m.customProgramCacheKey = () => 'boots' + (shell ? 1 : 0) + (opt.own ? 'o' : '') + (opt.tinsel ? 't' : ''); return m;
+  }
+  const skinM = furMat(false), furM = furMat(true), noseM = furMat(false, .28), meshes = [], furs = [];
+  function part(d, parent, isNose) {
+    const g = attrs(new T.BufferGeometry(), d), m = new T.Mesh(g, isNose ? noseM : skinM); m.castShadow = m.receiveShadow = true; m.customDepthMaterial = depthM; parent.add(m); meshes.push(m);
+    if (!isNose) { const f = attrs(new T.InstancedBufferGeometry(), d), n = opt.shells, lay = new Float32Array(n); for (let i = 0; i < n; i++) lay[i] = (i + 1) / n; f.setAttribute('lay', new T.InstancedBufferAttribute(lay, 1)); f.instanceCount = n;
+      const s = new T.Mesh(f, furM); s.receiveShadow = true; f.computeBoundingSphere(); f.boundingSphere.radius *= 1.9; m.raycast = () => {}; s.renderOrder = 1; s.raycast = () => {}; parent.add(s); furs.push(s); }
+    return m;
+  }
+  // ---- eyes: a painted iris, a wide pupil, a wet highlight, and lids that close
+  const irisT = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#0b0a08'; g.fillRect(0, 0, 256, 256);
+    const R = 112, gr = g.createRadialGradient(128, 128, 30, 128, 128, R); [0, .45, .82, 1].forEach((a, i) => gr.addColorStop(a, K.iris[i])); g.fillStyle = gr; g.beginPath(); g.arc(128, 128, R, 0, 7); g.fill();
+    let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 220; i++) { const a = rn() * 6.283, r0 = 48 + rn() * 14, r1 = r0 + 18 + rn() * 40; g.strokeStyle = rn() > .5 ? 'rgba(255,245,200,.26)' : 'rgba(30,24,10,.28)'; g.lineWidth = 1 + rn() * 1.6; g.beginPath(); g.moveTo(128 + Math.cos(a) * r0, 128 + Math.sin(a) * r0); g.lineTo(128 + Math.cos(a) * Math.min(R - 4, r1), 128 + Math.sin(a) * Math.min(R - 4, r1)); g.stroke(); }
+    g.fillStyle = '#050404'; g.beginPath(); g.ellipse(128, 130, K.pupil[0], K.pupil[1], 0, 0, 7); g.fill(); const sh = g.createLinearGradient(0, 20, 0, 130); sh.addColorStop(0, 'rgba(0,0,0,.72)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.beginPath(); g.arc(128, 128, R + 4, 0, 7); g.fill();
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; })();
+  const eyeG = new T.SphereGeometry(D.eye.r, 28, 20); { const p = eyeG.attributes.position, u = eyeG.attributes.uv; for (let i = 0; i < p.count; i++) { if (p.getZ(i) < 0) u.setXY(i, .01, .01); else u.setXY(i, .5 + p.getX(i) / D.eye.r * .60, .5 + p.getY(i) / D.eye.r * .60); } }
+  const eyeM = own(new T.MeshStandardMaterial({ map: irisT, roughness: .08, emissive: 0xffffff, emissiveMap: irisT, emissiveIntensity: .16 }));
+  const lidOf = front => { const g = new T.SphereGeometry(D.eye.r * 1.03, 30, 16, 0, Math.PI * 2, 0, Math.PI * .5), p = g.attributes.position, R = D.eye.r * 1.03; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), th = Math.acos(Math.max(-1, Math.min(1, y / R))), ph = Math.atan2(z, x), t2 = th * (1 + .24 * Math.max(0, front * Math.sin(ph)) ** 1.4); p.setXYZ(i, R * Math.sin(t2) * Math.cos(ph), R * Math.cos(t2), R * Math.sin(t2) * Math.sin(ph)); } g.computeVertexNormals(); return g; };
+  const lidG = lidOf(1), lidL = lidOf(-1), lidM = own(new T.MeshStandardMaterial({ color: new T.Color(K.lid).convertSRGBToLinear(), roughness: 1 })), dotM = new T.MeshBasicMaterial({ color: 0xffffff });
+  const whiskM = own(new T.MeshStandardMaterial({ color: 0xffffff, roughness: .4, emissive: 0xffffff, emissiveIntensity: .25 }));
+  const hairM = own(new T.MeshStandardMaterial({ color: new T.Color(K.hair).convertSRGBToLinear(), roughness: .8, side: T.DoubleSide }));
+  function whisker(parent, a, dir, len, droop, mat) {
+    const b = a.clone().addScaledVector(dir, len * .5); b.y += len * .10; const e = a.clone().addScaledVector(dir, len); e.y -= len * droop; const c = new T.QuadraticBezierCurve3(a, b, e), n = 12, rs = 4, pos = [], idx = [];
+    for (let i = 0; i <= n; i++) { const t = i / n, p = c.getPoint(t), r = .00115 * (1 - t) ** .7 + .00012; for (let k = 0; k < rs; k++) { const w = k / rs * 6.283; pos.push(p.x, p.y + Math.cos(w) * r, p.z + Math.sin(w) * r); } if (i < n) for (let k = 0; k < rs; k++) { const q = i * rs + k, s = i * rs + (k + 1) % rs; idx.push(q, s, q + rs, s, s + rs, q + rs); } }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new T.Mesh(g, mat || whiskM); m.raycast = () => {}; whiskM.side = T.DoubleSide; parent.add(m);
+  }
+  function head(parent, x, y, z) {
+    const h = new T.Group(); h.position.set(x, y, z); parent.add(h); part(D.head, h); part(D.nose, h, true); const fang = [part(D.teeth, h, true)]; const eyes = [], lids = [], wg = [];
+    const H = D.hinge, jaw = new T.Group(), inJ = new T.Group(); jaw.position.set(H[0], H[1], H[2]); inJ.position.set(-H[0], -H[1], -H[2]); jaw.add(inJ); h.add(jaw); fang.push(part(D.teeth2, inJ, true));
+    const tg = new T.Group(), tin = new T.Group(); tg.position.set(0, -.0665, .060); tin.position.set(0, .0665, -.060); tg.add(tin); inJ.add(tg); part(D.tongue, tin, true);
+    for (const s of [-1, 1]) {
+      const g = new T.Group(); g.position.set(s * D.eye.p[0], D.eye.p[1], D.eye.p[2]); g.rotation.y = s * .16; g.rotation.x = -.02; h.add(g); const look = new T.Group(); g.add(look); look.add(new T.Mesh(eyeG, eyeM)); look.rotation.y = -s * .07;
+      const d = new T.Mesh(new T.SphereGeometry(.0042, 10, 8), dotM); d.position.set(-.0105, .0130, D.eye.r * .905); d.scale.z = .3; g.add(d); const d2 = new T.Mesh(new T.SphereGeometry(.0019, 8, 6), dotM); d2.position.set(.009, -.010, D.eye.r * .925); d2.scale.z = .3; g.add(d2);
+      const lid = new T.Mesh(lidG, lidM); lid.rotation.x = -.42; g.add(lid); const low = new T.Mesh(lidL, lidM); low.rotation.x = Math.PI + .40; g.add(low); lid.visible = low.visible = false; lids.push([lid, low, d, d2]); eyes.push(look); const W = new T.Group(); W.position.set(s * .030, -.045, .12); h.add(W); const Wi = new T.Group(); Wi.position.set(-s * .030, .045, -.12); W.add(Wi); wg.push([W, s]);
+      for (let k = 0; k < 9; k++) { const row = (k / 3) | 0, col = k % 3, a = new T.Vector3(s * (.030 + col * .010), -.040 - row * .0075, .138 - col * .011), dir = new T.Vector3(s * 1, .20 - row * .20 + (col - 1) * .05, .20 - col * .24).normalize(); whisker(Wi, a, dir, .150 + ((k * 37) % 5) * .011, .16 + row * .07); }
+      for (let k = 0; k < K.hairs; k++) { const u = k / Math.max(1, K.hairs - 1), a = new T.Vector3(s * (.056 + u * .040), .070 + .012 * Math.sin(u * 3.1), .012 + ((k * 7) % 5) * .0015), dir = new T.Vector3(s * (.02 + u * .55), 1, .30 - u * .2).normalize(); whisker(h, a, dir, (.030 + ((k * 5) % 7) * .0032), .02, hairM); }
+      for (let k = 0; k < 3; k++) whisker(h, new T.Vector3(s * (.050 + k * .007), .064, .090), new T.Vector3(s * (.25 + k * .24), 1, .28).normalize(), .105 - k * .012, .10);
+    }
+    h.userData.eyes = eyes;
+    // the face takes blink, happy, jaw, tongue and smile, every one from 0 to 1.  blink shuts the eyes from the top, happy pushes the lower lids up into crescents
+    h.userData.face = f => { const k = f.blink || 0, hp = (f.happy || 0) * (1 - k); lids.forEach(l => { const on = k > .03, lo = on || hp > .03; l[0].visible = on; l[1].visible = lo; l[2].visible = l[3].visible = k < .45; l[0].rotation.x = -1.30 + k * 2.0; l[1].rotation.x = Math.PI + 1.30 - k * .45 - hp * 1.02; l[1].rotation.z = 0; });
+      fang.forEach(m => { m.visible = !(f.smile > .02) && (f.jaw || 0) > .02; }); jaw.rotation.x = shared.uJ.value = (f.jaw || 0) * .62; const t = f.tongue || 0; tg.scale.set(1, 1, 1 + t * .95); tg.rotation.x = t * .10 - (f.lick || 0) * .95; tg.position.y = -.0665 + (f.lick || 0) * .003; tg.position.z = .060 + t * .010; wg.forEach(([w, s]) => { w.rotation.z = s * ((f.smile || 0) * .16 - (f.jaw || 0) * .10); w.rotation.y = -s * (f.fwd || 0) * .2; }); };
+    h.userData.shut = k => h.userData.face({ blink: k }); return h;
+  }
+  const root = new T.Group(), g = () => { const q = new T.Group(); root.add(q); return q; }, at = (p, x, y, z) => { const q = new T.Group(); q.position.set(x, y, z); p.add(q); return q; };
+  const sit = g(), loaf = g(), run = g(), legs = []; part(D.sit, sit); part(D.loaf, loaf); part(D.run, run);
+  for (const s of [-1, 1]) for (const f of [1, -1]) { const p = at(run, s * .062, .25, f > 0 ? .135 : -.205); p.userData.front = f; part(f > 0 ? D.legF : D.legB, p); legs.push(p); }
+  const heads = [head(sit, 0, .572, .092), head(loaf, 0, .345, .255), head(run, 0, .455, .320)];
+  const tails = [at(sit, .06, .035, -.185), at(loaf, .06, .035, -.255), at(run, 0, .335, -.285)]; [D.tailS, D.tailL, D.tailR].forEach((d, i) => part(d, tails[i])); loaf.visible = run.visible = false;
+  // bend the neck down to a bowl: the head goes where the bent neck takes it
+  const bend = a => { shared.uB.value = a; const y = .572 - .215, z = .092 - .010, c = Math.cos(a), s = Math.sin(a); heads[0].position.set(0, .215 + y * c - z * s, .010 + y * s + z * c); heads[0].userData.tip = a; };
+  return { bend, smile: v => { shared.uS.value = v; }, ears: v => { shared.uE.value = v; }, root, sit, loaf, runG: run, legs, heads, tails, furs, meshes, shared, setShells: n => furs.forEach(f => { f.geometry.instanceCount = n; }), tris: () => { let n = 0; root.traverseVisible(o => { if (o.isMesh) { const q = o.geometry; n += (q.index ? q.index.count : q.attributes.position.count) / 3 * (q.instanceCount && isFinite(q.instanceCount) ? q.instanceCount : 1); } }); return n; } };
+}
+/* Putting a sculpted cat where one of the old simple ones was.  The game keeps using the same names (sit, loaf, runG, legs, heads, tails), so everything else about the cat stays as it is. */
+const MEOWENV = {"oreo1":[0.6,0.64,0.68,0.73,0.76,0.79,0.81,0.82,0.83,0.86,0.9,0.94,0.97,1.0,0.99,0.95,0.9,0.86,0.8,0.75,0.69,0.58,0.46,0.35,0.2,0.03],"oreo2":[0.6,0.67,0.74,0.83,0.86,0.91,0.96,1.0,0.98,0.92,0.83,0.7,0.53,0.38,0.27,0.16,0.07,0.01],"oreo3":[0.29,0.41,0.53,0.66,0.78,0.85,0.91,0.98,1.0,0.97,0.94,0.92,0.9,0.9,0.92,0.92,0.9,0.78,0.64,0.48,0.31],"boots1":[0.83,0.85,0.84,0.84,0.84,0.86,0.85,0.89,0.96,0.98,1.0,1.0,0.93,0.8,0.65,0.47,0.29,0.13,0.0],"boots2":[0.61,0.76,0.89,1.0,0.99,0.88,0.85,0.8,0.75,0.75,0.82,0.79,0.79,0.77,0.68,0.57,0.45,0.33,0.21,0.1],"boots3":[0.7,0.86,0.96,1.0,0.94,0.91,0.84,0.82,0.83,0.84,0.83,0.8,0.76,0.68,0.58,0.45,0.3],"mama1":[0.98,0.98,0.99,1.0,1.0,0.99,0.95,0.92,0.87,0.81,0.77,0.73,0.69,0.68,0.7,0.74,0.77,0.82,0.83,0.8,0.81,0.82,0.8,0.79,0.82,0.84,0.86,0.9,0.91,0.9,0.84,0.77,0.66,0.59,0.5,0.42,0.33,0.25,0.11],"mama2":[0.5,0.59,0.68,0.76,0.81,0.84,0.88,0.92,0.94,0.96,0.99,1.0,1.0,1.0,0.97,0.93,0.88,0.81,0.73,0.66,0.57,0.52,0.5,0.49,0.48,0.47,0.48,0.51,0.48,0.43,0.37,0.29,0.13],"aioli1":[0.53,0.58,0.64,0.71,0.77,0.83,0.9,0.97,1.0,1.0,0.98,0.95,0.91,0.88,0.87,0.84,0.81,0.8,0.8,0.83,0.84,0.79,0.7,0.58,0.42,0.24,0.1],"aioli2":[0.47,0.6,0.73,0.87,0.93,0.93,0.93,0.92,0.93,0.97,1.0,0.96,0.85,0.67,0.47,0.26,0.07,0.03],"aioli3":[0.42,0.49,0.55,0.66,0.77,0.88,0.98,1.0,0.95,0.82,0.66,0.48,0.36,0.29,0.22]}, SCULPTED = [];
+function sculpt(c) {
+  const d = window.CATDATA && window.CATDATA[c.spec.id]; if (!d) return c;
+  const n = makeBoots2(T, d, { shells: 9, own: true }); for (const k of ['sit', 'loaf', 'runG']) { c[k].clear(); n[k].visible = true; c[k].add(n[k]); }
+  c.root.traverse(o => { if (o !== c.hit) o.raycast = noRay; }); n.heads.forEach(h => { h.userData.eyes = []; });
+  c.legs = n.legs; c.heads = n.heads; c.tails = n.tails; c.sc = n; c.smileT = c.meowT = -9; c.eatK = 0; c.lod = -1; SCULPTED.push(c); return c;
+}
+function meowFace(id, file) { const c = SCULPTED.find(q => q.spec.id === id); if (c) { c.meowT = clock; c.meowF = file; } }
+function smileAt(c) { if (c && c.sc) c.smileT = clock; }
+function catFaces(dt) {                          // every frame: smile, meow and eat, and only as much fur as can be seen from here
+  for (const c of SCULPTED) {
+    const n = c.sc, t = clock + c.phase, f = { blink: c.blink < .14 ? Math.sin(clamp(c.blink, 0, .14) / .14 * PI) : 0, smile: 0, happy: 0, jaw: 0, tongue: 0, lick: 0 }; let tip = 0;
+    const s = clock - c.smileT, ease3 = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+    if (s < 3.4) { const k = ease3(s / .4) * (1 - ease3((s - 2.7) / .7)); f.smile = k; f.happy = k * .84; f.jaw = k * .17; }
+    const m = clock - c.meowT, e = MEOWENV[c.meowF]; if (e && m < e.length * .04) { const i = m / .04 | 0, v = lerp(e[i] || 0, e[i + 1] || 0, m / .04 - i); f.jaw = Math.max(f.jaw, v); f.happy = Math.max(f.happy, v * .45); f.smile *= 1 - v; f.tongue = v * .15; tip -= v * .2; }
+    const eat = (ab.eater === c && ab.feedT > 0) || (auntB.target === c && auntB.state === 'feed'); c.eatK += ((eat ? 1 : 0) - c.eatK) * Math.min(1, dt * 6); if (c.eatK < .004) c.eatK = 0;
+    if (c.eatK) { c.sit.rotation.x = c.loaf.rotation.x = 0; f.happy = Math.max(f.happy, c.eatK * .45); if (c.eatK > .85) f.jaw = .16 + .16 * Math.sin(t * 17); tip += c.pose === 'sit' ? -c.eatK * .45 : c.eatK * .55; }
+    n.bend(c.pose === 'sit' ? c.eatK * 1.5 : 0); n.smile(f.smile); n.ears(f.smile * .16);
+    n.heads.forEach((h, i) => { h.userData.face(f); h.rotation.x = tip + (i ? 0 : n.shared.uB.value); if (c.eatK > .1) h.rotation.y *= .2; });
+    const d = camera.position.distanceTo(c.root.position), lod = c.state === 'hidden' && !(c.spot && c.spot.opened) && d > 1.6 ? 0 : d < 2 ? 9 : d < 3.2 ? 6 : d < 5 ? 4 : d < 8 ? 2 : 0;
+    if (lod !== c.lod) { c.lod = lod; n.furs.forEach(q => { q.visible = lod > 0; }); if (lod) n.setShells(lod); }
+  }
+}
 /* ================= Angus the dog ================= */
 function makeDog(stand) {
   // Angus: black-and-white collie mix. Long grizzled muzzle, thin white blaze, amber eyes, tipped ears, white bib, ticked legs, white tail tip.
@@ -874,7 +1003,7 @@ wall(-.2, -3.5, -.06, 4);                                   // kitchen and dinin
 wall(-4.74, -.9, -4.6, 4);                                  // dining nook | first bedroom
 wall(-8.22, -.9, -4.74, -.76);                              // living room | first bedroom
 wall(-8.22, -8.22, -8.08, -2.05);                           // living room wall with the sofa; the gap at its end is the doorway to the hall
-wall(-13.04, -2.34, -8.22, -2.2); wall(-13.04, -.9, -11.92, -.76); wall(-11.08, -.9, -9.67, -.76); wall(-11.92, -.9, -11.08, -.76, 2.06, H); wall(-8.83, -.9, -8.22, -.76);
+wall(-13.04, -2.34, -12.12, -2.2); wall(-11.28, -2.34, -8.22, -2.2); wall(-12.12, -2.34, -11.28, -2.2, 2.06, H); solid(-12.12, -11.28, -2.34, -2.2); colliders[colliders.length - 1][4] = 9; wall(-13.04, -.9, -11.92, -.76); wall(-11.08, -.9, -9.67, -.76); wall(-11.92, -.9, -11.08, -.76, 2.06, H); wall(-8.83, -.9, -8.22, -.76);
 solid(-11.92, -11.08, -.9, -.76); colliders[colliders.length - 1][4] = 6;                                                        // the doorway to Marella's room: only A B goes in
  wall(-9.67, -.9, -8.83, -.76, 2.06, H); wall(-13.04, -2.2, -12.9, -.9);
 solid(-9.67, -8.83, -.9, -.76); colliders[colliders.length - 1][4] = 5;                                                          // the doorway to Mark's room: only the kitten goes in, and only when the door is open
@@ -1121,7 +1250,7 @@ const pbox = grp(world, -3.48, 0, -5.72, .12);
 // the saloon doors to the bedrooms: two tall white louvred leaves, floor to ceiling
 const saloon = grp(world, -8.13, 0, -1.475, PI / 2);
 const saloonLeaf = [];
-let manDoor, girlDoor;
+let manDoor, girlDoor, nelDoor;
 {
   for (const s of [-1, 1]) {
     box(saloon, .05, 2.68, .2, matTrim, s * .6, 1.34, 0);
@@ -1136,7 +1265,8 @@ let manDoor, girlDoor;
     manDoor = grp(g, -.39, 0, .03); box(manDoor, .78, 1.98, .04, dw, .39, .99, 0); sph(manDoor, .032, knob, .69, 1.0, .04); }
   { const g = grp(world, -9.5, 0, -2.195); box(g, 1.1, 2.08, .03, matTrim, 0, 1.04, 0); for (const q of [-1, 1]) { plane(g, .48, 1.92, L(0xffffff, louverTex(34)), q * .255, 1.0, .02).raycast = noRay; sph(g, .018, knob, q * .03, 1.0, .03); } }
   { const g = grp(world, -12.895, 0, -1.55, PI / 2); box(g, .9, 2.08, .03, matTrim, 0, 1.04, 0); box(g, .78, 1.98, .04, dw, 0, .99, .008); sph(g, .032, knob, .3, 1.0, .05); }
-  { const g = grp(world, -11.7, 0, -2.195); box(g, .9, 2.08, .03, matTrim, 0, 1.04, 0); box(g, .78, 1.98, .04, dw, 0, .99, .008); sph(g, .032, knob, -.3, 1.0, .05); }
+  { const g = grp(world, -11.7, 0, -2.195); for (const sx of [-1, 1]) box(g, .06, 2.08, .05, matTrim, sx * .42, 1.04, 0); box(g, .9, .06, .05, matTrim, 0, 2.05, 0);
+    nelDoor = grp(g, -.39, 0, -.03); box(nelDoor, .78, 1.98, .04, dw, .39, .99, 0); sph(nelDoor, .032, knob, .69, 1.0, .04); sph(nelDoor, .032, knob, .69, 1.0, -.04); const wr = new T.Mesh(new T.TorusGeometry(.10, .022, 8, 20), L(0x4f8a4a)); wr.position.set(.39, 1.42, .035); nelDoor.add(wr); for (let i = 0; i < 7; i++) sph(nelDoor, .026, L([0xf28a7a, 0xf6b93b, 0xffffff][i % 3]), .39 + Math.sin(i * .9) * .10, 1.42 + Math.cos(i * .9) * .10, .05, 1, 1, 1, 8, 6); }
   { const g = grp(world, -11.5, 0, -.905, PI); for (const sx of [-1, 1]) box(g, .06, 2.08, .05, matTrim, sx * .42, 1.04, 0); box(g, .9, .06, .05, matTrim, 0, 2.05, 0);          // Marella's door: pink, with a gold star
     girlDoor = grp(g, -.39, 0, .03); box(girlDoor, .78, 1.98, .04, L(0xf7bcd6), .39, .99, 0); sph(girlDoor, .032, knob, .69, 1.0, .04); const st = plane(girlDoor, .26, .26, new T.MeshBasicMaterial({ map: texStar, transparent: true }), .39, 1.45, .023); st.raycast = noRay; }
   cyl(world, .16, .2, .08, B(0xfff6d8), -9.6, H - .04, -1.55, 18); cyl(world, .16, .2, .08, B(0xfff6d8), -11.6, H - .04, -1.55, 18);
@@ -1398,6 +1528,61 @@ function updateRace(dt) {
   }
 }
 raceReset();
+/* ================= Aunt Nel's room, the first door on the right in the hall, and her closet =================
+   The closet is a door to the past: walk into the glow and you come out at the Date Street house (games/datestreet). */
+const NR = { x0: -13.0, x1: -9.3, z0: -6.1, z1: -2.34 }, CL = { x0: -12.3, x1: -9.9, z0: -7.35, x: -11.1 };
+const nel = { open: 0, told: false, seen: false, on: false, dresses: [], glow: null, t: 0, loading: false, cool: 0 };
+const inNel = (x, z) => x > NR.x0 - .14 && x < NR.x1 + .14 && z > CL.z0 - .2 && z < NR.z1 + .06;
+{
+  wall(NR.x0 - .14, NR.z0 - .14, NR.x0, NR.z1); wall(NR.x1, NR.z0 - .14, NR.x1 + .14, NR.z1);
+  wall(NR.x0, NR.z0 - .14, CL.x0, NR.z0); wall(CL.x1, NR.z0 - .14, NR.x1, NR.z0); wall(CL.x0, NR.z0 - .14, CL.x1, NR.z0, 2.2, H);
+  wall(CL.x0 - .14, CL.z0 - .14, CL.x0, NR.z0 - .14); wall(CL.x1, CL.z0 - .14, CL.x1 + .14, NR.z0 - .14); wall(CL.x0 - .14, CL.z0 - .14, CL.x1 + .14, CL.z0);
+  const W = NR.x1 - NR.x0, D = NR.z1 - NR.z0, mx = (NR.x0 + NR.x1) / 2, mz = (NR.z0 + NR.z1) / 2;
+  floor(W, D, L(0xe9d3c4), mx, .004, mz); floor(CL.x1 - CL.x0, NR.z0 - CL.z0, L(0xe9d3c4), CL.x, .005, (NR.z0 + CL.z0) / 2);
+  { const c = plane(world, W, D, B(0xf7f1e3), mx, H, mz); c.rotation.x = PI / 2; c.userData.roof = true; const q = plane(world, 2.4, 1.3, B(0xeadfce), CL.x, 2.3, (NR.z0 + CL.z0) / 2); q.rotation.x = PI / 2; q.userData.roof = true; }
+  cyl(world, .16, .2, .08, B(0xfff6d8), mx, H - .04, mz, 18);
+  const white = L(0xfdfaf4), gold = L(0xc9a23f), coral = L(0xf0917f), blush = L(0xf7cfc2), wood = L(0x8a5f3f), sage = L(0x9db89a);
+  const quiltT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#fbe6dc'; g.fillRect(0, 0, w, h); const cs = ['#f0917f', '#f7bfae', '#9db89a', '#f6cf86']; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const x = i * 64 + 32, y = j * 64 + 32, c = cs[(i + j * 3) % 4]; g.fillStyle = c; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; g.beginPath(); g.ellipse(x + Math.cos(a) * 13, y + Math.sin(a) * 13, 10, 6, a, 0, 7); g.fill(); } g.fillStyle = '#fff6df'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.strokeStyle = 'rgba(160,110,90,.35)'; g.setLineDash([4, 4]); g.strokeRect(i * 64 + 2, j * 64 + 2, 60, 60); } });
+  // the bed, with a quilt of flowers
+  { const bx = -12.15, bz = -4.3, g = grp(world, bx, 0, bz); box(g, 1.5, .28, 2.0, white, 0, .26, 0); box(g, 1.52, .2, 1.96, L(0xffffff, quiltT), .01, .48, .04); box(g, 1.54, .36, 1.4, L(0xffffff, quiltT), .01, .36, .32);
+    for (const s of [-1, 1]) { const p = sph(g, .34, s < 0 ? white : blush, s * .36, .66, -.72, 1, .34, .62, 14, 10); p.rotation.x = -.35; } sph(g, .2, coral, 0, .72, -.5, 1, .5, .7, 12, 8);
+    for (let i = 0; i < 9; i++) { const x = -.72 + i * .18, hh = .95 + Math.sin(i / 8 * PI) * .28; cyl(g, .014, .014, hh, white, x, hh / 2, -1.0, 8); sph(g, .03, gold, x, hh, -1.0, 1, 1, 1, 8, 6); } solid(bx - .78, bx + .78, bz - 1.05, bz + 1.05); }
+  // a little table and lamp
+  { const g = grp(world, -9.62, 0, -5.72); cyl(g, .22, .22, .04, wood, 0, .55, 0, 20); cyl(g, .03, .05, .53, wood, 0, .28, 0, 8); sph(g, .08, sage, 0, .65, 0, 1, 1.1, 1, 12, 8); cyl(g, .09, .16, .18, B(0xfff0cf), 0, .86, 0, 18); solid(-9.84, -9.4, -5.94, -5.5); }
+  // the dresser with its round mirror, perfume and a string of pearls
+  { const g = grp(world, NR.x1 - .28, 0, -4.2, -PI / 2); box(g, 1.3, .78, .46, white, 0, .41, 0); for (let r = 0; r < 3; r++) for (const s of [-1, 1]) { box(g, .58, .2, .02, blush, s * .31, .2 + r * .24, .235); sph(g, .018, gold, s * .31, .2 + r * .24, .255, 1, 1, 1, 8, 6); } cyl(g, .42, .42, .03, gold, 0, 1.32, -.16, 36).rotation.x = PI / 2; const mi = cyl(g, .38, .38, .032, B(0xdfeef2), 0, 1.32, -.158, 36); mi.rotation.x = PI / 2;
+    cyl(g, .035, .045, .10, L(0xe8a0b4), -.42, .85, .05, 10); sph(g, .022, gold, -.42, .92, .05, 1, 1, 1, 8, 6); cyl(g, .03, .03, .07, L(0x9fd0d6), -.30, .835, .10, 10); box(g, .22, .08, .15, coral, .38, .84, .03); for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2; sph(g, .009, white, .05 + Math.cos(a) * .075, .81, .10 + Math.sin(a) * .05, 1, 1, 1, 6, 5); } solid(NR.x1 - .54, NR.x1, -4.88, -3.52); }
+  // a window with lace curtains, flowers in frames, a round rug
+  { const g = grp(world, NR.x0 + .012, 1.45, -3.1, PI / 2); box(g, .9, 1.1, .03, white, 0, 0, 0); plane(g, .78, .98, B(0xcfeaf6), 0, 0, .02); box(g, .78, .03, .03, white, 0, 0, .03); box(g, .03, .98, .03, white, 0, 0, .03); for (const s of [-1, 1]) { const c = box(g, .3, 1.35, .04, new T.MeshLambertMaterial({ color: 0xfffaf2, transparent: true, opacity: .86 }), s * .42, -.02, .07); c.raycast = noRay; } cyl(g, .014, .014, 1.3, gold, 0, .68, .07, 8).rotation.z = PI / 2; }
+  for (const [x, c] of [[-10.6, 0xf0917f], [-10.05, 0xf6b93b], [-9.6, 0x8fa8d8]]) { const f = grp(world, x, 1.5, NR.z1 - .012, PI); box(f, .3, .38, .02, wood, 0, 0, 0); plane(f, .24, .32, B(0xfffaf0), 0, 0, .012); for (let k = 0; k < 5; k++) { const a = k * 1.2566; sph(f, .03, L(c), Math.sin(a) * .04, .04 + Math.cos(a) * .04, .02, 1, 1, .3, 8, 6); } sph(f, .02, gold, 0, .04, .028, 1, 1, .4, 8, 6); box(f, .008, .12, .006, sage, 0, -.06, .016); }
+  { const r = new T.Mesh(new T.CircleGeometry(.95, 48), L(0xf7cfc2)); r.rotation.x = -PI / 2; r.position.set(-10.75, .012, -3.9); world.add(r); const r2 = new T.Mesh(new T.RingGeometry(.72, .80, 48), L(0xf0917f)); r2.rotation.x = -PI / 2; r2.position.set(-10.75, .014, -3.9); world.add(r2); }
+  // the closet: white louvred doors folded open, a brass rail, hat boxes, shoes
+  for (const s of [-1, 1]) { const g = grp(world, s < 0 ? CL.x0 + .02 : CL.x1 - .02, 0, NR.z0 + .02, s * 1.25 + (s < 0 ? PI : 0)); const lf = box(g, .5, 2.14, .03, white, s < 0 ? -.25 : .25, 1.08, 0); lf.raycast = noRay; plane(g, .42, 1.9, L(0xffffff, louverTex(30)), s < 0 ? -.25 : .25, 1.1, .018).raycast = noRay; const b = plane(g, .42, 1.9, L(0xffffff, louverTex(30)), s < 0 ? -.25 : .25, 1.1, -.018); b.rotation.y = PI; b.raycast = noRay; }
+  cyl(world, .018, .018, 2.36, gold, CL.x, 1.92, -6.72, 12).rotation.z = PI / 2; box(world, 2.36, .04, .4, white, CL.x, 2.08, -6.9);
+  [[-12.0, .34, 0xf0917f], [-11.62, .3, 0x9db89a], [-10.2, .32, 0xf6cf86]].forEach(([x, w, c], i) => { cyl(world, w / 2, w / 2, .14, L(c), x, 2.18, -6.9, 24); cyl(world, w / 2 + .01, w / 2 + .01, .03, white, x, 2.235, -6.9, 24); });
+  for (const [x, c] of [[-12.12, 0xd8303f], [-10.08, 0x2f7f86]]) for (const s of [-1, 1]) { sph(world, .05, L(c), x + s * .06, .05, -6.5, .75, .6, 1.5, 10, 8); }
+  // a crack of gold light at the back, where a wall ought to be
+  nel.glow = grp(world, CL.x, 0, CL.z0 + .012); nel.glow.visible = false; const gm = (c, o) => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, blending: T.AdditiveBlending });
+  box(nel.glow, .86, 1.98, .01, L(0xf3e2d0), 0, .99, 0).raycast = noRay; for (const s of [-1, 1]) { plane(nel.glow, .05, 2.0, gm(0xffd27a, .9), s * .45, 1.0, .012).raycast = noRay; plane(nel.glow, .34, 2.1, gm(0xffb84a, .22), s * .45, 1.0, .016).raycast = noRay; } plane(nel.glow, .95, .05, gm(0xffd27a, .9), 0, 2.0, .012).raycast = noRay; plane(nel.glow, 1.1, .3, gm(0xffb84a, .22), 0, 2.0, .016).raycast = noRay; sph(nel.glow, .03, gold, .33, 1.0, .03, 1, 1, 1, 10, 8);
+}
+// the three dresses come from games/castle/dress1.glb, dress2.glb and dress3.glb. Each one is sized and hung on the rail; a missing one becomes a plain one
+function nelStandIn(c) { const g = new T.Group(), m = L(c); const s = new T.Mesh(new T.CylinderGeometry(.11, .40, .78, 28, 1, true), m); s.position.y = .42; m.side = T.DoubleSide; g.add(s); const b = new T.Mesh(new T.CylinderGeometry(.15, .11, .30, 24, 1, true), m); b.position.y = .95; g.add(b); for (const k of [-1, 1]) { const a = new T.Mesh(new T.SphereGeometry(.085, 14, 10), m); a.position.set(k * .18, 1.04, 0); g.add(a); } return g; }
+function nelLoad() {
+  if (nel.loading) return; nel.loading = true; const base = 'games/castle/';
+  const hang = (o, i, d) => { const w = new T.Group(), b = new T.Box3().setFromObject(o), s = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()); if (!(s.y > 0) || !isFinite(s.y)) return hang(nelStandIn([0x5fb3b3, 0x5a4fb0, 0xf28a6a][i]), i, {}); const k = Math.min((d.height || 1.3) / s.y, .86 / Math.max(s.x, .01)); const inn = new T.Group(); inn.add(o); o.position.set(o.position.x - c.x, o.position.y - b.max.y, o.position.z - c.z); inn.scale.setScalar(k); inn.rotation.y = (d.turn || 0) * PI / 180; w.add(inn); w.position.set(CL.x + (i - 1) * .74, 1.94, -6.72); w.rotation.y = [.35, 0, -.35][i];
+    w.traverse(m => { if (!m.isMesh) return; m.raycast = noRay; const q = Array.isArray(m.material) ? m.material : [m.material]; const n = q.map(a => { if (a.isMeshLambertMaterial) return a; if (a.map) { a.map.encoding = T.LinearEncoding; a.map.needsUpdate = true; } return new T.MeshLambertMaterial({ map: a.map || null, color: a.map ? 0xffffff : a.color ? a.color.clone().convertLinearToSRGB() : 0xffffff, side: T.DoubleSide, vertexColors: !!a.vertexColors, transparent: a.transparent, alphaTest: a.alphaTest || 0 }); }); m.material = Array.isArray(m.material) ? n : n[0]; }); world.add(w); nel.dresses[i] = w; };
+  const go = async () => { let cfg = {}; try { cfg = await fetch(base + 'castle.json').then(r => r.json()); } catch (e) { cfg = {}; } const ds = cfg.dresses || [{ file: 'dress1.glb' }, { file: 'dress2.glb' }, { file: 'dress3.glb' }]; const ld = T.GLTFLoader ? new T.GLTFLoader() : null; for (let i = 0; i < 3; i++) { const d = ds[i] || {}, put = g => { try { hang(g && g.scene ? g.scene : nelStandIn([0x5fb3b3, 0x5a4fb0, 0xf28a6a][i]), i, g ? d : {}); } catch (e) { hang(nelStandIn([0x5fb3b3, 0x5a4fb0, 0xf28a6a][i]), i, {}); } }; if (!ld || !d.file) { put(null); continue; } await new Promise(r => ld.load(base + d.file, g => { put(g); r(); }, undefined, () => { put(null); r(); })); } };
+  if (T.GLTFLoader) { go(); return; } const s = document.createElement('script'); s.src = 'games/kit/GLTFLoader.js'; s.onload = s.onerror = go; document.head.appendChild(s);
+}
+function updateNel(dt) {
+  if (!nelDoor) return; const live = mode !== 'title', near = Math.hypot(P.x + 11.7, P.z + 2.27) < 1.7 && P.x < -8.4, want = live && ((near && door.open) || inNel(P.x, P.z)) ? 1 : 0; nel.t += dt; nel.cool = Math.max(0, nel.cool - dt);
+  const o = nel.open; nel.open += (want - nel.open) * Math.min(1, dt * 5); if (o < .05 && nel.open >= .05 && want) tone(170, .3, 'sawtooth', .04, 0, 240); nelDoor.rotation.y = nel.open * 1.5;
+  if (!inNel(P.x, P.z) || !live) return;
+  if (false) { nel.told = true; showBanner("Aunt Nel's room", 'Peek in her closet!'); const r = round; setTimeout(() => { if (r === round && mode === 'play') speech('What is that glow in the closet? It looks like a door to long, long ago!', true, 'auntnorm'); }, 1500); }
+  nel.dresses.forEach((d, i) => { if (!d) return; const q = Math.hypot(d.position.x - P.x, d.position.z - P.z), push = Math.max(0, 1 - q / .9); d.rotation.z = Math.sin(nel.t * 1.3 + i) * .018 + Math.sin(nel.t * 7 + i * 2) * .10 * push; d.rotation.x = -push * .18; });
+  if (false) emit(texStar, CL.x + rand(-.5, .5), rand(.1, 2), CL.z0 + .25, 1, { s0: .03, s1: .10, v: .15, up: .3, g: 0 });
+  if (P.z < CL.z0 + .78 && Math.abs(P.x - CL.x) < .8 && nel.cool <= 0 && !oddOn && mode === 'play' && !nel.on) openCastle();
+}
 // the front door, by the coat closet. Only A B can go out: it swings open for him, and a short hall leads to the courtyard
 const fdoor = (() => { const g = grp(world, -1.805, 0, -7.05, -PI / 2), dm = L(0xfdfdfb), kn = L(0xc9a23f);
   for (const sx of [-1, 1]) box(g, .06, 2.1, .06, matTrim, sx * .45, 1.05, .005); box(g, .96, .08, .06, matTrim, 0, 2.08, .005);
@@ -1670,7 +1855,7 @@ addSpot({ id: 'cubby', room: 'living', where: 'inside the cat tree', targets: [t
   hide: { p: [-7.67, .415, -6.28], ry: 0, pose: 'loaf', scale: .8 }, out: { p: [-6.75, 0, -6.2] }, bubble: [-7.6, 1.75, -6.05], nudge: () => wiggle(tree, 'z', .02) });
 addSpot({ id: 'piano', room: 'living', where: 'behind the piano', targets: [piano, pbox],
   hide: { p: [-3.18, 0, -5.72], ry: -PI / 2, pose: 'sit', scale: .8 }, out: { p: [-4.25, 0, -5.7] }, bubble: [-3.47, 1.3, -5.45], nudge: () => wiggle(piano, 'x', .012) });
-oddBall.userData.tap = d => { if (d > 4.6) { walkTo(-4.35, -3.75, .4); return; } const y = oddBall.position.y, r = oddBall.rotation.y; anim(.6, t => { oddBall.position.y = y + Math.sin(t * PI) * .07; oddBall.rotation.y = r + Math.sin(t * PI * 4) * .35 * (1 - t); }, () => { oddBall.position.y = y; oddBall.rotation.y = r; }); tone(700, .12, 'triangle', .16, 0, 1100); tone(900, .16, 'triangle', .14, .12, 1400); speechLines([70], .1); };
+oddBall.userData.tap = d => { if (d > 4.6) { walkTo(-4.35, -3.75, .4); return; } enterOdd(); };
 addSpot({ id: 'box', room: 'dining', where: 'in the big box', targets: [cbox], cover: true,
   hide: { p: [-1.4, .03, 1.78], ry: -PI / 2, pose: 'loaf', scale: .9 }, out: { p: [-1.4, .16, 1.78] }, bubble: [-1.4, 1.05, 1.78],
   open() { anim(.45, t => { const e = ease(t); flapL.rotation.z = e * 2.25; flapR.rotation.z = -e * 2.25; }); },
@@ -1706,12 +1891,12 @@ const HOME = {
 };
 
 // the saloon doors: anyone can rattle them, but only Boots can hook a paw under and pull them open
-const door = { open: false, k: 0, pullT: 0, wob: 0 };
+const door = { open: false, k: 0, pullT: 0, wob: 0, known: false }; try { door.known = localStorage.getItem('ftc-doors') === '1'; } catch (e) { door.known = false; }
 saloon.userData.tap = d => {
   if (door.open) return;
   if (d > 3) { walkTo(-7.3, -1.475, .3); return; }
   door.wob = 1; tone(140, .25, 'sawtooth', .04, 0, 90); tone(120, .2, 'sawtooth', .03, .45, 80);
-  if (catMode && catMode.c.spec.id === 'boots') pawPull(); else speechLines([catMode ? 62 : 61]);
+  if (catMode && catMode.c.spec.id === 'boots') pawPull(); else if (!catMode && door.known) { openDoors(true); } else speechLines([catMode ? 62 : 61]);
 };
 
 /* ================= Particles, bubble ================= */
@@ -1751,12 +1936,13 @@ function synthPurr() {
 }
 /* Real cat recordings: every cat has its own meows. If they can't load, the synth versions above stand in. */
 const SND = {'boots': ['oreo1', 'oreo2', 'oreo3'], 'oreo': ['boots1', 'boots2', 'boots3'], 'mama': ['mama1', 'mama2'], 'aioli': ['aioli1', 'aioli2', 'aioli3'], 'brunie': ['brunie1', 'brunie2', 'brunie3'], 'call': ['call1', 'call2', 'call3'], 'trill': ['extra1', 'extra2'], 'purr': ['purr'], 'bark': ['bark'], 'norm': ['norm1', 'norm2', 'norm3', 'norm4', 'norm5', 'norm6'], 'auntb': ['auntb1', 'auntb2', 'auntb3', 'auntb4', 'auntb5', 'auntb6', 'auntb7', 'auntb8'], 'anya': ['anya1'], 'peepaw': ['peepaw1']};
+window.packGet = window.packGet || (() => { const P = {}; return (dir, n) => (P[dir] = P[dir] || fetch(dir + 'all.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => null)).then(p => p && p[n] ? Uint8Array.from(atob(p[n]), c => c.charCodeAt(0)).buffer : p ? null : fetch(dir + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : null)); })();
 const sndRaw = {}, sndBuf = {}, lastClip = {};
 function decodeSnd(n) {
   if (!AC || !sndRaw[n] || sndBuf[n]) return; const raw = sndRaw[n]; delete sndRaw[n];
   try { const pr = AC.decodeAudioData(raw, b => { sndBuf[n] = b; }, () => {}); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
 }
-Object.keys(SND).forEach(k => SND[k].forEach(n => { try { fetch('snd/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) { sndRaw[n] = b; decodeSnd(n); } }).catch(() => {}); } catch (e) {} }));
+Object.keys(SND).forEach(k => SND[k].forEach(n => { try { packGet('snd/', n).then(b => { if (b) { sndRaw[n] = b; decodeSnd(n); } }).catch(() => {}); } catch (e) {} }));
 function playBuf(n, vol = 1, rate = 1, offset = 0, dur = 0) {
   const b = sndBuf[n]; if (!AC || muted || !b) return false;
   try {
@@ -1769,7 +1955,7 @@ function playBuf(n, vol = 1, rate = 1, offset = 0, dur = 0) {
 function meow(who, vol = .45) {          // who: a cat's spec, or the name of a shared set ('call', 'trill')
   const key = typeof who === 'string' ? who : who.id, list = SND[key] || [];
   if (key === 'pup') { if (!playBuf('bark', vol * 1.3, 1.75 + rand(-.08, .08))) tone(700, .12, 'square', .1, 0, 480); return; }      // the puppy has a bark, not a meow
-  let n = pick(list); if (list.length > 1 && n === lastClip[key]) n = list[(list.indexOf(n) + 1) % list.length]; lastClip[key] = n;
+  let n = pick(list); if (list.length > 1 && n === lastClip[key]) n = list[(list.indexOf(n) + 1) % list.length]; lastClip[key] = n; if (n) meowFace(key, n);
   if (!n || !playBuf(n, vol * 2.2, 1 + rand(-.03, .03))) synthMeow(typeof who === 'string' ? 1 : who.pitch, vol);
 }
 function bark(vol = .8) { return playBuf('bark', vol, 1 + rand(-.05, .05)); }
@@ -1839,11 +2025,13 @@ function decodeVO(n) {
   try { const pr = AC.decodeAudioData(raw, b => { voBuf[n] = b; }, () => {}); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
 }
 const VO_COUNT = 87;                                               // lines 1..87 are recorded (65-67 in the man's own voice)
-Object.keys(LINES).forEach(n => { if (+n > VO_COUNT) { voMiss[n] = true; return; } try { fetch('vo/' + String(n).padStart(2, '0') + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) { voRaw[n] = b; hasVO = true; showVoice(); decodeVO(n); } else voMiss[n] = true; }).catch(() => { voMiss[n] = true; }); } catch (e) { voMiss[n] = true; } });
+Object.keys(LINES).forEach(n => { if (+n > VO_COUNT) { voMiss[n] = true; return; } try { packGet('vo/', String(n).padStart(2, '0')).then(b => { if (b) { voRaw[n] = b; hasVO = true; showVoice(); decodeVO(n); } else voMiss[n] = true; }).catch(() => { voMiss[n] = true; }); } catch (e) { voMiss[n] = true; } });
+let voEnd = 0;
+function voBusy() { return !!(AC && voNodes.length && AC.currentTime < voEnd); }
 function stopVO() { voNodes.forEach(x => { try { x.stop(); } catch (e) {} }); voNodes = []; }
 function playVO(ns, delay = 0) {
   if (!AC || muted || !ns.every(n => voBuf[n])) return false;
-  try { stopVO(); let t = AC.currentTime + .03 + delay; ns.forEach(n => { const src = AC.createBufferSource(); src.buffer = voBuf[n]; src.connect(voGain); src.start(t); t += voBuf[n].duration + .18; voNodes.push(src); }); return true; } catch (e) { return false; }
+  try { stopVO(); let t = AC.currentTime + .03 + delay; ns.forEach(n => { const src = AC.createBufferSource(); src.buffer = voBuf[n]; src.connect(voGain); src.start(t); t += voBuf[n].duration + .18; voNodes.push(src); }); voEnd = t; return true; } catch (e) { return false; }
 }
 let sayToken = 0;
 function sayLines(ns, delay = 0, tries = 0, token = ++sayToken) {
@@ -2043,7 +2231,7 @@ function foundCat(c, friend) {                         // friend: someone playin
   setPose(c, 'sit');
   const r0 = c.root.rotation.y; let r1 = Math.atan2(P.x - to.x, P.z - to.z); r1 = r0 + wrapPi(r1 - r0);
   const tok = c.tok = (c.tok || 0) + 1;
-  anim(.6, t => { if (c.tok !== tok) return; const e = ease(t); c.root.position.lerpVectors(from, to, e); c.root.position.y += Math.sin(t * PI) * .4; c.root.scale.setScalar(lerp(s0, s1, e)); c.root.rotation.y = lerp(r0, r1, e); }, () => { if (c.tok === tok) { hop(c); heartsAt(c, 9); } });
+  anim(.6, t => { if (c.tok !== tok) return; const e = ease(t); c.root.position.lerpVectors(from, to, e); c.root.position.y += Math.sin(t * PI) * .4; c.root.scale.setScalar(lerp(s0, s1, e)); c.root.rotation.y = lerp(r0, r1, e); }, () => { if (c.tok === tok) { hop(c); smileAt(c); heartsAt(c, 9); } });
   emit(texStar, to.x, to.y + .7, to.z, 12, { s0: .1, s1: .22, v: .9, up: 1.6, g: -2.2 });
   if (!friend && c.sneaky && !c.ran && freeSpots(s).length) { c.ran = true; c.state = 'running'; meow(c.spec); $('#tip').classList.add('off'); setTimeout(() => { if (r === round && g === hideGen) runAway(c); }, 1250); return; }
   meow(c.spec); chime();
@@ -2193,6 +2381,22 @@ function hint(auto) {
   $('#tip').classList.add('off');
 }
 
+/* ---- Angus at home is the same Angus as in his Awesome Adventure: the Meshy model with fur, tall and skinny, no harness ---- */
+/* the hand-made dog stays as an invisible stand-in, so tapping him, his paw prints and his digging all work as before */
+angus.real = null;
+if (!REAL && !PIXAR && window.makeAngus) (async () => {
+  try {
+    const small = EASY || matchMedia('(pointer:coarse)').matches || (navigator.deviceMemory || 8) < 6;
+    const [D, ac, an] = await Promise.all([fetch('games/angus/angus3d.json').then(r => r.json()), ...(small ? ['an_c.webp', 'an_n.webp'] : ['an_c4.webp', 'an_n4.webp']).map(u => new Promise((y, n) => new T.TextureLoader().load('games/angus/' + u, y, undefined, n)))]);
+    const dog = window.makeAngus(T, D, { c: ac, n: an }, { shells: EASY ? 8 : 22, rim: [1, .82, .6], rimK: .8, fill: [1, .95, .88], fillK: 1.3 });
+    dog.root.updateMatrixWorld(true);
+    const bb = new T.Box3().setFromObject(dog.root), h = bb.max.y - bb.min.y;
+    dog.root.scale.setScalar(h > 0 ? .86 / h : 1);   // he is a tall dog: a bit bigger than the old home Angus
+    angus.root.add(dog.root);
+    angus.old = []; angus.root.traverse(o => { if (o.isMesh && !dog.root.getObjectById(o.id) && !(o.material && o.material.visible === false) && o.visible) { o.visible = false; angus.old.push(o); } });
+    angus.real = dog;
+  } catch (e) { console.warn('the adventure Angus did not load; the home Angus stays', e); }
+})();
 /* ================= Golden Paws: jumping, little challenges, and being a cat ================= */
 const PAWS = [
   { id: 'stomp', name: 'Stomp the Sparkly Spot', tip: 'Jump on the sparkly spot' },
@@ -2280,7 +2484,9 @@ function showPaws() {
   $('#winpaws').innerHTML = PAWS.map(k => ic(pawGot[k.id])).join('') + `<span>Golden Paws ${n}/${PAWS.length}</span>`;
   const tot = progress.paws || 0, pt = $('#pawtotal'); pt.hidden = !tot; pt.querySelector('b').textContent = tot;
 }
-function showBanner(big, small) { const bn = $('#banner'); bn.querySelector('b').textContent = big; bn.querySelector('b').style.fontSize = big.length > 11 ? `min(${Math.round(150 / big.length)}vw, 116px)` : ''; bn.querySelector('span').textContent = small; bn.classList.remove('show'); void bn.offsetWidth; bn.classList.add('show'); }
+function showBanner(big, small) { const bn = $('#banner'); bn.querySelector('b').textContent = big; bn.querySelector('b').style.fontSize = big.length > 11 ? `min(${Math.round(150 / big.length)}vw, 116px)` : ''; bn.querySelector('span').textContent = small; bn.classList.remove('show'); void bn.offsetWidth; bn.classList.add('show'); bannerSay(big, small); }
+// banners are read aloud too, unless a recorded line is already playing
+function bannerSay(big, small) { setTimeout(() => { if (muted || voBusy()) return; try { if (speechSynthesis.speaking) return; } catch (e) { return; } const end = x => /[.!?…]$/.test(x) ? x : x + '!'; say([big, small].filter(Boolean).map(x => end(String(x).trim())).join(' ')); }, 450); }
 function getPaw(id, from) {
   if (pawGot[id] || mode === 'title') return; pawGot[id] = true; const k = PAW(id), g = k.g, r = round;
   if (from) g.position.copy(from); g.visible = true; g.scale.setScalar(1); const a = g.position.clone();
@@ -2403,12 +2609,13 @@ function pawPull() {
   tone(190 + door.k * 170, .1, 'square', .06, 0, 120); tone(85, .12, 'sine', .16, .06); emit(texPuff, -8.02, .08, -1.475 + rand(-.3, .3), 3, { s0: .08, s1: .2, v: .4, up: .3, g: 0, life: .4, grow: .4 }); emit(texStar, -8.0, .15, -1.475, 2, { s0: .05, s1: .1, v: .7, up: .9, g: -2 });
   if (door.k >= 1) openDoors();
 }
-function openDoors() {
+function openDoors(her) {
+  door.known = true; try { localStorage.setItem('ftc-doors', '1'); } catch (e) { door.known = true; }
   door.open = true; door.pullT = 0; const a = saloonLeaf.map(l => l.rotation.y), r = round;
   anim(.7, t => { const e = 1 - Math.pow(1 - t, 3) + Math.sin(t * PI * 3) * .06 * (1 - t); saloonLeaf.forEach((l, i) => { l.rotation.y = lerp(a[i], l.userData.s * 1.72, e); }); });
   tone(70, .35, 'sine', .3, 0, 45); [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'triangle', .2, .15 + i * .09));
   emit(texStar, -7.9, 1.2, -1.475, 14, { s0: .1, s1: .22, v: 1, up: 1.4, g: -2 }); meow(catMode ? catMode.c.spec : 'trill', .4);
-  showBanner('Boots did it!', 'The doors are open!'); $('#say').classList.remove('on'); setTimeout(() => { if (r === round) speechLines([64]); }, 2400);
+  if (her) showBanner('You did it!', 'Just like Boots showed you'); else { showBanner('Boots did it!', 'The doors are open!'); $('#say').classList.remove('on'); setTimeout(() => { if (r === round) speechLines([64]); }, 2400); }
 }
 function updateDoor(dt) {
   const live = mode !== 'title', boots = isBoots(), near = byDoors();
@@ -2616,9 +2823,9 @@ function playToy() { if (!isAB() || ab.limp > 0 || P.y > 0) return; audioInit();
 function feed(c) {
   if (!isAB() || !c || ab.fed.has(c) || chew || ab.feedT > 0 || ab.limp > 0) return; audioInit();
   const q = c.root.position, dx = P.x - q.x, dz = P.z - q.z, d = Math.hypot(dx, dz) || 1;
-  bowl.position.set(q.x + dx / d * .24, q.y, q.z + dz / d * .24); bowl.visible = true; c.root.rotation.y = Math.atan2(dx, dz);
+  const off = c.sc ? .44 * c.spec.scale : .24; bowl.position.set(q.x + dx / d * off, q.y, q.z + dz / d * off); bowl.visible = true; c.root.rotation.y = Math.atan2(dx, dz);
   ab.fed.add(c); ab.feedT = 2.8; ab.eater = c; ab.wave = .9; for (let i = 0; i < 7; i++) tone(rand(650, 1000), .05, 'square', .045, .35 + i * .3);
-  const r = round; setTimeout(() => { if (r === round) { purr(); heartsAt(c, 6); } }, 1900);
+  const r = round; setTimeout(() => { if (r === round) { purr(); smileAt(c); heartsAt(c, 6); } }, 3000);
   if (cats.every(k => ab.fed.has(k)) && ab.fed.has(brunie)) { setTimeout(() => { if (r === round) { chime(); showBanner('All fed!', 'Good job, A B!'); } }, 2300); speechLines([76], 2.4); }
   else if (!ab.feedTold) { ab.feedTold = true; speechLines([75], .3); } else speech('Yum yum!', false, c.spec.id);
 }
@@ -3189,6 +3396,33 @@ function pupLeft() {                                   // she stops being the pu
   const q = pup; q.state = 'buddy'; q.pal = true; q.sent = false; q.t = 0; q.stuck = 0; q.x = P.x; q.z = P.z; q.y = outAt(q.x, q.z) ? groundAt(q.x, q.z) : 0; q.ry = P.yaw + PI;
   q.root.visible = true; q.root.position.set(q.x, q.y, q.z); q.root.rotation.set(0, q.ry, 0); q.inner.rotation.x = 0; q.inner.position.y = 0;
 }
+/* ================= Odd Ball's secret: tapping him on the piano opens his world (odd/world.js), where everything is giant =================
+   The home stops while she is away and carries on from the same spot when she comes back. */
+window.makeBoots2 = makeBoots2; let oddOn = false, oddGlint = 0;
+function enterOdd() {
+  if (oddOn || mode !== 'play' || cardCat || song.on || race.on || lock.on || makeup.on) return; audioInit(); stopVO(); oddOn = 'going'; walk = null; P.vf = P.vt = 0; joy.x = joy.y = 0; for (const k in keys) keys[k] = false;
+  const y = oddBall.position.y, r = oddBall.rotation.y, g = new T.Vector3(); oddBall.getWorldPosition(g); [0, 4, 7, 11, 14, 19].forEach((n, i) => tone(392 * 2 ** (n / 12), .5, 'triangle', .16, i * .09)); emit(texStar, g.x, g.y + .3, g.z, 26, { s0: .06, s1: .2, v: 1.1, up: 1.2, g: -1.2 });
+  anim(.9, t => { oddBall.position.y = y + Math.sin(t * PI * .5) * .22; oddBall.rotation.y = r + t * t * 16; oddBall.scale.setScalar(1 + t * .35); }, () => { oddBall.position.y = y; oddBall.rotation.y = r; oddBall.scale.setScalar(1); openOdd(); });
+}
+function openOdd() {
+  const id = catMode && catMode.c.sc ? catMode.c.spec.id : 'boots', back = e => { oddOn = false; document.body.classList.remove('oddworld'); resize(); last = performance.now(); if (e && e.failed) showBanner('Hmm!', 'The magic did not work. Try again!'); else { oddDone = e || {}; hop2(); speech(e && e.treats ? `You brought home ${e.treats} treats! Come back any time, says Odd Ball.` : 'Come back any time, says Odd Ball.', false); } };
+  const go = () => { oddOn = true; document.body.classList.add('oddworld'); window.OddWorld.start({ THREE, renderer, who: id, audio: AC, master, meow: w => { const c = cats.find(q => q.spec.id === w); if (c) meow(c.spec, .5); }, onExit: back }); };
+  if (window.OddWorld) return go(); const s = document.createElement('script'); s.src = 'odd/world.js'; s.onload = go; s.onerror = () => back({ failed: true }); document.head.appendChild(s);
+}
+let oddDone = null; function hop2() { const y = oddBall.position.y; anim(.5, t => { oddBall.position.y = y + Math.sin(t * PI) * .07; }, () => { oddBall.position.y = y; }); }
+// a glint now and then, for anyone who looks closely
+function oddHint(dt) { oddGlint -= dt; if (oddGlint > 0 || mode !== 'play') return; oddGlint = rand(2.2, 4.5); const g = new T.Vector3(); oddBall.getWorldPosition(g); if (Math.hypot(g.x - P.x, g.z - P.z) < 4) emit(texStar, g.x, g.y + rand(.1, .3), g.z, 2, { s0: .02, s1: .09, v: .2, up: .25, g: 0 }); }
+/* ================= Through the closet: the door to the past opens the Date Street house (games/datestreet), shown over the home while the home waits. The castle is now found from there ================= */
+let castleRoom = null;
+function openCastle() { return;
+  if (oddOn || nel.on) return; nel.on = true; audioInit(); stopVO(); oddOn = 'going'; walk = null; P.vf = P.vt = 0; joy.x = joy.y = 0; for (const k in keys) keys[k] = false;
+  [0, 4, 7, 11, 14, 19, 23].forEach((n, i) => tone(330 * 2 ** (n / 12), .7, 'triangle', .15, i * .08)); const f = document.createElement('div'); f.style.cssText = 'position:fixed;inset:0;z-index:70;background:radial-gradient(circle,#fff 0,#ffe9a8 40%,#e9a92c 100%);opacity:0;transition:opacity .7s;pointer-events:none'; document.body.appendChild(f); requestAnimationFrame(() => { f.style.opacity = 1; });
+  const w = document.createElement('div'); w.id = 'castleroom'; w.style.cssText = 'position:fixed;inset:0;z-index:65;background:#20303a;visibility:visible'; const fr = document.createElement('iframe'); fr.title = 'Date Street'; fr.allow = 'autoplay; fullscreen; gamepad'; fr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0'; w.appendChild(fr);
+  const b = document.createElement('button'); b.setAttribute('aria-label', 'Back to the closet'); b.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#2c211b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'; b.style.cssText = 'position:absolute;left:0;top:40%;width:52px;height:56px;border-radius:0 28px 28px 0;background:#fff6e4;box-shadow:0 3px 10px rgba(0,0,0,.4);display:grid;place-items:center'; w.appendChild(b);
+  const out = () => { if (!castleRoom) return; window.removeEventListener('message', msg); castleRoom = null; f.style.opacity = 1; document.body.appendChild(f); setTimeout(() => { fr.src = 'about:blank'; w.remove(); document.body.classList.remove('oddworld'); oddOn = false; nel.on = false; nel.cool = 2.5; P.x = CL.x; P.z = NR.z0 + .9; P.yaw = PI; P.pitch = -.04; resize(); last = performance.now(); window.focus(); showBanner("Aunt Nel's closet", 'The door to the past is always open'); f.style.opacity = 0; setTimeout(() => f.remove(), 750); }, 500); };
+  const msg = e => { if (castleRoom && e.source === fr.contentWindow && e.data && e.data.castle === 'out') out(); }; window.addEventListener('message', msg); b.onclick = out;
+  setTimeout(() => { castleRoom = { out }; oddOn = true; document.body.classList.add('oddworld'); document.body.appendChild(w); fr.onload = () => { f.style.opacity = 0; try { fr.focus(); fr.contentWindow.focus(); } catch (e) { fr.focus(); } setTimeout(() => f.remove(), 800); }; setTimeout(() => { f.style.opacity = 0; }, 9000); fr.src = 'games/datestreet/index.html'; }, 720);
+}
 /* ================= make-up: walk up to a person (or A B) and a yellow button opens their picture, big, with a make-up kit and hats. On people it stays on their face in the game ================= */
 const MK_COLORS = ['#d81e4a', '#ff4f8b', '#ff8fb8', '#b03a7a', '#ff7a59', '#ffa23a', '#f7c948', '#38c98e', '#2bb8c4', '#3fa9f5', '#9b5de5', '#6b3fa0', '#2c211b', '#ffffff'];
 const MK_TOOLS = [
@@ -3309,13 +3543,13 @@ function updateAunts(dt) {
     } else if (b.state === 'go') {
       const c = b.target, q = c.root.position;
       if (!ok(c)) { auntHome(); b.path = pathTo(b.x, b.z, b.home.x, b.home.z); b.pi = 1; b.state = 'back'; }
-      else if (follow(1.35) || Math.hypot(q.x - b.x, q.z - b.z) < .85) { b.state = 'feed'; b.t = 0; b.reach = 1; const dx = b.x - q.x, dz = b.z - q.z, d = Math.hypot(dx, dz) || 1; bowlB.position.set(q.x + dx / d * .24, q.y, q.z + dz / d * .24); bowlB.visible = true;
+      else if (follow(1.35) || Math.hypot(q.x - b.x, q.z - b.z) < .85) { b.state = 'feed'; b.t = 0; b.reach = 1; const dx = b.x - q.x, dz = b.z - q.z, d = Math.hypot(dx, dz) || 1; const off = c.sc ? .44 * c.spec.scale : .24; if (c.sc) c.root.rotation.y = Math.atan2(dx, dz); bowlB.position.set(q.x + dx / d * off, q.y, q.z + dz / d * off); bowlB.visible = true;
         if (hearNPC(b)) { bSay('auntb' + ({ brunie: 4, boots: 5, oreo: 6, mama: 7, aioli: 8 }[c.spec.id] || 4), 'Here you go, ' + c.name + '!'); for (let i = 0; i < 6; i++) tone(rand(650, 1000), .05, 'square', .04, .5 + i * .32); } }
     } else if (b.state === 'feed') {
       const c = b.target, q = c.root.position; b.t += dt; b.ry += wrapPi(Math.atan2(q.x - b.x, q.z - b.z) - b.ry) * Math.min(1, dt * 6);
       if (!ok(c)) b.t = 9; else c.sit.rotation.x = c.loaf.rotation.x = b.t > .5 ? Math.abs(Math.sin(b.t * 9)) * .13 : 0;
       if (b.t > .9) b.reach = 0;
-      if (b.t > 3.2) { if (ok(c)) { heartsAt(c, 5); if (hearNPC(b)) purr(); b.last.set(c, clock); } auntHome(); b.path = pathTo(b.x, b.z, b.home.x, b.home.z); b.pi = 1; b.state = 'back'; }
+      if (b.t > 3.2) { if (ok(c)) { smileAt(c); heartsAt(c, 5); if (hearNPC(b)) purr(); b.last.set(c, clock); } auntHome(); b.path = pathTo(b.x, b.z, b.home.x, b.home.z); b.pi = 1; b.state = 'back'; }
     } else if (follow(1.35)) { b.state = 'idle'; b.t = 0; b.wait = rand(14, 20); }
   }
   personPose(b, dt, b.hi > 0 ? -2.4 + Math.sin(clock * 14) * .15 : undefined);
@@ -3323,12 +3557,14 @@ function updateAunts(dt) {
 
 /* ================= Moving around ================= */
 const R = .28;
-function blocked(x, z) { for (const c of colliders) { if (c[4] === 8) { if (gkLeader()) continue; } else if (c[4] === 7) { if (FROG.open > .6) continue; } else if (c[4] === 6) { if (catMode && catMode.c === ab && !ab.riding) continue; } else if (c[4] === 5) { if (catMode && catMode.c.sneak && manDoor.rotation.y > 1) continue; } else if (c[4] === 3) { if (door.open || (catMode && catMode.c.sneak)) continue; } else if (c[4] === 4) { if (catMode && ((catMode.c === ab && !ab.riding) || catMode.c.sneak)) continue; } else if (c[4] && c[4] !== (catMode && !ab.riding ? 2 : 1)) continue; if (x > c[0] - R && x < c[1] + R && z > c[2] - R && z < c[3] + R) return true; } return false; }   // c[4]: 1 stops people only, 2 stops cats only
+function blocked(x, z) { for (const c of colliders) { if (c[4] === 9) { if (nel.open > .6) continue; } else if (c[4] === 8) { if (gkLeader()) continue; } else if (c[4] === 7) { if (FROG.open > .6) continue; } else if (c[4] === 6) { if (catMode && catMode.c === ab && !ab.riding) continue; } else if (c[4] === 5) { if (catMode && catMode.c.sneak && manDoor.rotation.y > 1) continue; } else if (c[4] === 3) { if (door.open || (catMode && catMode.c.sneak)) continue; } else if (c[4] === 4) { if (catMode && ((catMode.c === ab && !ab.riding) || catMode.c.sneak)) continue; } else if (c[4] && c[4] !== (catMode && !ab.riding ? 2 : 1)) continue; if (x > c[0] - R && x < c[1] + R && z > c[2] - R && z < c[3] + R) return true; } return false; }   // c[4]: 1 stops people only, 2 stops cats only
 function tryMove(dx, dz) { let m = 0; if (dx && !blocked(P.x + dx, P.z)) { P.x += dx; m += Math.abs(dx); } if (dz && !blocked(P.x, P.z + dz)) { P.z += dz; m += Math.abs(dz); } return m; }
 // A helping hand through the narrow doorways. Whoever may go through, and is pushing toward the door from close by, is drawn gently onto its middle line
 const DOORS = [
   { x: -12.47, z: 6.8, ax: 'x', ok: () => gkLeader() },                                    // the kitten door
   { x: -9.25, z: -.83, ax: 'z', ok: () => isKit() && manDoor.rotation.y > 1 },              // Mark's door
+  { x: -11.7, z: -2.27, ax: 'z', ok: () => nel.open > .6 },                                 // Aunt Nel's door
+  { x: -8.15, z: -1.475, ax: 'x', ok: () => door.open },                                    // the hall doors
   { x: -11.5, z: -.83, ax: 'z', ok: () => isAB() && !ab.riding },                           // Marella's door
   { x: -1.73, z: -6.985, ax: 'x', ok: () => (isAB() && !ab.riding) || isKit() },            // the front door (the way through is a little to one side, because Boots's sleigh bed stands beside it)
   { x: -6.07, z: 6.45, ax: 'x', ok: () => FROG.open > .6 },                                 // the frog-garden gate
@@ -3579,6 +3815,62 @@ $('#togpad').addEventListener('click', e => {
   $('#togcode').textContent = (net.typed + '____').slice(0, 4).split('').join(' '); $('#togmsg').textContent = '';
   if (net.typed.length === 4) b.blur();
 });
+/* ================= Game controller (Switch, Xbox or any pad the browser knows) ================= */
+// Left stick walks, right stick looks. On a card or menu the stick or the d-pad moves between buttons and A presses.
+// In play: A (right button) taps whatever is in the middle of the screen, B (bottom button) jumps,
+// Y meows and X presses the action button that is showing. In the race and the lock game the pad plays the keys.
+const pad = { on: false, was: [], moved: false, nav: 0, focus: null, keys: {} };
+const padDot = document.createElement('div'); padDot.id = 'paddot'; document.body.appendChild(padDot);
+const padCss = document.createElement('style'); padCss.textContent = '#paddot{position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.45);pointer-events:none;z-index:30;display:none}body.pad #paddot{display:block}body.pad .over.on #paddot{display:none}.padfocus{outline:5px solid #ffd23f!important;outline-offset:3px;border-radius:12px}'; document.head.appendChild(padCss);
+function padButtons() {
+  const layers = [...document.querySelectorAll('.over.on, #makeup.on, #racemenu.on, #raceend.on')];
+  for (let i = layers.length - 1; i >= 0; i--) {
+    const bs = [...layers[i].querySelectorAll('button, [role=button]')].filter(b => { const r = b.getBoundingClientRect(); return r.width > 4 && r.height > 4 && !b.disabled && getComputedStyle(b).visibility !== 'hidden'; });
+    if (bs.length) return { layer: layers[i], bs };
+    return { layer: layers[i], bs: [] };
+  }
+  return null;
+}
+function padFocus(b) { if (pad.focus) pad.focus.classList.remove('padfocus'); pad.focus = b; if (b) { b.classList.add('padfocus'); b.scrollIntoView && b.scrollIntoView({ block: 'nearest' }); } }
+function padMove(set, dx, dy) {
+  const bs = set.bs; if (!bs.length) return; if (!pad.focus || !bs.includes(pad.focus)) { padFocus(bs[0]); return; }
+  const a = pad.focus.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best = null, bd = 1e9;
+  for (const b of bs) { if (b === pad.focus) continue; const r = b.getBoundingClientRect(), x = r.left + r.width / 2 - ax, y = r.top + r.height / 2 - ay, along = x * dx + y * dy; if (along <= 4) continue; const side = Math.abs(x * dy - y * dx), score = along + side * 2.2; if (score < bd) { bd = score; best = b; } }
+  if (best) padFocus(best);
+}
+function padKey(key, down) { if (!!pad.keys[key] === down) return; pad.keys[key] = down; window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { key, bubbles: true })); }
+function padPoll(dt) {
+  const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected && g.buttons.length > 3) : null;
+  if (!gp) { if (pad.moved) { joy.x = joy.y = 0; pad.moved = false; } return; }
+  const B = i => !!(gp.buttons[i] && gp.buttons[i].pressed), hit = i => B(i) && !pad.was[i], ax = i => { const v = gp.axes[i] || 0; return Math.abs(v) < .18 ? 0 : v; };
+  let lx = ax(0), ly = ax(1); if (B(14)) lx = -1; if (B(15)) lx = 1; if (B(12)) ly = -1; if (B(13)) ly = 1;
+  const rx = ax(2), ry = ax(3), any = lx || ly || rx || ry || gp.buttons.some(b => b.pressed);
+  if (any && !pad.on) { pad.on = true; document.body.classList.add('pad'); }
+  const set = padButtons();
+  if (race.on || lock.on) {
+    padKey('ArrowLeft', lx < -.4); padKey('ArrowRight', lx > .4); padKey('ArrowUp', ly < -.4); padKey('ArrowDown', ly > .4); padKey(' ', B(0) || B(1));
+    if (pad.moved) { joy.x = joy.y = 0; pad.moved = false; }
+  } else if (set && set.bs.length) {
+    if (pad.moved) { joy.x = joy.y = 0; pad.moved = false; }
+    pad.nav -= dt; const mag = Math.hypot(lx, ly);
+    if (mag > .5 && pad.nav <= 0) { pad.nav = pad.navHeld ? .18 : .32; pad.navHeld = true; padMove(set, Math.abs(lx) > Math.abs(ly) ? Math.sign(lx) : 0, Math.abs(ly) >= Math.abs(lx) ? Math.sign(ly) : 0); }
+    if (mag < .3) { pad.nav = 0; pad.navHeld = false; }
+    if (!pad.focus || !set.bs.includes(pad.focus)) padFocus(set.bs[0]);
+    if ((hit(0) || hit(1)) && pad.focus) pad.focus.click();
+  } else {
+    if (pad.focus) padFocus(null);
+    if (set && (hit(0) || hit(1))) set.layer.click();
+    else if (mode !== 'title') {
+      if (joy.id === null) { if (lx || ly) { joy.x = lx; joy.y = ly; pad.moved = true; } else if (pad.moved) { joy.x = joy.y = 0; pad.moved = false; } }
+      if (rx || ry) { const k = 2.4 * dt; if (catMode) camYaw -= rx * k; else P.yaw -= rx * k; P.pitch = clamp(P.pitch - ry * 1.6 * dt, -1.0, 1.0); walk = null; }
+      if (hit(1)) doTap(innerWidth / 2, innerHeight / 2);
+      if (hit(0)) jump();
+      if (hit(3)) meowBtn();
+      if (hit(2)) { const b = document.querySelector('.pick.on, #hud button.pick'); if (b) b.click(); else pawPull(); }
+    }
+  }
+  pad.was = gp.buttons.map(b => b.pressed);
+}
 // One action button at a time. Each of these buttons still switches itself on where it is useful; of the ones that are on, only the one that matters most is shown
 const CTX_AB = ['lockbtn', 'racebtn', 'garfbtn', 'feedbtn', 'ridebtn'], CTX_AB_RIDING = ['lockbtn', 'racebtn', 'ridebtn', 'garfbtn', 'feedbtn'], CTX_KIT = ['lockbtn2', 'playbtn'], ctxEls = {};
 function ctxPick() {
@@ -3588,7 +3880,7 @@ function ctxPick() {
 }
 /* ================= Frame loop ================= */
 function update(dt) {
-  clock += dt;
+  clock += dt; padPoll(dt);
   for (let i = anims.length - 1; i >= 0; i--) { const a = anims[i]; a.t += dt; const t = Math.min(1, a.t / a.dur); a.fn(t); if (t >= 1) { anims.splice(i, 1); if (a.done) a.done(); } }
 
   if (mode !== 'title') {
@@ -3636,7 +3928,7 @@ function update(dt) {
   } else {
     P.yaw = START.yaw + Math.sin(clock * .25) * .35;
   }
-  updatePaws(dt); updateDoor(dt); updateMan(dt); updateKit(dt); updateRoom(dt); updateAunts(dt); updateYard(dt); updateAnya(dt); updatePeepaw(dt); updateCage(dt); updateFrogs(dt); updateNook(dt);
+  updatePaws(dt); updateDoor(dt); updateNel(dt); updateMan(dt); updateKit(dt); updateRoom(dt); updateAunts(dt); updateYard(dt); updateAnya(dt); updatePeepaw(dt); updateCage(dt); updateFrogs(dt); updateNook(dt);
   if (catMode) { catAvatar(dt); catCamera(dt); updateAB(dt); } else { updateAB(dt); camera.position.set(P.x, P.eye + P.y + Math.sin(P.bob) * .022, P.z); camera.rotation.y = P.yaw; camera.rotation.x = P.pitch; }
 
   for (const t of treats) { if (t.got) continue; t.g.rotation.y += dt * 2.2; t.g.position.y = .34 + Math.sin(clock * 2.5 + t.phase) * .05;
@@ -3655,6 +3947,7 @@ function update(dt) {
     if (c.stand) { const show = c.state === 'home' && c.pose !== 'run' && !c.run && !(catMode && catMode.c === c); c.stand.visible = show; c.sit.visible = !show && c.pose === 'sit'; c.loaf.visible = !show && c.pose === 'loaf'; c.blob.visible = show || !renderer.shadowMap.enabled;
       if (show) { c.stand.position.y = c.hop > 0 ? Math.abs(Math.sin(c.hop * PI * 2)) * c.hop * .22 : 0; c.stand.scale.y = c.standH * (1 + Math.sin(t * 2.3) * .02); } }
   }
+  catFaces(dt); oddHint(dt);
   { // Angus watches you, pants and wags
     const a = angus, fast = a.hop > 0; a.tail.rotation.y = Math.sin(clock * (fast ? 15 : 4.5)) * (fast ? .45 : .22);
     a.jaw.rotation.x = .16 + Math.sin(clock * 8.5) * .035; a.tongue.position.y = Math.sin(clock * 8.5) * .003;
@@ -3665,6 +3958,7 @@ function update(dt) {
     a.blink -= dt; const shut = a.blink < .12; if (a.blink < 0) a.blink = rand(2.5, 5); a.eyes.forEach(e => { e.scale.y = shut ? .12 : 1; });
     a.ears.forEach((e, i) => { e.rotation.x = -.12 + (fast ? Math.sin(clock * 18 + i) * .12 : 0); });
     if (a.hop > 0) a.hop = Math.max(0, a.hop - dt * 1.6); a.head.position.y = a.headY + Math.abs(Math.sin(a.hop * PI * 3)) * a.hop * .05;
+    if (a.real) a.real.pose(dt, { v: 0, sit: true, wag: fast ? 1.6 : .9, pant: 1, turn: (a.look || 0) * .8, nod: -.08, happy: fast ? 1 : .5, y: fast ? Math.abs(Math.sin(a.hop * PI * 3)) * a.hop * .05 : 0 });
   }
   for (const p of prints) { if (!p.g.visible) continue; if (clock > p.t1) { p.g.visible = false; continue; } p.m.opacity = clamp((clock - p.t0) * 5, 0, 1) * clamp((p.t1 - clock) / 2, 0, 1) * .85; }
   if (brunie.state === 'helper' && !(catMode && catMode.c === brunie) && !(chew && chew.c === brunie) && ab.eater !== brunie) { const want = Math.atan2(P.x - brunie.root.position.x, P.z - brunie.root.position.z); brunie.root.rotation.y += wrapPi(want - brunie.root.rotation.y) * Math.min(1, dt * 2); }
@@ -3683,7 +3977,7 @@ let last = performance.now();
 let fcount = 0;
 const verEl = $('#ver'), verTxt = verEl.textContent; let fpsN = 0, fpsT = last;      // frames drawn each second, shown beside the version label
 let dbgHold = false;
-function frame(now) { if (dbgHold) { last = now; requestAnimationFrame(frame); return; } const dt = Math.min(.05, (now - last) / 1000); last = now; fpsN++; if (now - fpsT >= 1000) { verEl.textContent = verTxt + ' \u00b7 ' + Math.round(fpsN * 1000 / (now - fpsT)) + ' fps'; fpsN = 0; fpsT = now; } update(song.on || race.on || lock.on || makeup.on ? 1e-4 : dt); if (race.on) updateRace(dt); if (lock.on) updateLock(dt); if (REAL && (fcount++ % 3) === 0) renderer.shadowMap.needsUpdate = true;
+function frame(now) { if (dbgHold || oddOn === true) { last = now; requestAnimationFrame(frame); return; } const dt = Math.min(.05, (now - last) / 1000); last = now; fpsN++; if (now - fpsT >= 1000) { verEl.textContent = verTxt + ' \u00b7 ' + Math.round(fpsN * 1000 / (now - fpsT)) + ' fps'; fpsN = 0; fpsT = now; } update(song.on || race.on || lock.on || makeup.on ? 1e-4 : dt); if (race.on) updateRace(dt); if (lock.on) updateLock(dt); if (REAL && (fcount++ % 3) === 0) renderer.shadowMap.needsUpdate = true;
   netUpdate(dt); netBeforeDraw();
   if (composer) { composer.render(dt); quality(now); } else { renderer.render(scene, camera); if (PIXAR) pixQuality(now); }
   netAfterDraw();
@@ -3780,7 +4074,7 @@ if (REAL) {
   loadModel('plant').then(m => { plantG.visible = false; put(m, world, -1.02, 0, 3.52, .8, 1.45); }).catch(() => {});
 }
 if (PIXAR) pixShadows(true);
-window.__game = { net, netHost, netJoin, netStop, netPlan, netApplyPlan, netUpdate, netBeforeDraw, netAfterDraw, charById, cloneChar, togView, get hideGen() { return hideGen; }, softRound, hideCats, win, pupChar, pupLeft, abMakeup, doorAssist, DOORS, get camYaw() { return camYaw; }, setCam: v => { camYaw = v; }, get roundLevel() { return level; }, NOOK, NK, gkits, gkStart, resetNook, FROG, tank, frogIn, frogCatch, frogLetGo, resetFrogs, STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
+window.__game = { get mode() { return mode; }, get P() { return P; }, nel, openCastle, openDoors, enterOdd, openOdd, get oddOn() { return oddOn; }, get oddDone() { return oddDone; }, SCULPTED, smileAt, meow, feed, net, netHost, netJoin, netStop, netPlan, netApplyPlan, netUpdate, netBeforeDraw, netAfterDraw, charById, cloneChar, togView, get hideGen() { return hideGen; }, softRound, hideCats, win, pupChar, pupLeft, abMakeup, doorAssist, DOORS, get camYaw() { return camYaw; }, setCam: v => { camYaw = v; }, get roundLevel() { return level; }, NOOK, NK, gkits, gkStart, resetNook, FROG, tank, frogIn, frogCatch, frogLetGo, resetFrogs, STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, angus, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
 requestAnimationFrame(frame);
 })();
 
