@@ -352,7 +352,7 @@ body.oddworld>*:not(#stage):not(#odd):not(#castleroom):not(script){visibility:hi
   <div id="winpaws"></div>
 </div></div>
 
-<div id="ver">Updated Dec 19, 8:45 PM</div>
+<div id="ver">Updated Dec 19, 9:32 PM</div>
 <button id="nanabtn">Make-up!</button>
 <button id="pupbtn">Puppy: box!</button>
 <button id="frogbtn">Let them go</button>
@@ -3618,7 +3618,9 @@ const raceKey = (e, v) => { const k = e.key.toLowerCase(); if (k === ' ' || k ==
 window.addEventListener('keydown', e => { if (race.on) { raceKey(e, true); return; } if (makeup.on) return; if (lock.on) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) lockTap(); } return; } if (e.key.toLowerCase() === 'm' && !e.repeat) meowBtn(); if (e.key === ' ' && !e.repeat) jump(); if (e.key.toLowerCase() === 'e' && !e.repeat) pawPull(); keys[e.key.toLowerCase()] = true; if (e.key.startsWith('Arrow') || e.key === ' ') e.preventDefault(); });
 window.addEventListener('keyup', e => { if (race.on) raceKey(e, false); keys[e.key.toLowerCase()] = false; });
 ['gesturestart', 'gesturechange', 'contextmenu', 'dblclick'].forEach(n => document.addEventListener(n, e => e.preventDefault(), { passive: false }));
-document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+/* the page itself never slides about, but a list that can scroll (Odd Ball's games, Games I played) still scrolls under a finger */
+const canScroll = t => { for (let n = t; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 1) return true; } return false; };
+document.addEventListener('touchmove', e => { if (!canScroll(e.target)) e.preventDefault(); }, { passive: false });
 
 const ray = new T.Raycaster(), ndc = new T.Vector2(); ray.far = 40;
 function doTap(cx, cy) {
