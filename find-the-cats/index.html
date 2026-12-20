@@ -149,6 +149,9 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
 .how svg{width:1.5em;height:1.5em;flex:none}
 #voice{display:flex;align-items:center;gap:6px;background:#fff;padding:3px 12px;border-radius:99px;font-weight:500;box-shadow:0 3px 0 #d9cdb6;border:2px solid var(--gold)}
 #voice[hidden]{display:none}
+#easy{display:flex;align-items:center;gap:6px;background:#fff;padding:3px 12px;border-radius:99px;font-weight:500;box-shadow:0 3px 0 #d9cdb6;border:2px solid var(--gold)}
+#easy[hidden]{display:none}
+#easy b{font-weight:700}
 #voice b{font-weight:700}
 
 #card{background:rgba(44,33,27,.62);gap:4px}
@@ -329,6 +332,7 @@ body.oddworld>*:not(#stage):not(#odd):not(#castleroom):not(script){visibility:hi
     <span><svg viewBox="0 0 24 24" fill="none" stroke="#2c211b" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2" fill="#f6b93b"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Tap to find</span>
     <span><svg viewBox="0 0 24 24" fill="#f6b93b" stroke="#8a560c" stroke-width="1.3"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><circle cx="5.2" cy="10.2" r="2.3"/><circle cx="9.6" cy="6.2" r="2.4"/><circle cx="14.4" cy="6.2" r="2.4"/><circle cx="18.8" cy="10.2" r="2.3"/></svg>Jump for Golden Paws</span>
     <button id="voice" hidden aria-label="Change the talking voice"><svg viewBox="0 0 24 24" fill="none" stroke="#2c211b" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h3l4 3V7l-4 3z" fill="#f6b93b"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/></svg>Voice: <b></b></button>
+    <button id="easy" aria-label="Easy graphics for slower computers">Easy graphics: <b>off</b></button>
   </div>
 </div>
 
@@ -348,7 +352,7 @@ body.oddworld>*:not(#stage):not(#odd):not(#castleroom):not(script){visibility:hi
   <div id="winpaws"></div>
 </div></div>
 
-<div id="ver">Updated Dec 19, 7:34 PM</div>
+<div id="ver">Updated Dec 19, 8:06 PM</div>
 <button id="nanabtn">Make-up!</button>
 <button id="pupbtn">Puppy: box!</button>
 <button id="frogbtn">Let them go</button>
@@ -422,6 +426,7 @@ const ROOM = { living: 'living room', dining: 'dining room', kitchen: 'kitchen' 
 const canvas = $('#c');
 let renderer;
 const EASY = (() => { try { return localStorage.getItem('ftc-easy') === '1'; } catch (e) { return false; } })();
+const speed = { step: EASY ? 1 : 0, t: 0, n: 0, last: 0 };   /* how far the regular game has stepped down for a slow computer */
 try { renderer = new T.WebGLRenderer({ canvas, antialias: !REAL && !EASY, powerPreference: 'high-performance' }); }
 catch (e) { $('#title').classList.remove('on'); $('#err').classList.add('on'); return; }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, REAL ? 1.5 : EASY ? 1 : 2));
@@ -2395,8 +2400,17 @@ if (!REAL && !PIXAR && window.makeAngus) (async () => {
     angus.root.add(dog.root);
     angus.old = []; angus.root.traverse(o => { if (o.isMesh && !dog.root.getObjectById(o.id) && !(o.material && o.material.visible === false) && o.visible) { o.visible = false; angus.old.push(o); } });
     angus.real = dog;
+    dog.root.traverse(o => { const g = o.geometry; if (g && g.attributes && g.attributes.lay && (!angus.fur || g.instanceCount > angus.fur.geometry.instanceCount)) angus.fur = o; });   /* the fur, not the harness, which has layers too */
+    if (speed.step > 0) angusShells(speed.step);
   } catch (e) { console.warn('the adventure Angus did not load; the home Angus stays', e); }
 })();
+/* a slow computer gets fewer fur layers on Angus: his fur costs more to draw than the rest of the home together */
+function angusShells(step) {
+  const f = angus.fur; if (!f) return; const k = step >= 3 ? 0 : step >= 2 ? 4 : 6;
+  if (!k) { f.visible = false; return; }
+  const a = f.geometry.attributes.lay; if (f.geometry.instanceCount <= k) return;
+  for (let i = 0; i < k; i++) a.array[i] = (i + 1) / k; a.needsUpdate = true; f.geometry.instanceCount = k;
+}
 /* ================= Golden Paws: jumping, little challenges, and being a cat ================= */
 const PAWS = [
   { id: 'stomp', name: 'Stomp the Sparkly Spot', tip: 'Jump on the sparkly spot' },
@@ -3979,7 +3993,7 @@ const verEl = $('#ver'), verTxt = verEl.textContent; let fpsN = 0, fpsT = last; 
 let dbgHold = false;
 function frame(now) { if (dbgHold || oddOn === true) { last = now; requestAnimationFrame(frame); return; } const dt = Math.min(.05, (now - last) / 1000); last = now; fpsN++; if (now - fpsT >= 1000) { verEl.textContent = verTxt + ' \u00b7 ' + Math.round(fpsN * 1000 / (now - fpsT)) + ' fps'; fpsN = 0; fpsT = now; } update(song.on || race.on || lock.on || makeup.on ? 1e-4 : dt); if (race.on) updateRace(dt); if (lock.on) updateLock(dt); if (REAL && (fcount++ % 3) === 0) renderer.shadowMap.needsUpdate = true;
   netUpdate(dt); netBeforeDraw();
-  if (composer) { composer.render(dt); quality(now); } else { renderer.render(scene, camera); if (PIXAR) pixQuality(now); }
+  if (composer) { composer.render(dt); quality(now); } else { renderer.render(scene, camera); if (PIXAR) pixQuality(now); else if (!REAL) speedCheck(now); }
   netAfterDraw();
   requestAnimationFrame(frame); }
 // If the device can't keep up, drop the expensive effects first, then resolution.
@@ -4000,6 +4014,18 @@ function quality(now) {
   if (avg > 42) { if (qStep === 0) gtao.enabled = false; else { renderer.setPixelRatio(1); resize(); } qStep++; }
 }
 
+/* The regular game watches its own speed. If a computer draws fewer than about 28 pictures a second, it steps down:
+   first fewer fur layers on Angus and plain resolution, then a little lower resolution, then no fur and lower again.
+   The first step also turns on Easy graphics for next time, so Odd Ball's world and the games start light too. */
+function speedCheck(now) {
+  if ((mode !== 'play' && mode !== 'title') || speed.step >= 3) { speed.last = now; return; }
+  const ms = now - speed.last; speed.last = now; if (ms > 400 || document.hidden) return; speed.t += ms; speed.n++;
+  if (speed.n < 75) return; const avg = speed.t / speed.n; speed.t = speed.n = 0;
+  if (avg < 36) return;
+  speed.step++; angusShells(speed.step);
+  const base = Math.min(window.devicePixelRatio || 1, 1); renderer.setPixelRatio(base * [1, 1, .8, .65][speed.step]); resize();
+  if (speed.step === 1 && !EASY) { try { localStorage.setItem('ftc-easy', '1'); } catch (e) { } showEasy(); }
+}
 /* ================= Screens ================= */
 const img = id => `url(img/${id}.jpg)`;
 $('#cats').innerHTML = CATS.map(c => `<div class="badge" id="b-${c.id}"><i style="background-image:${img(c.id)}"></i><s>★</s><b>${c.name}</b></div>`).join('');
@@ -4024,6 +4050,11 @@ $('#hint').addEventListener('click', () => { audioInit(); hint(); });
 $('#mute').addEventListener('click', () => { muted = !muted; $('#mute').textContent = muted ? '🔇' : '🔊'; if (muted) { stopVO(); try { speechSynthesis.cancel(); } catch (e) {} } else audioInit(); });
 $('#card').addEventListener('click', closeCard);
 $('#voice').addEventListener('click', nextVoice); showVoice();
+/* Easy graphics, for slower computers such as Grandma's: on the title screen for the grown-ups, starts the game again */
+let easyOn = EASY;
+function showEasy() { easyOn = true; const b = $('#easy'); if (b) b.querySelector('b').textContent = 'on'; }
+{ const b = $('#easy'); if (b) { if (REAL || PIXAR) b.hidden = true; b.querySelector('b').textContent = EASY ? 'on' : 'off';
+  b.addEventListener('click', () => { try { localStorage.setItem('ftc-easy', easyOn ? '0' : '1'); } catch (e) { } location.reload(); }); } }
 
 newRound(); mode = 'title';
 if (REAL) {
@@ -4074,7 +4105,7 @@ if (REAL) {
   loadModel('plant').then(m => { plantG.visible = false; put(m, world, -1.02, 0, 3.52, .8, 1.45); }).catch(() => {});
 }
 if (PIXAR) pixShadows(true);
-window.__game = { get mode() { return mode; }, get P() { return P; }, nel, openCastle, openDoors, enterOdd, openOdd, get oddOn() { return oddOn; }, get oddDone() { return oddDone; }, SCULPTED, smileAt, meow, feed, net, netHost, netJoin, netStop, netPlan, netApplyPlan, netUpdate, netBeforeDraw, netAfterDraw, charById, cloneChar, togView, get hideGen() { return hideGen; }, softRound, hideCats, win, pupChar, pupLeft, abMakeup, doorAssist, DOORS, get camYaw() { return camYaw; }, setCam: v => { camYaw = v; }, get roundLevel() { return level; }, NOOK, NK, gkits, gkStart, resetNook, FROG, tank, frogIn, frogCatch, frogLetGo, resetFrogs, STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, angus, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
+window.__game = { get mode() { return mode; }, speed, angusShells, get P() { return P; }, nel, openCastle, openDoors, enterOdd, openOdd, get oddOn() { return oddOn; }, get oddDone() { return oddDone; }, SCULPTED, smileAt, meow, feed, net, netHost, netJoin, netStop, netPlan, netApplyPlan, netUpdate, netBeforeDraw, netAfterDraw, charById, cloneChar, togView, get hideGen() { return hideGen; }, softRound, hideCats, win, pupChar, pupLeft, abMakeup, doorAssist, DOORS, get camYaw() { return camYaw; }, setCam: v => { camYaw = v; }, get roundLevel() { return level; }, NOOK, NK, gkits, gkStart, resetNook, FROG, tank, frogIn, frogCatch, frogLetGo, resetFrogs, STAIR, pupSend, pupCall, faceApply, mkUndo, makeup, mkSets, mkNearest, openMakeup, closeMakeup, mkDab, mkDraw, auntNorm, auntB, swapOK: true, cage, lock, setCage, openLock, lockTap, updateLock, freeCat, closeLock, hold: v => { dbgHold = v; }, step: (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) update(dt); }, draw: () => renderer.render(scene, camera), anya, peepaw, angus, pupJoin, meowBtn, netMe, trap, outAt, MR, inMR, TRK, race, openRace, startRace, closeRace, updateRace, mr, girlDoor, pixShadows, shadowLight, pup, ball, pinkBall, balls, ROOM: MROOM, inRoom, manDoor, kit, kitPlay, bootsCat, scare, yardFree, YG, FLEE_TO, becomeCat, leaveCat, offerCat, colliders2: colliders, voHave: n => !voMiss[n] && !!(voRaw[n] || voBuf[n]), mount, dismount, angusRide, kittens, groundAt, TRAMP, LOFT, bounce, sndReady: n => !!sndBuf[n], friends, GAZ, fdoor, yard, meet, auntB, auntNorm, cheeseburger, bowlB, ab, POOL, hello, feed, playToy, get chew() { return chew; }, bowl, get SONG() { return SG.notes; }, song, openSong, pressKey, closeSong, oddBall, DOG, pianoCover, scene, renderer, man, door, pawPull, saloonLeaf, HOME, PAW_PLACES, ROUTES, blocked, jump, getPaw, PAWS, pawGot, becomeCat, leaveCat, chase, bell, stompG, TUN, get catMode() { return catMode; }, get pawSpot() { return pawSpot; }, get progress() { return progress; }, pathTo, prints, get bank() { return treatBank; }, TREAT_SPOTS, treats, start, get level() { return level; }, get stars() { return [treatsGot, hintsUsed]; }, angus, sndBuf, voBuf, get voPlaying() { return voNodes.length; }, P, cats, spots, brunie, foundCat, place, newRound, camera, tapSpot, closeCard, hint, colliders, get mode() { return mode; } };
 requestAnimationFrame(frame);
 })();
 
